@@ -6,7 +6,13 @@ export default defineNuxtConfig({
 
   // --- 1. RUNTIME CONFIG ---
   runtimeConfig: {
-    // Private Keys (hier leer lassen, da EmailJS im Frontend läuft)
+    // Nur serverseitig (server/api/contact.post.ts). Nuxt befüllt zur Laufzeit nur deklarierte Schlüssel,
+    // z. B. smtpUser aus NUXT_SMTP_USER und recaptchaSecretKey aus NUXT_RECAPTCHA_SECRET_KEY.
+    smtpHost: '',
+    smtpPort: '587',
+    smtpUser: '',
+    smtpPass: '',
+    recaptchaSecretKey: '',
     public: {
       // Diese Werte sind im Frontend via useRuntimeConfig() erreichbar
       emailjsServiceId: process.env.NUXT_PUBLIC_EMAILJS_SERVICE_ID,
