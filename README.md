@@ -14,7 +14,8 @@ der früheren Nuxt-Version und läuft auf Laravel Cloud.
 - **Kontaktformular:** Versand direkt aus dem Browser über EmailJS, geschützt durch unsichtbares reCAPTCHA. Beide
   Skripte laden erst nach Einwilligung. Nach dem Versand sperrt eine Wartezeit von 5 Minuten das Formular.
 
-Es wird keine Datenbank benötigt: Sessions laufen über Cookies, der Cache über Dateien.
+Es wird keine Datenbank benötigt. Sessions und CSRF-Schutz sind abgeschaltet (`bootstrap/app.php`), weil kein Formular an
+Laravel sendet; die Seiten setzen deshalb keine Cookies außer der Einwilligung aus dem Cookie-Banner.
 
 ## Lokale Entwicklung
 
@@ -47,7 +48,7 @@ vendor/bin/pint --test
 
 - Build: `composer install --no-dev` und `npm ci && npm run build`
 - Kein Deploy-Befehl nötig (keine Migrationen)
-- Umgebungsvariablen wie oben, dazu `APP_KEY`, `SESSION_DRIVER=cookie`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`
+- Umgebungsvariablen wie oben, dazu `APP_KEY`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`
 
 ## Lizenz
 

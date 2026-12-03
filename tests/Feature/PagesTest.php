@@ -27,6 +27,27 @@ it('renders the page inside the shared layout', function (string $uri, string $t
         ->assertSee('Privacy_Control_Panel');
 })->with('pages');
 
+// The privacy policy only covers the consent cookie, so pages must not set session or CSRF cookies.
+it('does not set any cookies', function (string $uri) {
+    expect($this->get($uri)->headers->getCookies())->toBeEmpty();
+})->with(['/', '/kontakt', '/datenschutz']);
+
+it('names the current hosting in the privacy policy', function () {
+    $this->get('/datenschutz')
+        ->assertSee('Hosting (Laravel Cloud)')
+        ->assertSee('Laravel Holdings Inc.')
+        ->assertSee('Frankfurt am Main')
+        ->assertDontSee('IONOS')
+        ->assertDontSee('Nuxt')
+        ->assertDontSee('GA4');
+});
+
+it('does not promise tracking in the cookie banner', function () {
+    $this->get('/')
+        ->assertSee('Aktiviert reCAPTCHA &amp; EmailJS', false)
+        ->assertDontSee('Tracking');
+});
+
 it('falls back to the default description', function () {
     $this->get('/')->assertSee('<meta name="description" content="Ihre Webentwicklung Agentur.">', false);
 });

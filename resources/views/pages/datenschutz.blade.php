@@ -1,6 +1,6 @@
 <x-layouts.guest
     title="Datenschutz & Compliance | VelWebSolutions"
-    description="DSGVO Dokumentation der Web-Infrastruktur: Nuxt.js, IONOS, EmailJS und Google Services."
+    description="DSGVO Dokumentation der Web-Infrastruktur: Laravel, Laravel Cloud, EmailJS und Google reCAPTCHA."
     robots="noindex, follow"
 >
     <div class="font-sans text-gray-900 bg-white selection:bg-red-100 selection:text-red-600">
@@ -56,7 +56,7 @@
                     </div>
                     <div class="text-sm md:text-base italic text-gray-700 leading-relaxed space-y-4">
                         <p>
-                            Diese Website wurde mit dem Framework <strong>Nuxt.js (v3)</strong> entwickelt. Nuxt basiert auf <strong>Vue.js</strong> und ermöglicht die Bereitstellung einer performanten Single-Page-Application. Das Design-System basiert auf <strong>Tailwind CSS</strong>.
+                            Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen über <strong>Alpine.js</strong> im Browser. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Session- oder Tracking-Cookies; gespeichert wird lediglich Ihre Auswahl im Cookie-Banner.
                         </p>
                         <p>
                             Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
@@ -77,13 +77,14 @@
 
                     <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
                         <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.1 // Hosting (IONOS)</h3>
+                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.1 // Hosting (Laravel Cloud)</h3>
                             <x-icon name="server" class="w-5 h-5 text-red-600" />
                         </div>
                         <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Betreiber: <strong>IONOS SE</strong>, Elgendorfer Str. 57, 56410 Montabaur, Deutschland.</p>
-                            <p>Rechtliches: Ein Vertrag zur Auftragsverarbeitung (AVV) nach Art. 28 DSGVO wurde geschlossen. Die Datenverarbeitung erfolgt ausschließlich auf deutschen Servern.</p>
-                            <p>Link: <a href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/" target="_blank" class="text-red-600 underline">IONOS Datenschutzerklärung</a></p>
+                            <p>Betreiber: <strong>Laravel Holdings Inc.</strong>, 60 Broad Street, 24th Floor, #1559, New York, NY 10004, USA.</p>
+                            <p>Standort: Die Website wird in der Region Frankfurt am Main (Deutschland) auf Infrastruktur von Amazon Web Services (AWS) betrieben. Beim Aufruf verarbeitet der Hoster technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite) zur Auslieferung und Absicherung der Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                            <p>Rechtliches: Die Auftragsverarbeitung nach Art. 28 DSGVO ist über das Data Processing Agreement von Laravel geregelt, das Bestandteil der Nutzungsbedingungen ist. Da der Betreiber ein US-Unternehmen ist, kann ein Zugriff aus den USA nicht ausgeschlossen werden; dieser ist durch das EU-U.S. Data Privacy Framework sowie EU-Standardvertragsklauseln (SCC) abgesichert.</p>
+                            <p>Link: <a href="https://laravel.com/legal/privacy" target="_blank" class="text-red-600 underline">Laravel Datenschutzerklärung</a></p>
                         </div>
                     </div>
 
@@ -101,19 +102,7 @@
 
                     <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
                         <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.3 // Analyse (GA4)</h3>
-                            <x-icon name="activity" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Betreiber: <strong>Google Ireland Ltd.</strong>, Gordon House, Barrow Street, Dublin 4, Irland.</p>
-                            <p>Rechtliches: Ein AV-Vertrag nach Art. 28 DSGVO wurde geschlossen. Die Übermittlung in die USA ist durch das Data Privacy Framework (DPF) abgesichert.</p>
-                            <p>Link: <a href="https://policies.google.com/privacy?hl=de" target="_blank" class="text-red-600 underline">Google Datenschutzerklärung</a></p>
-                        </div>
-                    </div>
-
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.4 // Security (reCAPTCHA)</h3>
+                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.3 // Security (reCAPTCHA)</h3>
                             <x-icon name="lock" class="w-5 h-5 text-red-600" />
                         </div>
                         <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
