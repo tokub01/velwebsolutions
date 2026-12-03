@@ -44,7 +44,7 @@ it('names the current hosting in the privacy policy', function () {
 
 it('does not promise tracking in the cookie banner', function () {
     $this->get('/')
-        ->assertSee('Aktiviert reCAPTCHA &amp; EmailJS', false)
+        ->assertSee('Aktiviert reCAPTCHA & EmailJS', false)
         ->assertDontSee('Tracking');
 });
 

@@ -47,9 +47,9 @@
             >
                 <div>
                     <h4 class="font-black uppercase italic text-sm tracking-tight" x-bind:class="analyticsAccepted ? 'text-red-600' : 'text-gray-900'">
-                        Security & Analytics
+                        Security & Kontakt
                     </h4>
-                    <p class="text-[10px] text-gray-400 font-bold uppercase italic">Aktiviert reCAPTCHA, EmailJS & UX-Tracking</p>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase italic">Aktiviert reCAPTCHA & EmailJS</p>
                 </div>
                 <input type="checkbox" x-model="analyticsAccepted" class="hidden" />
                 <div class="w-12 h-6 rounded-full relative transition-colors" x-bind:class="analyticsAccepted ? 'bg-red-600' : 'bg-gray-200'">
