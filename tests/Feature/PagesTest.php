@@ -1,0 +1,81 @@
+<?php
+
+use Illuminate\Support\Facades\Blade;
+
+/*
+ * Smoke tests for the static pages: every route renders inside the shared layout with its own
+ * <title>, and the SEO meta (description, robots) matches what the former Nuxt site sent.
+ */
+
+dataset('pages', [
+    'home' => ['/', 'VelWebSolutions | Digitale Lösungen für den Mittelstand', 'Chaos-Systemen.'],
+    'leistungen' => ['/leistungen', 'Software Engineering &amp; ERP Systeme | Tobias Kubina', 'Mission Control'],
+    'ueber-mich' => ['/ueber-mich', 'Über mich | Tobias Kubina', 'Track <br /><span class="text-[#FF2D20]">Record.</span>'],
+    'technologien' => ['/technologien', 'Tech-Stack &amp; Engineering | VelWebSolutions', 'GitHub Actions'],
+    'faq' => ['/faq', 'FAQ - Häufig gestellte Fragen | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
+    'kontakt' => ['/kontakt', 'Schnittstelle: Kontakt | VelWebSolutions', 'Projekt <br/><span class="text-red-600">Briefing.</span>'],
+    'impressum' => ['/impressum', 'Impressum | VelWebSolutions', 'DE459259380'],
+    'datenschutz' => ['/datenschutz', 'Datenschutz &amp; Compliance | VelWebSolutions', 'Drittanbieter & Hosting'],
+]);
+
+it('renders the page inside the shared layout', function (string $uri, string $title, string $content) {
+    $this->get($uri)
+        ->assertOk()
+        ->assertSee("<title>{$title}</title>", false)
+        ->assertSee($content, false)
+        ->assertSee('Cookie_Einstellungen')
+        ->assertSee('Privacy_Control_Panel');
+})->with('pages');
+
+it('falls back to the default description', function () {
+    $this->get('/')->assertSee('<meta name="description" content="Ihre Webentwicklung Agentur.">', false);
+});
+
+it('uses page specific descriptions', function () {
+    $this->get('/faq')->assertSee('Antworten auf Fragen zu Preisen, Laravel, Vue.js und Projektablauf.', false);
+    $this->get('/technologien')->assertSee('<meta property="og:title" content="Tech-Stack &amp; Engineering | VelWebSolutions">', false);
+});
+
+it('keeps legal pages out of the search index', function (string $uri) {
+    $this->get($uri)->assertSee('<meta name="robots" content="noindex, follow">', false);
+})->with(['/impressum', '/datenschutz']);
+
+it('does not mark regular pages as noindex', function () {
+    $this->get('/')->assertDontSee('name="robots"', false);
+});
+
+it('marks the active main navigation link', function () {
+    $this->get('/leistungen')->assertSee('text-red-600 is-active', false);
+    $this->get('/')->assertDontSee('is-active"', false);
+});
+
+it('redirects unknown urls to the home page', function () {
+    $this->get('/gibt-es-nicht')
+        ->assertNotFound()
+        ->assertSee('window.location.href = "/";', false);
+});
+
+it('passes the public mail and captcha keys to the contact form', function () {
+    config([
+        'services.emailjs.service_id' => 'service_test',
+        'services.emailjs.template_id' => 'template_test',
+        'services.emailjs.public_key' => 'public_test',
+        'services.recaptcha.site_key' => 'site_test',
+    ]);
+
+    $this->get('/kontakt')
+        ->assertSee('service_test')
+        ->assertSee('template_test')
+        ->assertSee('public_test')
+        ->assertSee('site_test');
+});
+
+it('renders every configured icon as inline svg', function () {
+    foreach (array_keys(config('icons')) as $name) {
+        $html = Blade::render('<x-icon :name="$name" class="w-4" />', ['name' => $name]);
+
+        expect($html)
+            ->toContain('<svg class="lucide lucide-'.$name.' w-4"')
+            ->toContain(config("icons.{$name}"));
+    }
+});

@@ -1,75 +1,54 @@
-# Nuxt Minimal Starter
+# VelWebSolutions
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Website von VelWebSolutions (Tobias Kubina): Laravel 13 mit Blade, Tailwind CSS 4 und Alpine.js. Die Seite ist ein 1:1-Umbau
+der früheren Nuxt-Version und läuft auf Laravel Cloud.
 
-## Setup
+## Aufbau
 
-Make sure to install dependencies:
+- **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen)
+- **Layout:** `resources/views/components/layouts/guest.blade.php` mit Header, Footer und Cookie-Banner als
+  Blade-Komponenten
+- **Icons:** `<x-icon name="mail" />`, SVG-Pfade aus Lucide in `config/icons.php`
+- **Interaktivität (Alpine.js):** `resources/js/consent.js` (Cookie-Einwilligung), `contact-form.js` (Kontaktformular),
+  `faq.js` (FAQ-Filter)
+- **Kontaktformular:** Versand direkt aus dem Browser über EmailJS, geschützt durch unsichtbares reCAPTCHA. Beide
+  Skripte laden erst nach Einwilligung. Nach dem Versand sperrt eine Wartezeit von 5 Minuten das Formular.
+
+Es wird keine Datenbank benötigt: Sessions laufen über Cookies, der Cache über Dateien.
+
+## Lokale Entwicklung
 
 ```bash
-# npm
+composer install
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+cp .env.example .env
+php artisan key:generate
+composer run dev
 ```
 
-## Development Server
+## Konfiguration
 
-Start the development server on `http://localhost:3000`:
+| Variable | Zweck |
+|---|---|
+| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` | EmailJS-Versand des Kontaktformulars |
+| `RECAPTCHA_SITE_KEY` | reCAPTCHA v2 (unsichtbar) für das Kontaktformular |
+
+Alle vier Werte sind öffentlich (sie stehen im HTML der Kontaktseite) und werden zur Laufzeit gelesen, ein Rebuild ist
+nach einer Änderung nicht nötig.
+
+## Tests
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+php artisan test
+vendor/bin/pint --test
 ```
 
-## Production
+## Deployment (Laravel Cloud)
 
-Build the application for production:
+- Build: `composer install --no-dev` und `npm ci && npm run build`
+- Kein Deploy-Befehl nötig (keine Migrationen)
+- Umgebungsvariablen wie oben, dazu `APP_KEY`, `SESSION_DRIVER=cookie`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`
 
-```bash
-# npm
-npm run build
+## Lizenz
 
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Alle Rechte vorbehalten, sofern nicht anders angegeben. Die Icons stammen aus [Lucide](https://lucide.dev) (ISC-Lizenz).
