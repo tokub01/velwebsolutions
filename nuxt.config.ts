@@ -71,7 +71,6 @@ export default defineNuxtConfig({
 
   // --- 5. NITRO & PRERENDERING ---
   nitro: {
-    output: { publicDir: 'dist' },
     prerender: {
       crawlLinks: true,
       routes: [
