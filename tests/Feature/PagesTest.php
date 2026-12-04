@@ -32,6 +32,17 @@ it('does not set any cookies', function (string $uri) {
     expect($this->get($uri)->headers->getCookies())->toBeEmpty();
 })->with(['/', '/kontakt', '/datenschutz']);
 
+// Pages are the same for every visitor, so the Laravel Cloud edge (Cloudflare) may serve them from its cache
+// instead of waking the hibernating app for every crawler hit.
+it('lets the edge cache the pages', function (string $uri) {
+    $cacheControl = $this->get($uri)->headers->get('Cache-Control');
+
+    expect($cacheControl)
+        ->toContain('public')
+        ->toContain('s-maxage=3600')
+        ->toContain('max-age=300');
+})->with(['/', '/leistungen', '/kontakt', '/datenschutz']);
+
 it('names the current hosting in the privacy policy', function () {
     $this->get('/datenschutz')
         ->assertSee('Hosting (Laravel Cloud)')
