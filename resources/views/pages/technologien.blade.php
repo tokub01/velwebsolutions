@@ -57,7 +57,7 @@
                     Modern <br/><span class="text-white/90 underline decoration-white/30 italic">Engineering.</span>
                 </h1>
                 <p class="text-xl md:text-2xl text-red-50 max-w-4xl mx-auto leading-relaxed font-medium italic opacity-90">
-                    Wir setzen auf einen technologisch fundierten Stack, der Performance, Sicherheit und Skalierbarkeit garantiert. Kein Overhead, nur präziser Code.
+                    Wir setzen auf einen technologisch fundierten Stack, der auf Performance, Sicherheit und Skalierbarkeit ausgelegt ist. Kein Overhead, nur präziser Code.
                 </p>
             </div>
         </header>
