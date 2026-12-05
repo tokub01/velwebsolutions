@@ -1,5 +1,5 @@
 {{--
-    Page shell for every page: head meta, fixed header, footer and cookie banner.
+    Page shell for every page: head meta, fixed header and footer.
 
     Usage: <x-layouts.guest title="..." description="..." robots="noindex, follow"> ... </x-layouts.guest>
 --}}
@@ -32,7 +32,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body x-data x-effect="document.body.style.overflow = $store.consent.visible ? 'hidden' : ''">
+<body>
     <div class="antialiased font-sans overflow-hidden">
         <div class="flex flex-col min-h-dvh">
             <x-page-header />
@@ -47,6 +47,5 @@
         </div>
     </div>
 
-    <x-cookie-banner />
 </body>
 </html>

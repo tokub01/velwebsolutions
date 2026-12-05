@@ -15,9 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // The site has no server-side forms or logins, so it needs neither sessions nor CSRF protection.
-        // Dropping them means no session/XSRF cookies, which keeps the privacy policy limited to the
-        // consent cookie. Add them back if a form ever posts to Laravel.
+        // The site has no logins, so it needs neither sessions nor CSRF protection: the contact form posts JSON
+        // without a session and is protected by a honeypot, an encrypted timestamp and a rate limit instead.
+        // Dropping them means the site sets no cookies of its own (privacy policy, section 04).
         $middleware->web(remove: [
             StartSession::class,
             ShareErrorsFromSession::class,

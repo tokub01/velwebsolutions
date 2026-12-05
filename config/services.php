@@ -35,15 +35,4 @@ return [
         ],
     ],
 
-    // Public keys only: the contact form sends from the browser via EmailJS, so all of these end up in the page.
-    'emailjs' => [
-        'service_id' => env('EMAILJS_SERVICE_ID'),
-        'template_id' => env('EMAILJS_TEMPLATE_ID'),
-        'public_key' => env('EMAILJS_PUBLIC_KEY'),
-    ],
-
-    'recaptcha' => [
-        'site_key' => env('RECAPTCHA_SITE_KEY'),
-    ],
-
 ];

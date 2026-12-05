@@ -1,6 +1,6 @@
 <x-layouts.guest
     title="Datenschutz & Compliance | VelWebSolutions"
-    description="DSGVO Dokumentation der Web-Infrastruktur: Laravel, Laravel Cloud, EmailJS und Google reCAPTCHA."
+    description="DSGVO Dokumentation der Web-Infrastruktur: Laravel, Laravel Cloud, Cloudflare und Resend."
     robots="noindex, follow"
 >
     <div class="font-sans text-gray-900 bg-white selection:bg-red-100 selection:text-red-600">
@@ -56,7 +56,7 @@
                     </div>
                     <div class="text-sm md:text-base italic text-gray-700 leading-relaxed space-y-4">
                         <p>
-                            Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen über <strong>Alpine.js</strong> im Browser. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Session- oder Tracking-Cookies; welche Cookies es gibt, steht in Abschnitt 04.
+                            Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen über <strong>Alpine.js</strong> im Browser. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Cookies und bindet keine Skripte von Drittanbietern ein; welche Cookies unser Netzwerkdienstleister setzt, steht in Abschnitt 04.
                         </p>
                         <p>
                             Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
@@ -89,29 +89,25 @@
                     </div>
                     <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
                         <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.2 // Kontaktformular (EmailJS)</h3>
+                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.2 // Kontaktformular</h3>
                             <x-icon name="mail" class="w-5 h-5 text-red-600" />
                         </div>
                         <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Betreiber: <strong>EmailJS Pte. Ltd.</strong>, Singapur. Die Server von EmailJS stehen bei Amazon Web Services in den USA.</p>
-                            <p>Details: Erst nach Ihrer Einwilligung (Abschnitt 04) schickt Ihr Browser die Formulardaten – Betreff, Name, E-Mail-Adresse und Nachricht – an EmailJS, das sie als E-Mail an unser Postfach info@velwebsolutions.de zustellt. Rechtsgrundlage für die Übermittlung ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG); die Bearbeitung Ihrer Anfrage selbst stützen wir auf Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. lit. f (Beantwortung sonstiger Anfragen).</p>
-                            <p>Drittland: EmailJS verarbeitet die Daten in den USA; die Übermittlung ist durch die Standardvertragsklauseln der EU-Kommission abgesichert (Art. 46 Abs. 2 lit. c DSGVO), die Teil des Auftragsverarbeitungsvertrags von EmailJS sind. Eine Kopie erhalten Sie auf Anfrage.</p>
-                            <p>Speicherdauer: EmailJS löscht den Versandverlauf nach seinen Bedingungen spätestens nach 30 Tagen. Ihre Nachricht in unserem Postfach löschen wir, sobald Ihr Anliegen erledigt ist; kommt ein Auftrag zustande, bewahren wir geschäftliche Korrespondenz nach den handels- und steuerrechtlichen Fristen auf (bis zu 6 bzw. 8 Jahre, § 257 HGB, § 147 AO).</p>
-                            <p>Pflichtangaben: Betreff, Name, E-Mail-Adresse und Nachricht; ohne sie können wir Ihnen nicht antworten. Ohne Einwilligung erreichen Sie uns jederzeit direkt per E-Mail. Nach dem Absenden merkt sich Ihr Browser fünf Minuten lang im lokalen Speicher, dass Sie gerade eine Nachricht geschickt haben, um doppelte Anfragen zu verhindern; diese Angabe verlässt Ihr Gerät nicht.</p>
-                            <p>Link: <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">EmailJS Privacy Policy</a></p>
+                            <p>Wenn Sie uns über das Kontaktformular schreiben, schickt Ihr Browser Betreff, Name, E-Mail-Adresse und Nachricht an unseren eigenen Server, der sie als E-Mail an unser Postfach info@velwebsolutions.de weiterleitet. Auf dem Server speichern wir die Nachricht nicht. Betreff, Name, E-Mail-Adresse und Nachricht sind Pflichtangaben; ohne sie können wir Ihnen nicht antworten.</p>
+                            <p>Versanddienst: Die E-Mail wird über Resend der <strong>Plus Five Five, Inc.</strong>, 2261 Market Street #5039, San Francisco, CA 94114, USA, verschickt, der in unserem Auftrag handelt (Art. 28 DSGVO). Resend versendet über Server in der EU (Irland), speichert die E-Mails und Angaben zu ihrer Zustellung aber in den USA (Abschnitt 03.4). Unser Postfach liegt bei der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur.</p>
+                            <p>Spamschutz: Das Formular enthält ein für Menschen unsichtbares Feld und einen verschlüsselten Zeitstempel; außerdem begrenzen wir, wie oft das Formular von einer IP-Adresse aus in kurzer Zeit genutzt werden kann, und merken uns die IP-Adresse dafür höchstens zehn Minuten. Dienste Dritter wie ein Captcha setzen wir nicht ein.</p>
+                            <p>Rechtsgrundlage: Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO) bzw. unser berechtigtes Interesse an der Beantwortung sonstiger Anfragen und am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                            <p>Speicherdauer: Ihre Nachricht in unserem Postfach löschen wir, sobald Ihr Anliegen erledigt ist; kommt ein Auftrag zustande, bewahren wir geschäftliche Korrespondenz nach den handels- und steuerrechtlichen Fristen auf (bis zu 6 bzw. 8 Jahre, § 257 HGB, § 147 AO).</p>
+                            <p>Link: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">Datenschutzerklärung von Resend</a></p>
                         </div>
                     </div>
                     <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
                         <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.3 // Spamschutz (reCAPTCHA)</h3>
-                            <x-icon name="lock" class="w-5 h-5 text-red-600" />
+                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.3 // Kontakt per E-Mail oder Telefon</h3>
+                            <x-icon name="phone" class="w-5 h-5 text-red-600" />
                         </div>
                         <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Betreiber: <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland.</p>
-                            <p>Zweck: Schutz des Kontaktformulars vor Missbrauch durch automatisierte Programme. reCAPTCHA wertet dazu Informationen wie Ihre IP-Adresse, Angaben zu Browser und Gerät und Ihr Verhalten auf der Seite aus und speichert dafür Informationen auf Ihrem Gerät.</p>
-                            <p>Rechtsgrundlage: Das Skript wird erst nach Ihrer ausdrücklichen Einwilligung im Cookie-Banner oder über „Dienste aktivieren“ auf der Kontaktseite geladen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).</p>
-                            <p>Drittland: Dabei können Daten an die Google LLC in den USA übermittelt werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).</p>
-                            <p>Link: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">Datenschutzerklärung von Google</a></p>
+                            <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie wie beim Kontaktformular.</p>
                         </div>
                     </div>
                     <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
@@ -120,7 +116,7 @@
                             <x-icon name="scale" class="w-5 h-5 text-red-600" />
                         </div>
                         <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Laravel Holdings Inc. und Cloudflare, Inc. haben ihren Sitz in den USA. Auch wenn die Website in Frankfurt am Main betrieben wird, lässt sich ein Zugriff aus den USA, etwa für Wartung und Support, nicht ausschließen. Beide Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert (nachzulesen unter <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">dataprivacyframework.gov</a>); die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO), zusätzlich auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</p>
+                            <p>Laravel Holdings Inc., Cloudflare, Inc. und Plus Five Five, Inc. (Resend) haben ihren Sitz in den USA. Auch wenn die Website in Frankfurt am Main betrieben wird, lässt sich ein Zugriff aus den USA, etwa für Wartung und Support, nicht ausschließen. Die Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert (nachzulesen unter <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">dataprivacyframework.gov</a>); die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO), zusätzlich auf die Standardvertragsklauseln der EU-Kommission in den Auftragsverarbeitungsverträgen (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie erhalten Sie auf Anfrage.</p>
                         </div>
                     </div>
                 </section>
@@ -128,7 +124,7 @@
                 <section class="space-y-12">
                     <div class="flex items-center gap-4">
                         <span class="text-red-600 font-black text-2xl italic tracking-tighter">04 //</span>
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Cookies & Einwilligung</h2>
+                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Cookies</h2>
                     </div>
                     <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
                         <div class="flex justify-between items-start mb-6">
@@ -137,20 +133,9 @@
                         </div>
                         <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
                             <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>user_consent</strong> (unsere Website, 1 Jahr): Ihre Auswahl im Cookie-Banner, damit wir nicht bei jedem Besuch erneut fragen. Technisch notwendig (§ 25 Abs. 2 Nr. 2 TDDDG).</li>
-                                <li><strong>__cf_bm</strong> (Cloudflare, 30 Minuten) und <strong>_cfuvid</strong> (Cloudflare, bis zum Schließen des Browsers): Erkennung automatisierter Zugriffe und Begrenzung der Zugriffe pro Besucher. Technisch notwendig für den sicheren Betrieb (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO).</li>
-                                <li>Nur mit Ihrer Einwilligung: Cookies und Speichereinträge von Google reCAPTCHA (Abschnitt 03.3).</li>
+                                <li><strong>__cf_bm</strong> (Cloudflare, 30 Minuten) und <strong>_cfuvid</strong> (Cloudflare, bis zum Schließen des Browsers): Erkennung automatisierter Zugriffe und Begrenzung der Zugriffe pro Besucher. Beide enthalten keine Angaben, mit denen wir Sie wiedererkennen könnten.</li>
                             </ul>
-                            <p>Eigene Sitzungs-, Analyse-, Tracking- oder Werbe-Cookies setzt diese Website nicht.</p>
-                        </div>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">04.2 // Einwilligung widerrufen</h3>
-                            <x-icon name="lock" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Ihre Einwilligung für reCAPTCHA und EmailJS ist freiwillig. Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie unten auf jeder Seite „Cookie_Einstellungen“ öffnen und „Nur notwendige“ wählen (Art. 7 Abs. 3 DSGVO). Die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt.</p>
+                            <p>Diese Cookies sind für den sicheren Betrieb der Website unbedingt erforderlich; eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO). Eigene Cookies sowie Analyse-, Tracking- oder Werbe-Cookies setzt diese Website nicht, deshalb gibt es auch kein Cookie-Banner.</p>
                         </div>
                     </div>
                 </section>
