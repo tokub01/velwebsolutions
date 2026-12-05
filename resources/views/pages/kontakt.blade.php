@@ -134,7 +134,7 @@
                             <x-icon name="lock" class="w-8 h-8 text-red-600" />
                         </div>
                         <h3 class="text-2xl font-black mb-4 uppercase italic tracking-tighter text-gray-900">System Lock.</h3>
-                        <p class="text-gray-500 mb-8 italic font-medium">Dienste aktivieren für Kontakt-Schnittstelle.</p>
+                        <p class="text-gray-500 mb-8 italic font-medium">Das Formular nutzt Google reCAPTCHA (Spamschutz) und EmailJS (Zustellung); dabei werden Daten auch in die USA übermittelt. Mit „Dienste aktivieren“ willigen Sie ein (<a href="/datenschutz" class="text-red-600 underline">Datenschutzerklärung</a>, widerruflich unter „Cookie_Einstellungen“). Ohne Einwilligung schreiben Sie uns einfach per E-Mail.</p>
                         <button @click="activateServices" class="bg-red-600 text-white px-8 py-4 rounded-xl font-black hover:bg-black transition shadow-2xl uppercase text-xs tracking-widest italic">Dienste aktivieren</button>
                     </div>
                 </div>

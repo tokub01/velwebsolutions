@@ -41,14 +41,22 @@ export const consentStore = {
     },
 };
 
-/** Alpine component for the banner itself. */
+/**
+ * Alpine component for the banner itself. The optional services start switched off (a pre-ticked box is no
+ * valid consent) and, when the banner is reopened from the footer, show the visitor's current choice.
+ */
 export function cookieBanner() {
     return {
-        analyticsAccepted: true,
+        analyticsAccepted: hasConsent(),
 
         acceptAll() {
             this.analyticsAccepted = true;
             this.save('granted');
+        },
+
+        declineAll() {
+            this.analyticsAccepted = false;
+            this.save('declined');
         },
 
         saveSelection() {
