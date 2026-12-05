@@ -32,7 +32,7 @@
 
     $benefits = [
         ['title' => 'Full Stack Expertise', 'desc' => 'Backend-Infrastruktur mit PHP/Laravel kombiniert mit hochperformanten Vue.js Frontends.'],
-        ['title' => 'Nachgewiesene Erfahrung', 'desc' => 'Erfolgreiche Umsetzung von Projekten für 10.000+ aktive Nutzer in produktiven Hochlast-Umgebungen.'],
+        ['title' => 'Praxiserfahrung', 'desc' => 'Mitarbeit an Projekten mit großen Nutzerzahlen in produktiven Umgebungen mit hoher Last.'],
         ['title' => 'Inhouse-Qualität', 'desc' => 'Direkte Zusammenarbeit. Kein Outsourcing. Software "Made in Krefeld" nach höchsten Engineering-Standards.'],
     ];
 @endphp
@@ -121,7 +121,7 @@
                     <div>
                         <h2 class="text-5xl sm:text-7xl font-[1000] uppercase italic tracking-tighter leading-[0.85] text-zinc-900 mb-10">Kein <br /><span class="text-[#FF2D20]">Spielzeug.</span></h2>
                         <p class="text-xl lg:text-2xl text-zinc-500 italic leading-relaxed mb-10">
-                            Ich entwickle Lösungen für Szenarien, in denen Software nicht ausfallen darf. Von der Automatisierung digitaler Verträge für tausende Anwender bis hin zur Analyse-Plattform für 10.000+ Nutzer.
+                            Ich entwickle Lösungen für Szenarien, in denen Software nicht ausfallen darf. Von der Automatisierung digitaler Verträge bis hin zu Analyse-Plattformen mit vielen Nutzern.
                         </p>
                     </div>
                     <div class="bg-zinc-900 p-8 lg:p-16 rounded-[4rem]">
