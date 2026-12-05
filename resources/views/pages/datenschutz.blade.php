@@ -84,6 +84,7 @@
                             <p>Betreiber: <strong>Laravel Holdings Inc.</strong>, 60 Broad Street, 24th Floor, #1559, New York, NY 10004, USA.</p>
                             <p>Standort: Die Website wird in der Region Frankfurt am Main (Deutschland) auf Infrastruktur von Amazon Web Services (AWS) betrieben. Beim Aufruf verarbeitet der Hoster technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite) zur Auslieferung und Absicherung der Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
                             <p>Rechtliches: Die Auftragsverarbeitung nach Art. 28 DSGVO ist über das Data Processing Agreement von Laravel geregelt, das Bestandteil der Nutzungsbedingungen ist. Da der Betreiber ein US-Unternehmen ist, kann ein Zugriff aus den USA nicht ausgeschlossen werden; dieser ist durch das EU-U.S. Data Privacy Framework sowie EU-Standardvertragsklauseln (SCC) abgesichert.</p>
+                            <p>Fehler- und Leistungsüberwachung: Mit Laravel Nightwatch, einem Dienst desselben Anbieters, erfassen wir Fehler sowie bei einer zufälligen Auswahl von Seitenaufrufen aufgerufene Adresse, Dauer und Statuscode, ohne Ihre IP-Adresse. Die Daten liegen in Frankfurt am Main und werden nach 14 Tagen gelöscht (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einem fehlerfreien Betrieb).</p>
                             <p>Link: <a href="https://laravel.com/legal/privacy" target="_blank" class="text-red-600 underline">Laravel Datenschutzerklärung</a></p>
                         </div>
                     </div>
