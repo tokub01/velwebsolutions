@@ -1,14 +1,3 @@
-@php
-    $baseUrl = 'https://velwebsolutions.de';
-    $seoCategories = [
-        [
-            'label' => 'ERP & CRM Fokus',
-            'prefix' => '/leistungen/',
-            'slugs' => ['erp-entwicklung', 'crm-systeme', 'prozess-automatisierung', 'handwerk-digitalisierung', 'kmu-software', 'daten-souveraenitaet'],
-        ],
-    ];
-@endphp
-
 <footer class="bg-gray-900 border-t-8 border-red-600 pt-16 pb-12 text-white selection:bg-red-600 selection:text-white overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24">
 
@@ -74,35 +63,6 @@
                 Beratung anfordern
             </a>
         </div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 mt-20">
-        <details class="group border-t border-gray-800">
-            <summary class="list-none py-6 cursor-pointer flex items-center justify-between text-gray-500 hover:text-red-600 transition-colors">
-                <span class="text-[10px] font-black uppercase tracking-[0.3em] italic">Informationen für Suchmaschinen</span>
-                <x-icon name="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180" />
-            </summary>
-
-            <div class="pb-10 space-y-12">
-                @foreach ($seoCategories as $category)
-                    <div class="space-y-4">
-                        <h5 class="text-[9px] font-bold text-gray-700 uppercase tracking-[0.2em] border-b border-gray-800 pb-2">
-                            {{ $category['label'] }}
-                        </h5>
-                        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-3">
-                            @foreach ($category['slugs'] as $slug)
-                                <a
-                                    href="{{ $baseUrl.$category['prefix'].$slug }}"
-                                    class="text-[9px] text-gray-600 hover:text-white font-bold uppercase tracking-widest italic transition-colors truncate"
-                                >
-                                    {{ str_replace('-', '_', $slug) }}
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </details>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-8">

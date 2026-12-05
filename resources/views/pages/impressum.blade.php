@@ -1,6 +1,6 @@
 <x-layouts.guest
     title="Impressum | VelWebSolutions"
-    description="Gesetzliches Impressum von Tobias Kubina, B.Sc. Informatik. DDG, TDDDG, EU AI Act und UStG konform."
+    description="Impressum von VelWebSolutions, Tobias Kubina, B.Sc. Informatik, Krefeld: Anbieterkennzeichnung nach § 5 DDG."
     robots="noindex, follow"
 >
     <div class="font-sans text-gray-900 bg-white selection:bg-red-100 selection:text-red-600">
@@ -18,7 +18,7 @@
                     Impres<span class="text-white/80 underline decoration-white/30 italic">sum.</span>
                 </h1>
                 <p class="text-base md:text-xl text-red-50 max-w-3xl mx-auto leading-relaxed font-medium italic opacity-90">
-                    Rechtssichere Instanz & akademische Qualifikation – Stand 2026.
+                    Anbieterkennzeichnung nach § 5 DDG – Stand Dezember 2026.
                 </p>
             </div>
         </header>
@@ -95,11 +95,6 @@
                                     <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic leading-none">Wirtschafts-Identifikationsnummer (§ 139c AO)</p>
                                     <p class="text-gray-900 font-bold">DE459259380-00001</p>
                                 </div>
-
-                                <div class="space-y-1">
-                                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic leading-none">Zuständiges Finanzamt</p>
-                                    <p class="text-gray-900 font-medium">Krefeld <span class="text-gray-400 ml-2 font-mono text-[11px]">(St.-Nr. 117/5212/2908)</span></p>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -137,11 +132,9 @@
 
                 <section class="grid md:grid-cols-2 gap-8 pt-8">
                     <div class="p-8 bg-white rounded-3xl border border-gray-100 space-y-4 shadow-xs">
-                        <h4 class="font-black text-gray-900 uppercase text-xs italic tracking-widest">// OS-Schlichtung</h4>
+                        <h4 class="font-black text-gray-900 uppercase text-xs italic tracking-widest">// Streitbeilegung</h4>
                         <p class="text-[11px] text-gray-500 italic leading-relaxed">
-                            Plattform der EU-Kommission zur Online-Streitbeilegung:
-                            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" class="text-red-600 underline font-bold">ec.europa.eu/consumers/odr</a>.
-                            Wir sind zur Teilnahme an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit (§ 36 VSBG).
+                            Wir sind zur Teilnahme an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit (§ 36 VSBG). Unser Angebot richtet sich ausschließlich an Unternehmer im Sinne von § 14 BGB.
                         </p>
                     </div>
                     <div class="p-8 bg-white rounded-3xl border border-gray-100 space-y-4 shadow-xs">
