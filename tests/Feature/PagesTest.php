@@ -59,6 +59,43 @@ it('does not promise tracking in the cookie banner', function () {
         ->assertDontSee('Tracking');
 });
 
+it('covers every processing and right in the privacy policy', function () {
+    $this->get('/datenschutz')
+        ->assertSee('EmailJS Pte. Ltd.')
+        ->assertDontSee('gBridge')
+        ->assertSee('Cloudflare, Inc.')
+        ->assertSee('__cf_bm')
+        ->assertSee('Google LLC')
+        ->assertSee('§ 25 Abs. 1 TDDDG')
+        ->assertSee('Widerspruchsrecht (Art. 21 DSGVO)')
+        ->assertSee('Art. 77 DSGVO')
+        ->assertSee('nach 7 Tagen gelöscht');
+});
+
+// Refusing must be as easy as accepting (same level, same weight), and the banner links the legal pages.
+it('offers refusing next to accepting in the cookie banner', function () {
+    $this->get('/')
+        ->assertSee('Alle akzeptieren')
+        ->assertSee('@click="declineAll"', false)
+        ->assertSee('Nur notwendige')
+        // A click next to the banner must not count as a choice.
+        ->assertSee('backdrop-blur-xs pointer-events-auto"></div>', false);
+});
+
+it('keeps the Impressum free of outdated or unnecessary details', function () {
+    $this->get('/impressum')
+        ->assertDontSee('ec.europa.eu/consumers/odr', false)
+        ->assertDontSee('St.-Nr.')
+        ->assertDontSee('Rechtssicher')
+        ->assertSee('§ 36 VSBG')
+        ->assertSee('§ 14 BGB');
+});
+
+it('links no pages that do not exist', function () {
+    $this->get('/faq')->assertDontSee('/preise', false)->assertDontSee('/kostenrechner', false);
+    $this->get('/')->assertDontSee('/leistungen/', false);
+});
+
 it('falls back to the default description', function () {
     $this->get('/')->assertSee('<meta name="description" content="Ihre Webentwicklung Agentur.">', false);
 });

@@ -1,7 +1,7 @@
 @php
     $helpCards = [
         ['category' => 'Zeitgewinn', 'icon' => '⏱️', 'title' => 'Struktur statt Suche', 'text' => 'Zentralisierte Abläufe in einem System, das exakt mit Ihren Anforderungen mitwächst.'],
-        ['category' => 'Sicherheit', 'icon' => '🛡️', 'title' => 'Volle Kontrolle', 'text' => 'Ihre Daten auf deutschen Servern – unabhängig von großen US-Software-Konzernen.'],
+        ['category' => 'Sicherheit', 'icon' => '🛡️', 'title' => 'Volle Kontrolle', 'text' => 'Ihre Software gehört Ihnen, Ihre Daten liegen auf Servern in Deutschland – ohne Lizenz-Abo.'],
         ['category' => 'Wachstum', 'icon' => '📈', 'title' => 'Skalierbar', 'text' => 'Software ohne Sackgassen. Was heute für drei Mitarbeiter funktioniert, trägt morgen auch dreißig.'],
         ['category' => 'Fokus', 'icon' => '📱', 'title' => 'Intuitiv', 'text' => 'Wer ein Smartphone bedienen kann, kommt mit meinen individuellen Lösungen sofort zurecht.'],
     ];

@@ -10,10 +10,7 @@
     x-transition:leave-end="opacity-0 translate-y-[100px] scale-95"
     class="fixed inset-0 z-[9999] flex items-end justify-center p-6 sm:p-10 pointer-events-none"
 >
-    <div
-        class="fixed inset-0 bg-gray-900/60 backdrop-blur-xs pointer-events-auto"
-        @click="saveSelection"
-    ></div>
+    <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-xs pointer-events-auto"></div>
 
     <div class="relative w-full max-w-2xl bg-white rounded-[3rem] shadow-2xl border border-gray-100 p-8 md:p-12 pointer-events-auto overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-red-600 to-red-400"></div>
@@ -23,10 +20,10 @@
                 // Privacy_Control_Panel
             </div>
             <h2 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none mb-6 text-gray-900">
-                Datenschutz & <br/><span class="text-red-600">Performance.</span>
+                Datenschutz & <br/><span class="text-red-600">Einwilligung.</span>
             </h2>
             <p class="text-gray-500 italic font-medium leading-relaxed">
-                Um die technische Performance zu optimieren und unsere Dienstleistungen (reCAPTCHA, Email-Versand) sicherzustellen, nutzen wir Drittanbieter-Scripts. Ohne Ihre Zustimmung bleiben diese Funktionen deaktiviert.
+                Für das Kontaktformular nutzen wir zwei Dienste von Drittanbietern: Google reCAPTCHA schützt es vor Spam, EmailJS stellt Ihre Nachricht zu. Dabei werden Daten auch in die USA übermittelt. Beides laden wir nur mit Ihrer Einwilligung; ohne sie erreichen Sie uns per E-Mail. Sie können Ihre Wahl jederzeit unter „Cookie_Einstellungen“ ändern. Mehr in der <a href="/datenschutz" class="text-red-600 underline">Datenschutzerklärung</a> · <a href="/impressum" class="text-red-600 underline">Impressum</a>.
             </p>
         </div>
 
@@ -34,7 +31,7 @@
             <div class="flex items-center justify-between p-6 bg-gray-50 rounded-3xl border border-gray-100">
                 <div>
                     <h4 class="font-black uppercase italic text-sm tracking-tight text-gray-900">System-Kern</h4>
-                    <p class="text-[10px] text-gray-400 font-bold uppercase italic">Sitzung & Grundfunktionen</p>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase italic">Ihre Auswahl & Bot-Schutz (immer aktiv)</p>
                 </div>
                 <div class="w-12 h-6 bg-red-600 rounded-full relative opacity-50 cursor-not-allowed">
                     <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
@@ -49,7 +46,7 @@
                     <h4 class="font-black uppercase italic text-sm tracking-tight" x-bind:class="analyticsAccepted ? 'text-red-600' : 'text-gray-900'">
                         Security & Kontakt
                     </h4>
-                    <p class="text-[10px] text-gray-400 font-bold uppercase italic">Aktiviert reCAPTCHA & EmailJS</p>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase italic">Aktiviert reCAPTCHA & EmailJS (Datenübermittlung in die USA)</p>
                 </div>
                 <input type="checkbox" x-model="analyticsAccepted" class="hidden" />
                 <div class="w-12 h-6 rounded-full relative transition-colors" x-bind:class="analyticsAccepted ? 'bg-red-600' : 'bg-gray-200'">
@@ -58,6 +55,7 @@
             </label>
         </div>
 
+        {{-- Accepting and refusing sit side by side with the same weight (no nudging towards consent). --}}
         <div class="flex flex-col sm:flex-row gap-4">
             <button
                 @click="acceptAll"
@@ -66,11 +64,17 @@
                 Alle akzeptieren
             </button>
             <button
-                @click="saveSelection"
-                class="flex-1 border-2 border-gray-200 text-gray-900 font-black py-6 rounded-2xl uppercase italic tracking-widest hover:border-gray-900 transition-all text-sm active:scale-95"
+                @click="declineAll"
+                class="flex-1 bg-gray-900 text-white font-black py-6 rounded-2xl uppercase italic tracking-widest hover:bg-red-600 transition-all text-sm shadow-xl active:scale-95"
             >
-                Auswahl speichern
+                Nur notwendige
             </button>
         </div>
+        <button
+            @click="saveSelection"
+            class="mt-4 w-full border-2 border-gray-200 text-gray-900 font-black py-4 rounded-2xl uppercase italic tracking-widest hover:border-gray-900 transition-all text-xs active:scale-95"
+        >
+            Auswahl speichern
+        </button>
     </div>
 </div>

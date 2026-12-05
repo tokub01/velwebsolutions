@@ -13,17 +13,16 @@
         [
             'category' => 'preise',
             'question' => 'Wie funktioniert das Abrechnungsmodell mit Stundenkontingenten?',
-            'answer' => 'Wir arbeiten transparent mit Stundenkontingenten. Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Daraufhin erhalten Sie ein Angebot mit einem passenden Kontingent. Nicht verbrauchte Stunden bleiben weitere 6 Monate gültig. Bevor das Budget ausgeschöpft ist, informiere ich Sie rechtzeitig.',
+            'answer' => 'Mein Angebot richtet sich ausschließlich an Unternehmen (§ 14 BGB); alle Preise verstehen sich daher netto zzgl. 19 % Umsatzsteuer. Wir arbeiten transparent mit Stundenkontingenten. Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Daraufhin erhalten Sie ein Angebot mit einem passenden Kontingent. Nicht verbrauchte Stunden bleiben weitere 6 Monate gültig. Bevor das Budget ausgeschöpft ist, informiere ich Sie rechtzeitig.',
             'relatedLinks' => [
                 ['to' => '/kontakt', 'label' => 'Erstgespräch buchen'],
-                ['to' => '/preise', 'label' => 'Pakete ansehen'],
             ],
         ],
         [
             'category' => 'preise',
             'question' => 'Welche Kosten fallen für eine professionelle Website an?',
             'answer' => "Die Kosten richten sich nach Umfang: \n• Landing Page (40h): ab 5.000,00 € Netto (5.950,00 € Brutto) \n• Business-Website (80h): ab 10.000,00 € Netto (11.900,00 € Brutto) \n• Shop/Portal (120h): ab 15.000,00 € Netto (17.850,00 € Brutto) \n\nZusätzliche Kontingente werden zum Standard-Satz von 125,00 € Netto/h abgerechnet.",
-            'relatedLinks' => [['to' => '/kostenrechner', 'label' => 'Kosten berechnen']],
+            'relatedLinks' => [['to' => '/kontakt', 'label' => 'Angebot anfragen']],
         ],
         [
             'category' => 'preise',
@@ -56,7 +55,7 @@
         [
             'category' => 'technik',
             'question' => 'Ist die Website DSGVO-konform?',
-            'answer' => 'Absolut. Ich implementiere aktuelle Datenschutzstandards, verwende keine externen Google Fonts ohne Einwilligung und integriere DSGVO-konforme Cookie-Consent-Lösungen sowie rechtssichere Kontaktformulare mit reCAPTCHA-Schutz.',
+            'answer' => 'Datenschutz plane ich von Anfang an mit: Schriften liefert die Website selbst aus, Dienste von Drittanbietern laden erst nach Einwilligung, und Datenschutzerklärung und Cookie-Hinweis passen zur tatsächlichen Technik. Die rechtliche Prüfung Ihrer Texte ersetzt das nicht – dafür ist eine Anwältin oder ein Anwalt zuständig.',
             'relatedLinks' => [],
         ],
         [
