@@ -8,7 +8,7 @@
 
     $experience = [
         ['label' => 'Enterprise', 'title' => 'Senior IT Developer', 'desc' => 'Entwicklung und Architektur geschäftskritischer Systeme im hochverfügbaren Umfeld (Enterprise Level).'],
-        ['label' => 'History', 'title' => 'Scale & Performance', 'desc' => 'Architektur-Verantwortung für Plattformen mit 10.000+ Nutzern und Anbindung komplexer Payment-Systeme.'],
+        ['label' => 'History', 'title' => 'Scale & Performance', 'desc' => 'Mitarbeit an der Architektur von Plattformen mit großen Nutzerzahlen und Anbindung komplexer Payment-Systeme.'],
     ];
 @endphp
 
@@ -77,7 +77,7 @@
                             Als studierter Informatiker betrachte ich Software als <span class="text-[#FF2D20] font-bold text-3xl sm:text-5xl lg:text-7xl block mt-4 not-italic uppercase tracking-tighter font-[1000] text-left">Ecosystem.</span>
                         </p>
                         <p class="text-zinc-500 italic text-lg sm:text-xl lg:text-2xl leading-relaxed text-left">
-                            Ob für Plattformen mit über 10.000 Nutzern oder komplexe ERP-Strukturen – Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Enterprise-Tätigkeit konzipiere ich für den Mittelstand digitale Schaltzentralen.
+                            Ob für Plattformen mit vielen Nutzern oder komplexe ERP-Strukturen – Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Enterprise-Tätigkeit konzipiere ich für den Mittelstand digitale Schaltzentralen.
                         </p>
                         <div class="flex flex-wrap gap-3">
                             @foreach ($tags as $tag)

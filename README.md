@@ -6,16 +6,15 @@ der früheren Nuxt-Version und läuft auf Laravel Cloud.
 ## Aufbau
 
 - **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen)
-- **Layout:** `resources/views/components/layouts/guest.blade.php` mit Header, Footer und Cookie-Banner als
-  Blade-Komponenten
+- **Layout:** `resources/views/components/layouts/guest.blade.php` mit Header und Footer als Blade-Komponenten
 - **Icons:** `<x-icon name="mail" />`, SVG-Pfade aus Lucide in `config/icons.php`
-- **Interaktivität (Alpine.js):** `resources/js/consent.js` (Cookie-Einwilligung), `contact-form.js` (Kontaktformular),
-  `faq.js` (FAQ-Filter)
-- **Kontaktformular:** Versand direkt aus dem Browser über EmailJS, geschützt durch unsichtbares reCAPTCHA. Beide
-  Skripte laden erst nach Einwilligung. Nach dem Versand sperrt eine Wartezeit von 5 Minuten das Formular.
+- **Interaktivität (Alpine.js):** `resources/js/contact-form.js` (Kontaktformular), `faq.js` (FAQ-Filter)
+- **Kontaktformular:** Das Formular schickt die Felder als JSON an `POST /kontakt` (`ContactController`), der sie per
+  Laravel Mail an `MAIL_CONTACT_ADDRESS` weiterleitet. Spamschutz ohne Drittanbieter: Honeypot-Feld, verschlüsselter
+  Zeitstempel (mindestens 3 Sekunden) und Rate-Limit (5 Nachrichten in 10 Minuten je IP).
 
-Es wird keine Datenbank benötigt. Sessions und CSRF-Schutz sind abgeschaltet (`bootstrap/app.php`), weil kein Formular an
-Laravel sendet; die Seiten setzen deshalb keine Cookies außer der Einwilligung aus dem Cookie-Banner.
+Es wird keine Datenbank benötigt. Sessions und CSRF-Schutz sind abgeschaltet (`bootstrap/app.php`), weil es keine Logins
+gibt; die Website setzt deshalb keine eigenen Cookies und braucht kein Cookie-Banner.
 
 ## Lokale Entwicklung
 
@@ -31,11 +30,10 @@ composer run dev
 
 | Variable | Zweck |
 |---|---|
-| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` | EmailJS-Versand des Kontaktformulars |
-| `RECAPTCHA_SITE_KEY` | reCAPTCHA v2 (unsichtbar) für das Kontaktformular |
-
-Alle vier Werte sind öffentlich (sie stehen im HTML der Kontaktseite) und werden zur Laufzeit gelesen, ein Rebuild ist
-nach einer Änderung nicht nötig.
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | Versand über Resend per SMTP (`smtp.resend.com`, Port 587, Benutzer `resend`, API-Schlüssel als Passwort) |
+| `MAIL_FROM_ADDRESS` | Absender auf der bei Resend verifizierten Domain velwebsolutions.de |
+| `MAIL_CONTACT_ADDRESS` | Postfach, an das das Kontaktformular schickt |
+| `CACHE_STORE=file` | Speicher für das Rate-Limit, ohne Datenbank |
 
 ## Tests
 

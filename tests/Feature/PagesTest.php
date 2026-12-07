@@ -23,11 +23,10 @@ it('renders the page inside the shared layout', function (string $uri, string $t
         ->assertOk()
         ->assertSee("<title>{$title}</title>", false)
         ->assertSee($content, false)
-        ->assertSee('Cookie_Einstellungen')
-        ->assertSee('Privacy_Control_Panel');
+        ->assertDontSee('Cookie_Einstellungen');
 })->with('pages');
 
-// The privacy policy only covers the consent cookie, so pages must not set session or CSRF cookies.
+// The site sets no cookies of its own (privacy policy, section 04), so it needs no cookie banner.
 it('does not set any cookies', function (string $uri) {
     expect($this->get($uri)->headers->getCookies())->toBeEmpty();
 })->with(['/', '/kontakt', '/datenschutz']);
@@ -41,45 +40,42 @@ it('lets the edge cache the pages', function (string $uri) {
         ->toContain('public')
         ->toContain('s-maxage=3600')
         ->toContain('max-age=300');
-})->with(['/', '/leistungen', '/kontakt', '/datenschutz']);
+})->with(['/', '/leistungen', '/datenschutz']);
+
+// The contact page carries a fresh timestamp for the spam check, so no cache may serve an old copy.
+it('keeps the contact page out of every cache', function () {
+    expect($this->get('/kontakt')->headers->get('Cache-Control'))->toContain('no-store');
+});
 
 it('names the current hosting in the privacy policy', function () {
     $this->get('/datenschutz')
         ->assertSee('Hosting (Laravel Cloud)')
         ->assertSee('Laravel Holdings Inc.')
         ->assertSee('Frankfurt am Main')
-        ->assertDontSee('IONOS')
         ->assertDontSee('Nuxt')
         ->assertDontSee('GA4');
 });
 
-it('does not promise tracking in the cookie banner', function () {
-    $this->get('/')
-        ->assertSee('Aktiviert reCAPTCHA & EmailJS', false)
-        ->assertDontSee('Tracking');
-});
+// The contact form runs on our own server: no third-party scripts, so no consent and no banner.
+it('loads no third-party scripts', function (string $uri) {
+    $this->get($uri)
+        ->assertDontSee('recaptcha', false)
+        ->assertDontSee('emailjs', false)
+        ->assertDontSee('google.com', false);
+})->with(['/', '/kontakt']);
 
 it('covers every processing and right in the privacy policy', function () {
     $this->get('/datenschutz')
-        ->assertSee('EmailJS Pte. Ltd.')
+        ->assertDontSee('EmailJS')
+        ->assertDontSee('reCAPTCHA')
         ->assertDontSee('gBridge')
         ->assertSee('Cloudflare, Inc.')
         ->assertSee('__cf_bm')
-        ->assertSee('Google LLC')
-        ->assertSee('§ 25 Abs. 1 TDDDG')
+        ->assertSee('Plus Five Five, Inc.')
+        ->assertSee('§ 25 Abs. 2 Nr. 2 TDDDG')
         ->assertSee('Widerspruchsrecht (Art. 21 DSGVO)')
         ->assertSee('Art. 77 DSGVO')
         ->assertSee('nach 7 Tagen gelöscht');
-});
-
-// Refusing must be as easy as accepting (same level, same weight), and the banner links the legal pages.
-it('offers refusing next to accepting in the cookie banner', function () {
-    $this->get('/')
-        ->assertSee('Alle akzeptieren')
-        ->assertSee('@click="declineAll"', false)
-        ->assertSee('Nur notwendige')
-        // A click next to the banner must not count as a choice.
-        ->assertSee('backdrop-blur-xs pointer-events-auto"></div>', false);
 });
 
 it('keeps the Impressum free of outdated or unnecessary details', function () {
@@ -122,21 +118,6 @@ it('redirects unknown urls to the home page', function () {
     $this->get('/gibt-es-nicht')
         ->assertNotFound()
         ->assertSee('window.location.href = "/";', false);
-});
-
-it('passes the public mail and captcha keys to the contact form', function () {
-    config([
-        'services.emailjs.service_id' => 'service_test',
-        'services.emailjs.template_id' => 'template_test',
-        'services.emailjs.public_key' => 'public_test',
-        'services.recaptcha.site_key' => 'site_test',
-    ]);
-
-    $this->get('/kontakt')
-        ->assertSee('service_test')
-        ->assertSee('template_test')
-        ->assertSee('public_test')
-        ->assertSee('site_test');
 });
 
 it('renders every configured icon as inline svg', function () {
