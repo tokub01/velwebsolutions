@@ -72,13 +72,6 @@
             Softwareentwicklung & Digitalisierung
         </p>
         <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 items-center">
-            <button
-                x-data
-                @click="$store.consent.open()"
-                class="text-[10px] font-black text-gray-500 hover:text-red-600 uppercase tracking-[0.2em] italic transition-colors outline-hidden"
-            >
-                Cookie_Einstellungen
-            </button>
             <a href="/impressum" class="text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.2em] italic">Impressum</a>
             <a href="/datenschutz" class="text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.2em] italic">Datenschutz</a>
         </div>

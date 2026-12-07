@@ -110,6 +110,17 @@ return [
     |
     */
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Form Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Messages from the contact form go to this mailbox; replying answers the visitor.
+    |
+    */
+
+    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'info@velwebsolutions.de'),
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),

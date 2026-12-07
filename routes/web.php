@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 
 // Static marketing pages; all interactivity runs client-side (Alpine.js).
@@ -12,7 +13,10 @@ Route::middleware('cache.headers:public;max_age=300;s_maxage=3600;etag')->group(
     Route::view('/ueber-mich', 'pages.ueber-mich')->name('ueber-mich');
     Route::view('/technologien', 'pages.technologien')->name('technologien');
     Route::view('/faq', 'pages.faq')->name('faq');
-    Route::view('/kontakt', 'pages.kontakt')->name('kontakt');
     Route::view('/impressum', 'pages.impressum')->name('impressum');
     Route::view('/datenschutz', 'pages.datenschutz')->name('datenschutz');
 });
+
+// The contact page carries a fresh encrypted timestamp for the spam check, so it must not come from the edge cache.
+Route::view('/kontakt', 'pages.kontakt')->middleware('cache.headers:no_store')->name('kontakt');
+Route::post('/kontakt', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('kontakt.store');

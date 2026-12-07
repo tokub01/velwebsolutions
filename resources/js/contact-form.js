@@ -1,157 +1,55 @@
-import emailjs from '@emailjs/browser';
-import { hasConsent, writeConsent } from './consent';
-
-const COOLDOWN_KEY = 'contactCooldown';
-const COOLDOWN_MS = 5 * 60 * 1000;
-const RECAPTCHA_SRC = 'https://www.google.com/recaptcha/api.js?render=explicit';
-
 /**
- * Contact form: invisible reCAPTCHA, then EmailJS sends the message straight from the browser.
+ * Contact form: posts the fields as JSON to our own server (ContactController), which mails them to our mailbox.
+ * No third-party script and no cookie; spam protection (honeypot, encrypted timestamp, rate limit) runs on the server.
  *
- * reCAPTCHA is only loaded after cookie consent, as the privacy policy states. After a successful
- * send, a five-minute cooldown (kept in localStorage) blocks the form against repeated submissions.
- *
- * @param {{ serviceId: string, templateId: string, publicKey: string, recaptchaSiteKey: string }} config
+ * @param {{ action: string }} config
  */
 export function contactForm(config) {
-    let recaptchaId = null;
-    let timer = null;
-
     return {
-        consent: hasConsent(),
-        form: { name: '', title: '', email: '', message: '' },
+        form: { title: '', name: '', email: '', message: '', website: '' },
+        errors: {},
         loading: false,
-        cooldownEnd: 0,
-        cooldownActive: false,
-        cooldownDisplay: '',
+        sent: false,
         toasts: [],
 
-        init() {
-            const stored = localStorage.getItem(COOLDOWN_KEY);
-            if (stored) {
-                this.cooldownEnd = parseInt(stored, 10);
-            }
-
-            this.updateCooldown();
-            timer = setInterval(() => this.updateCooldown(), 1000);
-
-            if (this.consent) {
-                this.loadRecaptcha();
-            }
-        },
-
-        destroy() {
-            clearInterval(timer);
-        },
-
-        activateServices() {
-            writeConsent('granted');
-            this.consent = true;
-            this.loadRecaptcha();
-        },
-
-        loadRecaptcha() {
-            if (window.grecaptcha) {
-                this.$nextTick(() => this.initRecaptcha());
-
-                return;
-            }
-
-            const script = document.createElement('script');
-            script.src = RECAPTCHA_SRC;
-            script.async = true;
-            script.defer = true;
-            script.onload = () => window.grecaptcha.ready(() => this.initRecaptcha());
-            document.head.appendChild(script);
-        },
-
-        initRecaptcha() {
-            if (!window.grecaptcha?.render || recaptchaId !== null || !this.$refs.recaptcha) {
-                return;
-            }
-
-            try {
-                recaptchaId = window.grecaptcha.render(this.$refs.recaptcha, {
-                    sitekey: config.recaptchaSiteKey,
-                    size: 'invisible',
-                    callback: (token) => this.send(token),
-                    'error-callback': () => {
-                        this.loading = false;
-                        this.addToast('Sicherheits-Check fehlgeschlagen.');
-                    },
-                });
-            } catch (error) {
-                console.warn('reCAPTCHA Init Warning:', error);
-            }
-        },
-
-        submit() {
-            if (this.loading || this.cooldownActive) {
+        async submit() {
+            if (this.loading) {
                 return;
             }
 
             this.loading = true;
-            this.initRecaptcha();
+            this.errors = {};
 
-            if (recaptchaId === null) {
-                this.loading = false;
-                this.addToast('System bereitstellen... Bitte erneut klicken.');
-
-                return;
-            }
-
-            window.grecaptcha.execute(recaptchaId);
-        },
-
-        async send(token) {
             try {
-                await emailjs.send(
-                    config.serviceId,
-                    config.templateId,
-                    {
-                        from_name: String(this.form.name),
-                        from_email: String(this.form.email),
-                        subject: String(this.form.title),
-                        message: String(this.form.message),
-                        'g-recaptcha-response': token,
-                    },
-                    config.publicKey,
-                );
+                const response = await fetch(config.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({ ...this.form, started_at: this.$refs.startedAt.value }),
+                });
+                const body = await response.json().catch(() => ({}));
 
-                this.addToast('✅ Nachricht gesendet!', 'success');
-                this.form = { name: '', title: '', email: '', message: '' };
-                this.cooldownEnd = Date.now() + COOLDOWN_MS;
-                localStorage.setItem(COOLDOWN_KEY, String(this.cooldownEnd));
-                this.updateCooldown();
-            } catch (error) {
-                console.error('EmailJS Error:', error);
-                this.addToast('Fehler beim Senden via EmailJS.');
-            } finally {
-                if (window.grecaptcha && recaptchaId !== null) {
-                    window.grecaptcha.reset(recaptchaId);
+                if (response.ok) {
+                    this.sent = true;
+                    this.form = { title: '', name: '', email: '', message: '', website: '' };
+                    this.addToast(body.message, 'success');
+
+                    return;
                 }
+
+                if (response.status === 422) {
+                    this.errors = body.errors ?? {};
+                }
+
+                this.addToast(
+                    response.status === 429
+                        ? 'Zu viele Nachrichten in kurzer Zeit. Bitte versuchen Sie es in ein paar Minuten erneut.'
+                        : (body.message ?? 'Die Nachricht konnte nicht gesendet werden.'),
+                );
+            } catch {
+                this.addToast('Keine Verbindung. Bitte versuchen Sie es erneut oder schreiben Sie uns per E-Mail.');
+            } finally {
                 this.loading = false;
             }
-        },
-
-        updateCooldown() {
-            const remaining = Math.max(0, this.cooldownEnd - Date.now());
-
-            if (remaining <= 0) {
-                if (this.cooldownActive) {
-                    this.$nextTick(() => this.initRecaptcha());
-                }
-                this.cooldownActive = false;
-                this.cooldownDisplay = '0:00';
-                localStorage.removeItem(COOLDOWN_KEY);
-
-                return;
-            }
-
-            this.cooldownActive = true;
-            const minutes = Math.floor(remaining / 60000);
-            const seconds = Math.floor((remaining % 60000) / 1000);
-            this.cooldownDisplay = `${minutes}:${String(seconds).padStart(2, '0')}`;
         },
 
         addToast(message, type = 'error') {
@@ -159,7 +57,7 @@ export function contactForm(config) {
             this.toasts.push({ id, message, type });
             setTimeout(() => {
                 this.toasts = this.toasts.filter((toast) => toast.id !== id);
-            }, 4000);
+            }, 6000);
         },
     };
 }

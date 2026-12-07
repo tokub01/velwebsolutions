@@ -6,12 +6,7 @@
         ['title' => 'Remote Only', 'desc' => 'Effiziente digitale Kollaboration. Deutschlandweite Realisierung.'],
     ];
 
-    $formConfig = [
-        'serviceId' => config('services.emailjs.service_id'),
-        'templateId' => config('services.emailjs.template_id'),
-        'publicKey' => config('services.emailjs.public_key'),
-        'recaptchaSiteKey' => config('services.recaptcha.site_key'),
-    ];
+    $formConfig = ['action' => route('kontakt.store')];
 
     $inputClass = 'w-full p-4 md:p-6 rounded-2xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-red-600 outline-hidden transition-all font-bold italic';
     $labelClass = 'block text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-4 italic';
@@ -86,57 +81,56 @@
                         </div>
                     </div>
 
-                    <div x-show="consent" x-cloak>
-                        <div x-show="cooldownActive" class="bg-gray-900 p-8 md:p-10 rounded-[2rem] text-white shadow-2xl mb-12 flex flex-col sm:flex-row items-center gap-6 border-l-8 border-red-600">
-                            <div class="bg-red-600 p-4 rounded-2xl text-white text-3xl">✓</div>
-                            <div class="text-center sm:text-left">
-                                <h3 class="text-xl md:text-2xl font-black italic uppercase tracking-tighter">Nachricht im System</h3>
-                                <p class="text-gray-400 italic font-medium">Nächster Versand in: <span class="text-red-500 font-mono" x-text="cooldownDisplay"></span></p>
+                    <div x-show="sent" x-cloak class="bg-gray-900 p-8 md:p-10 rounded-[2rem] text-white shadow-2xl mb-12 flex flex-col sm:flex-row items-center gap-6 border-l-8 border-red-600">
+                        <div class="bg-red-600 p-4 rounded-2xl text-white text-3xl">✓</div>
+                        <div class="text-center sm:text-left">
+                            <h3 class="text-xl md:text-2xl font-black italic uppercase tracking-tighter">Nachricht im System</h3>
+                            <p class="text-gray-400 italic font-medium">Ich melde mich in der Regel innerhalb von 24 Stunden.</p>
+                        </div>
+                    </div>
+
+                    <form x-show="!sent" @submit.prevent="submit" class="space-y-4 md:space-y-6">
+                        <input type="hidden" x-ref="startedAt" value="{{ Crypt::encryptString((string) now()->timestamp) }}">
+                        {{-- Honeypot: hidden from people, bots fill it in. --}}
+                        <div class="hidden" aria-hidden="true">
+                            <label>Website <input type="text" x-model="form.website" tabindex="-1" autocomplete="off"></label>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="contact-title" class="{{ $labelClass }}">Betreff *</label>
+                            <input id="contact-title" type="text" x-model="form.title" placeholder="Worum geht es?" class="{{ $inputClass }}" maxlength="150" required />
+                            <p x-show="errors.title" x-text="errors.title?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                            <div class="space-y-1">
+                                <label for="contact-name" class="{{ $labelClass }}">Name *</label>
+                                <input id="contact-name" type="text" x-model="form.name" placeholder="Ihr Name" class="{{ $inputClass }}" maxlength="120" autocomplete="name" required />
+                                <p x-show="errors.name" x-text="errors.name?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
+                            </div>
+                            <div class="space-y-1">
+                                <label for="contact-email" class="{{ $labelClass }}">E-Mail *</label>
+                                <input id="contact-email" type="email" x-model="form.email" placeholder="mail@beispiel.de" class="{{ $inputClass }}" maxlength="190" autocomplete="email" required />
+                                <p x-show="errors.email" x-text="errors.email?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
                             </div>
                         </div>
 
-                        <form x-show="!cooldownActive" @submit.prevent="submit" class="space-y-4 md:space-y-6">
-                            <div class="space-y-1">
-                                <label class="{{ $labelClass }}">Betreff *</label>
-                                <input type="text" x-model="form.title" placeholder="Worum geht es?" class="{{ $inputClass }}" required />
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                                <div class="space-y-1">
-                                    <label class="{{ $labelClass }}">Name *</label>
-                                    <input type="text" x-model="form.name" placeholder="Ihr Name" class="{{ $inputClass }}" required />
-                                </div>
-                                <div class="space-y-1">
-                                    <label class="{{ $labelClass }}">E-Mail *</label>
-                                    <input type="email" x-model="form.email" placeholder="mail@beispiel.de" class="{{ $inputClass }}" required />
-                                </div>
-                            </div>
-
-                            <div class="space-y-1">
-                                <label class="{{ $labelClass }}">Nachricht *</label>
-                                <textarea x-model="form.message" rows="5" placeholder="Beschreiben Sie Ihr Vorhaben..." class="{{ $inputClass }}" required></textarea>
-                            </div>
-
-                            <div x-ref="recaptcha" class="mt-2 min-h-[1px]"></div>
-
-                            <button
-                                type="submit"
-                                x-bind:disabled="loading"
-                                class="w-full py-6 md:py-8 rounded-2xl font-black text-lg md:text-xl uppercase tracking-widest transition-all shadow-2xl active:scale-[0.98] italic"
-                                x-bind:class="loading ? 'bg-gray-300 cursor-not-allowed text-gray-500' : 'bg-red-600 text-white hover:bg-gray-900'"
-                                x-text="loading ? 'Sende Daten...' : 'Anfrage absenden →'"
-                            >Anfrage absenden →</button>
-                        </form>
-                    </div>
-
-                    <div x-show="!consent" class="bg-gray-50 border-4 border-dashed border-gray-100 p-8 md:p-16 rounded-[2rem] text-center">
-                        <div class="bg-white w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl">
-                            <x-icon name="lock" class="w-8 h-8 text-red-600" />
+                        <div class="space-y-1">
+                            <label for="contact-message" class="{{ $labelClass }}">Nachricht *</label>
+                            <textarea id="contact-message" x-model="form.message" rows="5" placeholder="Beschreiben Sie Ihr Vorhaben..." class="{{ $inputClass }}" maxlength="5000" required></textarea>
+                            <p x-show="errors.message" x-text="errors.message?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
                         </div>
-                        <h3 class="text-2xl font-black mb-4 uppercase italic tracking-tighter text-gray-900">System Lock.</h3>
-                        <p class="text-gray-500 mb-8 italic font-medium">Das Formular nutzt Google reCAPTCHA (Spamschutz) und EmailJS (Zustellung); dabei werden Daten auch in die USA übermittelt. Mit „Dienste aktivieren“ willigen Sie ein (<a href="/datenschutz" class="text-red-600 underline">Datenschutzerklärung</a>, widerruflich unter „Cookie_Einstellungen“). Ohne Einwilligung schreiben Sie uns einfach per E-Mail.</p>
-                        <button @click="activateServices" class="bg-red-600 text-white px-8 py-4 rounded-xl font-black hover:bg-black transition shadow-2xl uppercase text-xs tracking-widest italic">Dienste aktivieren</button>
-                    </div>
+
+                        <button
+                            type="submit"
+                            x-bind:disabled="loading"
+                            class="w-full py-6 md:py-8 rounded-2xl font-black text-lg md:text-xl uppercase tracking-widest transition-all shadow-2xl active:scale-[0.98] italic"
+                            x-bind:class="loading ? 'bg-gray-300 cursor-not-allowed text-gray-500' : 'bg-red-600 text-white hover:bg-gray-900'"
+                            x-text="loading ? 'Sende Daten...' : 'Anfrage absenden →'"
+                        >Anfrage absenden →</button>
+
+                        <p class="text-gray-500 text-sm italic font-medium">* Pflichtfelder. Ihre Angaben nutzen wir nur, um Ihre Anfrage zu beantworten (<a href="/datenschutz" class="text-red-600 underline">Datenschutzerklärung</a>). Das Formular braucht JavaScript; ohne schreiben Sie uns einfach per E-Mail.</p>
+                    </form>
                 </div>
 
                 <div class="order-1 lg:order-2 space-y-8 md:space-y-12">
