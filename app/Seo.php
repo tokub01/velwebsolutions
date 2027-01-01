@@ -10,7 +10,8 @@ class Seo
 {
     /**
      * The picture that link previews show, one per indexable page: file in public/ and what it says, as its text
-     * alternative. Pages without their own use the one of the start page.
+     * alternative. Pages without their own use the one of the start page. Chat apps such as WhatsApp show only the
+     * middle square, so name, headline and text stand there.
      */
     private const SHARE_IMAGES = [
         '/' => ['og-image', 'Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps.'],
@@ -20,7 +21,7 @@ class Seo
         '/app-entwickeln-lassen' => ['og-app', 'App entwickeln lassen für iOS und Android. Native Apps, Backend mit Laravel.'],
         '/webdesign-krefeld' => ['og-krefeld', 'Webdesign und Softwareentwicklung in Krefeld. Direkt mit dem Entwickler.'],
         '/leistungen' => ['og-leistungen', 'Softwareentwicklung, Websites und Apps. Alles aus einer Hand.'],
-        '/preise' => ['og-preise', 'Preise für Software, Websites und Apps. Pakete und Stundenkontingente.'],
+        '/preise' => ['og-preise', 'Preise für Software, Websites und Apps. Verbindliches Angebot vor dem Start.'],
         '/ueber-mich' => ['og-ueber-mich', 'Tobias Kubina, Laravel-Entwickler aus Krefeld.'],
         '/faq' => ['og-faq', 'Häufige Fragen zu Website und Software: Preise, Ablauf, Technik und Support.'],
         '/kontakt' => ['og-kontakt', 'Kostenloses Erstgespräch. Erzählen Sie mir, wo es hakt.'],
@@ -30,7 +31,7 @@ class Seo
     ];
 
     /** Counted up when the pictures change, so that platforms which cached an older one fetch it again. */
-    private const SHARE_VERSION = 3;
+    private const SHARE_VERSION = 4;
 
     /**
      * @return array{url: string, alt: string}
