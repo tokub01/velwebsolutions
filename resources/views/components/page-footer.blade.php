@@ -28,8 +28,8 @@
                 {{ $company['name'] }}
             </p>
             <p class="mt-5 max-w-sm text-soft">
-                Individuelle ERP- und CRM-Systeme, Websites, Portale und Apps für {{ $company['audience'] }},
-                ausschließlich mit Laravel.
+                Individuelle ERP- und CRM-Systeme, Websites, Portale und Apps für {{ $company['audience'] }}.
+                Web und Server ausschließlich mit Laravel.
                 <span class="font-bold text-ink">100&nbsp;% remote</span> aus {{ $company['town'] }}, für ganz Deutschland.
             </p>
             <a href="mailto:{{ $company['email'] }}" class="mt-4 inline-flex min-h-11 items-center font-bold break-all underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-tape">{{ $company['email'] }}</a>

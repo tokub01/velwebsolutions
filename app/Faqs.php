@@ -87,13 +87,13 @@ class Faqs
             'technologien' => [
                 'category' => 'technik',
                 'question' => 'Welche Technologien setzen Sie ein?',
-                'answer' => 'Ich arbeite ausschließlich mit Laravel (PHP). Oberflächen baue ich mit Werkzeugen aus dem Laravel-Umfeld wie Vue.js, Inertia.js und Alpine.js, dazu kommen PostgreSQL, Tailwind CSS, Docker und GitHub Actions. WordPress-Seiten entwickle ich bewusst nicht.',
+                'answer' => 'Web und Server baue ich ausschließlich mit Laravel (PHP) und Werkzeugen aus seinem Umfeld wie Livewire, Vue.js, Inertia.js und Alpine.js, dazu PostgreSQL, Tailwind CSS, Docker und GitHub Actions. Apps für iOS und Android entstehen nativ in Swift und Kotlin. WordPress-Seiten entwickle ich bewusst nicht.',
                 'links' => ['/leistungen#technik' => 'Technik ansehen'],
             ],
             'apps' => [
                 'category' => 'technik',
                 'question' => 'Entwickeln Sie auch Apps?',
-                'answer' => 'Ja, für iOS und Android. Konten, Daten und Schnittstellen laufen in einem Backend mit Laravel. Ein eigenes Beispiel ist Mildcrowd, mein soziales Netzwerk, für das ich gerade Tester suche.',
+                'answer' => 'Ja, nativ für iOS und Android, dazu die Oberfläche am PC. Konten, Daten und Schnittstellen laufen in einem Backend mit Laravel. Ein eigenes Beispiel ist Mildcrowd, mein soziales Netzwerk, für das ich gerade Tester suche.',
                 'links' => ['/app-entwickeln-lassen' => 'App entwickeln lassen'],
             ],
             'ki' => [

@@ -24,8 +24,8 @@
 
     <x-page-intro crumb="Webdesign Krefeld" :heading="$heading">
         <p class="lead">
-            Ich bin {{ $company['owner'] }}, Informatiker aus {{ $company['town'] }}. Ich entwickle ausschließlich mit Laravel:
-            Websites, Shops, ERP, CRM und Apps für Betriebe am Niederrhein und in ganz Deutschland, <span class="whitespace-nowrap">100&nbsp;% remote</span>.
+            Ich bin {{ $company['owner'] }}, Informatiker aus {{ $company['town'] }}. Websites, Shops, ERP und CRM entwickle ich
+            ausschließlich mit Laravel, dazu Apps für iOS und Android, für Betriebe am Niederrhein und in ganz Deutschland, <span class="whitespace-nowrap">100&nbsp;% remote</span>.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-cta-cover>
             <a href="#anfrage" class="btn btn-light">Kostenloses Erstgespräch anfragen</a>

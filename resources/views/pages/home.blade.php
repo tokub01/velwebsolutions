@@ -20,7 +20,7 @@
                 <h1 class="h-display">Software nach&nbsp;Maß für Handwerk und Mittelstand</h1>
                 <p class="lead mt-6">
                     Ich entwickle individuelle Software, die zu Ihren Abläufen passt: ERP- und CRM-Systeme, Websites,
-                    Portale und Apps. Ausschließlich mit Laravel, <span class="whitespace-nowrap">100&nbsp;% remote</span> und für
+                    Portale und Apps. Web und Server ausschließlich mit Laravel, <span class="whitespace-nowrap">100&nbsp;% remote</span> und für
                     <span class="whitespace-nowrap">{{ Pricing::euro($company['hourly_rate']) }} netto</span> pro Stunde.
                 </p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:*:whitespace-nowrap lg:max-w-sm lg:flex-col xl:max-w-none xl:flex-row" data-cta-cover>

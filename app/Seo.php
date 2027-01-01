@@ -55,7 +55,7 @@ class Seo
                 'addressCountry' => 'DE',
             ],
             'areaServed' => [$company['town'], 'Deutschland'],
-            'knowsAbout' => ['ERP-Software', 'CRM-Software', 'Webdesign', 'Websites', 'App-Entwicklung für iOS und Android', 'Individualsoftware', 'Laravel'],
+            'knowsAbout' => ['ERP-Software', 'CRM-Software', 'Webdesign', 'Websites', 'App-Entwicklung für iOS und Android', 'Individualsoftware', 'Laravel', 'Swift', 'Kotlin'],
             'sameAs' => [$company['linkedin']],
         ];
     }

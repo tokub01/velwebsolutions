@@ -5,7 +5,7 @@
         'Name' => $company['owner'],
         'Abschluss' => $company['degree'],
         'Position' => $company['role'],
-        'Schwerpunkt' => 'Ausschließlich Laravel: Software, Websites und Apps',
+        'Schwerpunkt' => 'Laravel für Web und Server, native Apps für iOS und Android',
         'Standort' => $company['town'],
         'Arbeitsweise' => "100\u{00A0}% remote, in ganz Deutschland",
         'Rechtsform' => 'Einzelunternehmen',
@@ -25,10 +25,10 @@
 
 <x-layouts.guest
     title="Tobias Kubina, Laravel-Entwickler | VelWebSolutions"
-    :description="$company['owner'].', '.$company['degree'].' aus '.$company['town'].': ausschließlich Laravel, 100 % remote. Bei mir sprechen Sie direkt mit dem Entwickler.'"
+    :description="$company['owner'].', '.$company['degree'].' aus '.$company['town'].': Laravel und native Apps, 100 % remote. Bei mir sprechen Sie direkt mit dem Entwickler.'"
 >
     <x-page-intro crumb="Über mich" heading="Über Tobias Kubina">
-        <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software, ausschließlich mit Laravel.</p>
+        <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software: Web und Server ausschließlich mit Laravel, Apps nativ.</p>
         <p class="max-w-2xl">
             Als studierter Informatiker betrachte ich Software als Ökosystem. Ob für Plattformen mit vielen Nutzern oder
             komplexe ERP-Strukturen: Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Tätigkeit im

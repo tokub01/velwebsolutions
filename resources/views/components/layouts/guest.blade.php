@@ -43,7 +43,7 @@
     <meta property="og:image" content="{{ \App\Seo::url(\App\Seo::SHARE_IMAGE) }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VelWebSolutions: Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps, ausschließlich mit Laravel, aus Krefeld.">
+    <meta property="og:image:alt" content="VelWebSolutions: Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps. Mit Laravel entwickelt, aus Krefeld.">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
