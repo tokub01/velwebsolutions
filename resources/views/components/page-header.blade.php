@@ -85,30 +85,35 @@
 </header>
 
 <div id="mobile-menu" popover class="mobile-menu lg:hidden">
-    <div class="flex items-center justify-between gap-4">
-        <p class="font-bold text-soft">Navigation</p>
-        <button type="button" popovertarget="mobile-menu" popovertargetaction="hide" class="icon-btn" aria-label="Menü schließen">
-            <x-icon name="x" class="size-6" />
-        </button>
+    {{-- Catches taps beside the sheet; keyboard and screen readers use Escape or the close button. --}}
+    <button type="button" popovertarget="mobile-menu" popovertargetaction="hide" class="mobile-menu-backdrop" tabindex="-1" aria-hidden="true"></button>
+
+    <div class="mobile-menu-sheet">
+        <div class="flex items-center justify-between gap-4">
+            <p class="font-bold text-soft">Navigation</p>
+            <button type="button" popovertarget="mobile-menu" popovertargetaction="hide" class="icon-btn" aria-label="Menü schließen">
+                <x-icon name="x" class="size-6" />
+            </button>
+        </div>
+
+        <nav aria-label="Mobile Navigation">
+            <ul>
+                @foreach ([...$mainLinks, ...$dropdownLinks] as $link)
+                    <li>
+                        <a href="/{{ $link['path'] }}" @if (request()->is($link['path'])) aria-current="page" @endif class="menu-link">
+                            <x-icon :name="$link['icon']" class="size-5 text-soft" />
+                            {{ $link['label'] }}
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </nav>
+
+        <p class="flex items-center gap-3 py-5 text-sm">
+            <span class="dot-ok"></span>
+            <span><span class="text-soft">Verfügbarkeit:</span> <strong>Remote verfügbar</strong></span>
+        </p>
+
+        <a href="/kontakt" class="btn btn-primary w-full">Anfragen</a>
     </div>
-
-    <nav aria-label="Mobile Navigation">
-        <ul>
-            @foreach ([...$mainLinks, ...$dropdownLinks] as $link)
-                <li>
-                    <a href="/{{ $link['path'] }}" @if (request()->is($link['path'])) aria-current="page" @endif class="menu-link">
-                        <x-icon :name="$link['icon']" class="size-5 text-soft" />
-                        {{ $link['label'] }}
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </nav>
-
-    <p class="flex items-center gap-3 py-5 text-sm">
-        <span class="dot-ok"></span>
-        <span><span class="text-soft">Verfügbarkeit:</span> <strong>Remote verfügbar</strong></span>
-    </p>
-
-    <a href="/kontakt" class="btn btn-primary w-full">Anfragen</a>
 </div>

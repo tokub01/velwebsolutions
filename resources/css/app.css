@@ -400,52 +400,64 @@
         }
     }
 
-    /* Mobile menu: a bottom sheet built on the Popover API, reachable with the thumb. */
+    /*
+     * Mobile menu: a bottom sheet built on the Popover API, reachable with the thumb. The popover covers the whole
+     * screen and dims it itself, so a tap beside the sheet stays inside the menu and never reaches the page behind.
+     */
     .mobile-menu {
         position: fixed;
-        inset: auto 0 0 0;
+        inset: 0;
+        flex-direction: column;
         width: 100%;
+        height: 100%;
         max-width: 100%;
-        max-height: 90dvh;
+        max-height: 100%;
         margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        background: rgb(8 12 18 / 0);
+        color: var(--ink);
+        transition:
+            background-color 0.3s,
+            overlay 0.3s allow-discrete,
+            display 0.3s allow-discrete;
+    }
+
+    .mobile-menu-backdrop {
+        flex: 1;
+        min-height: 10dvh;
+        touch-action: none;
+    }
+
+    .mobile-menu-sheet {
+        max-height: 90dvh;
         padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
         overflow-y: auto;
         overscroll-behavior: contain;
-        border: 0;
         border-top: 1px solid var(--line);
         border-radius: 1.25rem 1.25rem 0 0;
         background: var(--surface);
-        color: var(--ink);
         translate: 0 100%;
-        transition:
-            translate 0.3s cubic-bezier(0.22, 0.9, 0.24, 1),
-            overlay 0.3s allow-discrete,
-            display 0.3s allow-discrete;
-
-        &::backdrop {
-            background: rgb(8 12 18 / 0);
-            transition:
-                background-color 0.3s,
-                overlay 0.3s allow-discrete,
-                display 0.3s allow-discrete;
-        }
+        transition: translate 0.3s cubic-bezier(0.22, 0.9, 0.24, 1);
     }
 
     .mobile-menu:popover-open {
-        translate: 0 0;
+        display: flex;
+        background: rgb(8 12 18 / 0.55);
 
-        &::backdrop {
-            background: rgb(8 12 18 / 0.55);
+        .mobile-menu-sheet {
+            translate: 0 0;
         }
     }
 
     @starting-style {
         .mobile-menu:popover-open {
-            translate: 0 100%;
+            background: rgb(8 12 18 / 0);
         }
 
-        .mobile-menu:popover-open::backdrop {
-            background: rgb(8 12 18 / 0);
+        .mobile-menu:popover-open .mobile-menu-sheet {
+            translate: 0 100%;
         }
     }
 
@@ -453,12 +465,14 @@
     @supports not selector(:popover-open) {
         .mobile-menu {
             z-index: 50;
-
-            &:not(.is-open) {
-                display: none;
-            }
+            display: none;
 
             &.is-open {
+                display: flex;
+                background: rgb(8 12 18 / 0.55);
+            }
+
+            &.is-open .mobile-menu-sheet {
                 translate: 0 0;
             }
         }
@@ -733,17 +747,10 @@
     display: none !important;
 }
 
-/*
- * While the mobile menu is open, the page behind it neither scrolls nor reacts: the popover's backdrop lets taps
- * through by default, so a tap on the dimmed area would also follow whatever link happens to be there.
- */
+/* The page behind the open mobile menu does not scroll. */
 @media (width < 64rem) {
     :root:has(.mobile-menu:popover-open) {
         overflow: hidden;
-
-        body > :not(.mobile-menu) {
-            pointer-events: none;
-        }
     }
 }
 
