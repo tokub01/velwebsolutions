@@ -94,6 +94,7 @@
                     @endforeach
                 </tbody>
             </table>
+            <p>{{ config('company.pace_short') }}</p>
             <p>Netto heißt ohne Umsatzsteuer. Mein Angebot richtet sich ausschließlich an Unternehmen; wer vorsteuerabzugsberechtigt ist, holt sich die Steuer zurück.</p>
             <p>Was Sie bekommen und wie ich arbeite, steht unter <a href="/website-erstellen-lassen">Website erstellen lassen</a>.</p>
         </div>

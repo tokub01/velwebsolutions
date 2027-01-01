@@ -24,7 +24,7 @@
 
     $faqs = [
         'Was kostet Individualsoftware?' => "Das hängt vom Umfang ab. Eine Stunde kostet bei mir {$rate} netto, und vor dem Start erhalten Sie ein verbindliches Angebot mit Stundenkontingent.",
-        'Wie lange dauert die Entwicklung?' => "Eine Webanwendung mit {$large['hours']} Stunden dauert {$large['duration']}. Größere Systeme plane ich im Angebot mit einem Zeitplan.",
+        'Wie lange dauert die Entwicklung?' => "Für eine Webanwendung mit {$large['hours']} Stunden plane ich mit einer Dauer {$large['duration']}. Größere Systeme entstehen in Bausteinen, jeweils mit eigenem Zeitplan im Angebot.",
         'Geht auch beides zusammen?' => 'Ja. Sie behalten das Standardprogramm dort, wo es passt, und eine eigene Anwendung schließt die Lücke. Voraussetzung ist eine Schnittstelle (API).',
     ];
 
