@@ -38,7 +38,7 @@
                 <section id="abschnitt-01">
                     <h2><span class="text-soft">01</span> Verantwortung</h2>
                     <address>
-                        <p><strong class="text-xl">Tobias Kubina, B.Sc.</strong><br>VelWebSolutions</p>
+                        <p><strong class="text-xl">{{ config('company.legal_name') }}</strong></p>
                         <p>Gubener Str. 14, 47829 Krefeld, Deutschland</p>
                     </address>
                     <div class="mt-5 flex flex-col gap-3 sm:flex-row">
