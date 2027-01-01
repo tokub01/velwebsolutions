@@ -23,7 +23,7 @@
     ];
 @endphp
 
-<x-layouts.guest :title="$title" :description="$description" enquiry="#anfrage">
+<x-layouts.guest :title="$title" :description="$description" type="article" enquiry="#anfrage">
     <x-structured-data :data="$structuredData" />
 
     <x-page-intro crumb="Website-Kosten" :parent="['Ratgeber' => '/ratgeber']" :heading="$heading">

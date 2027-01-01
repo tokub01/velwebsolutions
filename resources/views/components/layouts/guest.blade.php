@@ -11,11 +11,14 @@
     'robots' => null,
     'enquiry' => '/kontakt',
     'bar' => true,
+    'type' => 'website',
 ])
 
 @php
     $description ??= 'Individuelle Software für '.config('company.audience').': ERP, CRM, Websites, Shops und Apps. 100 % remote aus '
         .config('company.town').', '.\App\Pricing::euro(config('company.hourly_rate')).' netto pro Stunde.';
+
+    $shareImage = \App\Seo::shareImage();
 @endphp
 
 <!DOCTYPE html>
@@ -31,6 +34,8 @@
     @if ($robots)
         <meta name="robots" content="{{ $robots }}">
     @else
+        {{-- Search results may show the large picture of the page. --}}
+        <meta name="robots" content="max-image-preview:large">
         <link rel="canonical" href="{{ \App\Seo::currentUrl() }}">
     @endif
     <meta property="og:site_name" content="{{ config('company.name') }}">
@@ -39,11 +44,11 @@
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ \App\Seo::currentUrl() }}">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ \App\Seo::url(\App\Seo::SHARE_IMAGE) }}">
+    <meta property="og:type" content="{{ $type }}">
+    <meta property="og:image" content="{{ $shareImage['url'] }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VelWebSolutions: Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps. Mit Laravel entwickelt, aus Krefeld.">
+    <meta property="og:image:alt" content="{{ $shareImage['alt'] }}">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

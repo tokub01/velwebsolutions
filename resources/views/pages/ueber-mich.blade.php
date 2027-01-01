@@ -34,6 +34,11 @@
             komplexe ERP-Strukturen: Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Tätigkeit im
             Enterprise-Umfeld konzipiere ich für den Mittelstand digitale Schaltzentralen.
         </p>
+        <p class="max-w-2xl">
+            Was ich für Betriebe baue: <a href="/erp-software" class="link">ERP-Software</a>,
+            <a href="/crm-software" class="link">CRM-Software</a>, <a href="/website-erstellen-lassen" class="link">Websites</a> und
+            <a href="/app-entwickeln-lassen" class="link">Apps für iOS und Android</a>.
+        </p>
 
         <x-slot:aside>
             <x-portrait sizes="(min-width: 1024px) 420px, calc(100vw - 40px)" priority class="mx-auto block aspect-square w-full max-w-md mask-[linear-gradient(to_right,transparent,#000_12%)] object-cover mix-blend-lighten" />
