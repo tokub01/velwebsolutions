@@ -14,7 +14,7 @@
 @endphp
 
 <figure {{ $attributes->merge(['class' => 'relative md:pb-12']) }}>
-    <div role="img" aria-label="Beispiel einer Auftragsverwaltung für einen Handwerksbetrieb: die Aufträge eines Tages mit Uhrzeit, Kunde und Stand">
+    <div data-nosnippet role="img" aria-label="Beispiel einer Auftragsverwaltung für einen Handwerksbetrieb: die Aufträge eines Tages mit Uhrzeit, Kunde und Stand">
         <div class="mock overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
             <div class="mock-line flex items-center gap-3 border-b px-4 py-3">
                 <span class="grid size-7 place-items-center rounded-lg bg-accent text-xs font-extrabold text-white">MH</span>

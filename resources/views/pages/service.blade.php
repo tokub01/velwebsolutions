@@ -19,12 +19,12 @@
             @if ($page['packages'])
                 <a href="#preise" class="btn btn-secondary">Preise ansehen</a>
             @else
-                <a href="#rechner" class="btn btn-secondary">Zum Rechner</a>
+                <a href="#rechner" class="btn btn-secondary">{{ $page['calculator'] ? 'Preis berechnen' : 'Zum Rechner' }}</a>
             @endif
         </div>
 
         <x-slot:aside>
-            <x-dynamic-component :component="['erp' => 'app-preview', 'crm' => 'crm-preview', 'websites' => 'web-preview'][$key]" />
+            <x-dynamic-component :component="['erp' => 'app-preview', 'crm' => 'crm-preview', 'websites' => 'web-preview', 'app' => 'phone-preview'][$key]" />
         </x-slot:aside>
     </x-page-intro>
 
@@ -57,6 +57,18 @@
         </div>
     </section>
 
+    @if ($key === 'app')
+        <x-mildcrowd heading="Eine App von mir: Mildcrowd" :tinted="false" />
+    @endif
+
+    @if ($page['calculator'])
+        <section id="rechner" class="wrap section border-t border-line">
+            <h2 class="h-section">Was kostet eine App?</h2>
+            <p class="lead mt-4">Der Preis richtet sich nach den Stunden. Wählen Sie ein Kontingent und sehen Sie, was herauskommt.</p>
+            <x-price-calculator class="mt-10" :presets="false" :hint="false" />
+        </section>
+    @endif
+
     @if ($page['savings'])
         <section id="rechner" class="wrap section">
             <h2 class="h-section">Was kostet Sie die Handarbeit?</h2>
@@ -66,7 +78,7 @@
 
     @if ($page['packages'])
         <section id="preise" class="wrap section">
-            <h2 class="h-section">Preise und Dauer</h2>
+            <h2 class="h-section">Website-Preise und Dauer</h2>
             <p class="lead mt-4">
                 Drei Größen als Ausgangspunkt, gerechnet mit {{ \App\Pricing::euro($company['hourly_rate']) }} netto je Stunde.
                 Den genauen Preis nennt das verbindliche Angebot.
@@ -96,9 +108,9 @@
         </section>
     @endif
 
-    <section @class(['border-y border-line bg-subtle' => $page['savings'] || $page['packages']])>
+    <section @class(['border-y border-line bg-subtle' => $page['savings'] || $page['packages'] || $page['calculator']])>
         <div class="wrap section">
-            <h2 class="h-section">Fertig kaufen oder nach Maß?</h2>
+            <h2 class="h-section">{{ $page['compareHeading'] }}</h2>
             <div class="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
                 <div class="border-t-4 border-line-strong pt-5">
                     <h3 class="h-item">{{ $page['standardHeading'] }}</h3>
@@ -124,7 +136,7 @@
     </section>
 
     <section class="wrap section grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-        <h2 class="h-section">Häufige Fragen</h2>
+        <h2 class="h-section">{{ $page['faqHeading'] }}</h2>
         <x-faq-list :faqs="$page['faqs']" />
     </section>
 

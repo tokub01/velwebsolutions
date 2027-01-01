@@ -5,6 +5,7 @@
         'Name' => $company['owner'],
         'Abschluss' => $company['degree'],
         'Position' => $company['role'],
+        'Schwerpunkt' => 'Ausschließlich Laravel: Software, Websites und Apps',
         'Standort' => $company['town'],
         'Arbeitsweise' => "100\u{00A0}% remote, in ganz Deutschland",
         'Rechtsform' => 'Einzelunternehmen',
@@ -23,11 +24,11 @@
 @endphp
 
 <x-layouts.guest
-    title="Tobias Kubina, Softwareentwickler in Krefeld | VelWebSolutions"
-    :description="$company['owner'].', '.$company['degree'].' und '.$company['role'].' aus '.$company['town'].', 100 % remote: Bei mir sprechen Sie direkt mit dem Entwickler.'"
+    title="Tobias Kubina, Laravel-Entwickler | VelWebSolutions"
+    :description="$company['owner'].', '.$company['degree'].' aus '.$company['town'].': ausschließlich Laravel, 100 % remote. Bei mir sprechen Sie direkt mit dem Entwickler.'"
 >
-    <x-page-intro crumb="Über mich" heading="Über mich">
-        <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software.</p>
+    <x-page-intro crumb="Über mich" heading="Über Tobias Kubina">
+        <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software, ausschließlich mit Laravel.</p>
         <p class="max-w-2xl">
             Als studierter Informatiker betrachte ich Software als Ökosystem. Ob für Plattformen mit vielen Nutzern oder
             komplexe ERP-Strukturen: Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Tätigkeit im
@@ -53,7 +54,7 @@
 
     <section class="border-y border-line bg-subtle">
         <div class="wrap section">
-            <h2 class="h-section">Erfahrung</h2>
+            <h2 class="h-section">Erfahrung in der Software&shy;entwicklung</h2>
             <div class="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
                 @foreach ($experience as $entry)
                     <div class="border-t-4 border-tape pt-5">
@@ -66,7 +67,7 @@
     </section>
 
     <section class="wrap section grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-        <h2 class="h-section">Standards</h2>
+        <h2 class="h-section">Meine Standards beim Entwickeln</h2>
         <div>
             <dl class="border-t border-line">
                 @foreach ($standards as $standard)
@@ -84,6 +85,8 @@
             </figure>
         </div>
     </section>
+
+    <x-mildcrowd />
 
     <x-cta />
 </x-layouts.guest>

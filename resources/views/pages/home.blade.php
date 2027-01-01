@@ -11,16 +11,16 @@
     $pages = ServicePages::all();
 @endphp
 
-<x-layouts.guest title="ERP, CRM und Websites nach Maß aus Krefeld | VelWebSolutions" enquiry="#anfrage">
+<x-layouts.guest title="Individuelle Software, Websites und Apps | VelWebSolutions" enquiry="#anfrage">
     <x-structured-data :data="[Seo::business(), Seo::website()]" />
 
     <div class="on-night overflow-x-clip">
         <div class="wrap grid gap-12 pt-8 pb-14 md:pt-14 md:pb-20 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-                <h1 class="h-display">Software nach&nbsp;Maß für Ihren&nbsp;Betrieb</h1>
+                <h1 class="h-display">Software nach&nbsp;Maß für Handwerk und Mittelstand</h1>
                 <p class="lead mt-6">
-                    ERP- und CRM-Systeme, Websites und Portale für {{ $company['audience'] }}. Zugeschnitten auf Ihre
-                    Abläufe, <span class="whitespace-nowrap">100&nbsp;% remote</span> und für
+                    Ich entwickle individuelle Software, die zu Ihren Abläufen passt: ERP- und CRM-Systeme, Websites,
+                    Portale und Apps. Ausschließlich mit Laravel, <span class="whitespace-nowrap">100&nbsp;% remote</span> und für
                     <span class="whitespace-nowrap">{{ Pricing::euro($company['hourly_rate']) }} netto</span> pro Stunde.
                 </p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:*:whitespace-nowrap lg:max-w-sm lg:flex-col xl:max-w-none xl:flex-row" data-cta-cover>
@@ -38,7 +38,7 @@
 
     <section id="preise" class="wrap section">
         <div class="max-w-3xl">
-            <h2 class="h-section">{{ Pricing::euro($company['hourly_rate']) }} netto pro Stunde</h2>
+            <h2 class="h-section">Preise: {{ Pricing::euro($company['hourly_rate']) }} netto pro Stunde</h2>
             <p class="lead mt-4">
                 Sie buchen ein Stundenkontingent, so groß, wie Ihr Vorhaben es braucht. Hier sehen Sie, was dabei
                 herauskommt.
@@ -52,13 +52,14 @@
 
     <section class="border-y border-line bg-subtle">
         <div class="wrap section">
-            <h2 class="h-section">Was ich baue</h2>
+            <h2 class="h-section max-w-3xl">ERP, CRM, Websites und Apps, die ich entwickle</h2>
 
-            <div class="mt-10 grid gap-x-8 gap-y-14 md:mt-14 lg:grid-cols-3">
+            <div class="mt-10 grid gap-x-8 gap-y-14 md:mt-14 sm:grid-cols-2 xl:grid-cols-4">
                 @foreach ([
-                    'erp' => ['ERP-Systeme', 'Angebote und Rechnungen entstehen noch von Hand?', 'Ihre gewachsenen Abläufe in einem System, mit automatisierten Schritten, Rollen und Rechten.', 'Mehr zu ERP-Software'],
-                    'crm' => ['CRM-Systeme', 'Anfragen bleiben in Postfächern liegen?', 'Anfragen, Angebote und Zahlungen an einem Ort, statt in Postfächern und Tabellen.', 'Mehr zum CRM-System'],
+                    'erp' => ['ERP-Software', 'Angebote und Rechnungen entstehen noch von Hand?', 'Ihre gewachsenen Abläufe in einem System, mit automatisierten Schritten, Rollen und Rechten.', 'Mehr zu ERP-Software'],
+                    'crm' => ['CRM-Software', 'Anfragen bleiben in Postfächern liegen?', 'Anfragen, Angebote und Zahlungen an einem Ort, statt in Postfächern und Tabellen.', 'Mehr zur CRM-Software'],
                     'websites' => ['Websites, Shops und Portale', 'Die Website bringt keine Anfragen?', 'Schnell, ohne WordPress und ohne monatliche Lizenzgebühren, mit Datenschutz von Anfang an.', 'Website erstellen lassen'],
+                    'app' => ['Apps für iOS und Android', 'Unterwegs hilft Ihr Programm nicht weiter?', 'Eine App für Ihr Team oder Ihre Kunden, verbunden mit Ihrer Software.', 'App entwickeln lassen'],
                 ] as $key => [$heading, $question, $text, $link])
                     {{-- The link covers the whole card. --}}
                     <article class="group relative flex flex-col">
@@ -78,7 +79,7 @@
     </section>
 
     <section class="wrap section">
-        <h2 class="h-section">So läuft ein Projekt</h2>
+        <h2 class="h-section">So läuft ein Softwareprojekt</h2>
 
         <x-process class="mt-10 md:mt-14" />
     </section>
@@ -105,9 +106,11 @@
         </div>
     </section>
 
+    <x-mildcrowd />
+
     <section class="wrap section grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div>
-            <h2 class="h-section">Häufige Fragen</h2>
+            <h2 class="h-section">Häufige Fragen zu Preisen und Ablauf</h2>
             <p class="mt-4"><a href="/faq" class="more-link">Alle Fragen ansehen</a></p>
         </div>
         <div class="accordion border-t border-line">
@@ -126,7 +129,7 @@
     <section class="border-t border-line">
         <div class="wrap section">
             <div class="flex flex-wrap items-baseline justify-between gap-x-8">
-                <h2 class="h-section">Ratgeber</h2>
+                <h2 class="h-section">Ratgeber zu Websites und Software</h2>
                 <a href="/ratgeber" class="more-link">Alle Ratgeber</a>
             </div>
             <div class="mt-10 grid gap-6 md:grid-cols-2">

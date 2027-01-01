@@ -9,21 +9,22 @@ use Illuminate\Support\Facades\Blade;
  */
 
 dataset('pages', [
-    'home' => ['/', 'ERP, CRM und Websites nach Maß aus Krefeld | VelWebSolutions', 'Software nach&nbsp;Maß für Ihren&nbsp;Betrieb'],
-    'leistungen' => ['/leistungen', 'Leistungen: ERP, CRM, Websites und Support | VelWebSolutions', 'ERP-Systeme'],
-    'preise' => ['/preise', 'Preise und Ablauf | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
-    'ueber-mich' => ['/ueber-mich', 'Tobias Kubina, Softwareentwickler in Krefeld | VelWebSolutions', 'Geschäftskritische Systeme'],
-    'faq' => ['/faq', 'Häufige Fragen zu Preisen und Ablauf | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
+    'home' => ['/', 'Individuelle Software, Websites und Apps | VelWebSolutions', 'Software nach&nbsp;Maß für Handwerk und Mittelstand'],
+    'leistungen' => ['/leistungen', 'Softwareentwicklung, Websites und Apps | VelWebSolutions', 'ERP-Software nach Maß'],
+    'preise' => ['/preise', 'Preise für Software, Websites und Apps | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
+    'ueber-mich' => ['/ueber-mich', 'Tobias Kubina, Laravel-Entwickler | VelWebSolutions', 'Geschäftskritische Systeme'],
+    'faq' => ['/faq', 'Fragen zu Website- und Softwarekosten | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
     'kontakt' => ['/kontakt', 'Kostenloses Erstgespräch anfragen | VelWebSolutions', 'Ihre Anfrage'],
     'impressum' => ['/impressum', 'Impressum | VelWebSolutions', 'DE459259380'],
     'datenschutz' => ['/datenschutz', 'Datenschutz &amp; Compliance | VelWebSolutions', 'Drittanbieter & Hosting'],
     'erp' => ['/erp-software', 'ERP-Software für Handwerk und kleine Unternehmen | VelWebSolutions', 'Was Ihr ERP-System übernehmen kann'],
-    'crm' => ['/crm-software', 'CRM-System für Handwerk und Mittelstand | VelWebSolutions', 'Wenn Anfragen liegen bleiben'],
+    'crm' => ['/crm-software', 'CRM-Software für Handwerker und Mittelstand | VelWebSolutions', 'Wenn Anfragen liegen bleiben'],
     'websites' => ['/website-erstellen-lassen', 'Website erstellen lassen: Preise und Dauer | VelWebSolutions', 'Preise und Dauer'],
-    'krefeld' => ['/webdesign-krefeld', 'Webdesign und Softwareentwicklung in Krefeld | VelWebSolutions', 'Ein Ansprechpartner statt Agentur'],
+    'app' => ['/app-entwickeln-lassen', 'App entwickeln lassen für iOS und Android | VelWebSolutions', 'Was Ihre App übernehmen kann'],
+    'krefeld' => ['/webdesign-krefeld', 'Webdesign und Softwareentwicklung in Krefeld | VelWebSolutions', 'Ihr Entwickler aus Krefeld statt Agentur'],
     'ratgeber' => ['/ratgeber', 'Ratgeber zu Websites und Software | VelWebSolutions', 'Individualsoftware oder Standardsoftware?'],
-    'website-kosten' => ['/ratgeber/was-kostet-eine-website', 'Was kostet eine Website 2027? | VelWebSolutions', 'So vergleichen Sie Angebote'],
-    'individualsoftware' => ['/ratgeber/individualsoftware-oder-standardsoftware', 'Individualsoftware oder Standardsoftware? | VelWebSolutions', 'Wann sich Individualsoftware lohnt'],
+    'website-kosten' => ['/ratgeber/was-kostet-eine-website', 'Was kostet eine Website 2027? | VelWebSolutions', 'So vergleichen Sie Website-Angebote'],
+    'individualsoftware' => ['/ratgeber/individualsoftware-oder-standardsoftware', 'Individualsoftware vs. Standardsoftware | VelWebSolutions', 'Wann sich Individualsoftware lohnt'],
 ]);
 
 it('renders the page inside the shared layout', function (string $uri, string $title, string $content) {
@@ -48,7 +49,7 @@ it('lets the edge cache the pages', function (string $uri) {
         ->toContain('public')
         ->toContain('s-maxage=3600')
         ->toContain('max-age=300');
-})->with(['/', '/leistungen', '/preise', '/datenschutz', '/erp-software', '/crm-software', '/website-erstellen-lassen', '/webdesign-krefeld', '/ratgeber/was-kostet-eine-website']);
+})->with(['/', '/leistungen', '/preise', '/datenschutz', '/erp-software', '/crm-software', '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/ratgeber/was-kostet-eine-website']);
 
 // The contact page carries a fresh timestamp for the spam check, so no cache may serve an old copy.
 it('keeps the contact page out of every cache', function () {
@@ -123,12 +124,12 @@ it('has no broken internal links or anchors', function (string $uri) {
     }
 })->with([
     '/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/impressum', '/datenschutz', '/erp-software',
-    '/crm-software', '/website-erstellen-lassen', '/webdesign-krefeld', '/ratgeber', '/ratgeber/was-kostet-eine-website',
+    '/crm-software', '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/ratgeber', '/ratgeber/was-kostet-eine-website',
     '/ratgeber/individualsoftware-oder-standardsoftware',
 ]);
 
 it('falls back to the default description', function () {
-    $description = 'Software nach Maß aus Krefeld, 100 % remote: ERP, CRM, Websites und Shops für Handwerk, Handel und Mittelstand. Erstgespräch kostenlos, '.Pricing::euro(125).' netto pro Stunde.';
+    $description = 'Individuelle Software für Handwerk, Handel und Mittelstand: ERP, CRM, Websites, Shops und Apps. 100 % remote aus Krefeld, '.Pricing::euro(125).' netto pro Stunde.';
 
     $this->get('/')
         ->assertSee('<meta name="description" content="'.$description.'">', false)
@@ -137,8 +138,8 @@ it('falls back to the default description', function () {
 
 it('uses page specific descriptions and titles for search results and link previews', function () {
     $this->get('/faq')
-        ->assertSee('<meta name="description" content="Was heißt netto, wie lange dauert ein Projekt, wem gehört die Software? Antworten zu Preisen, Ablauf, Technik und Support.">', false)
-        ->assertSee('<meta property="og:title" content="Häufige Fragen zu Preisen und Ablauf | VelWebSolutions">', false);
+        ->assertSee('<meta name="description" content="Was kostet eine Website oder Software, wie lange dauert ein Projekt, wem gehört der Code? Antworten zu Preisen, Ablauf, Technik und Support.">', false)
+        ->assertSee('<meta property="og:title" content="Fragen zu Website- und Softwarekosten | VelWebSolutions">', false);
 });
 
 it('keeps legal pages out of the search index', function (string $uri) {
@@ -161,7 +162,7 @@ it('links every page from the header, the mobile menu and the footer', function 
     preg_match('#<nav aria-label="Mobile Navigation".*?</nav>#s', $html, $mobile);
     preg_match('#<footer.*?</footer>#s', $html, $footer);
 
-    $solutionPaths = ['/erp-software', '/crm-software', '/website-erstellen-lassen', '/webdesign-krefeld', '/leistungen'];
+    $solutionPaths = ['/erp-software', '/crm-software', '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/leistungen'];
     $navigationPaths = ['/preise', '/ratgeber', '/ueber-mich', '/faq'];
 
     foreach ($solutionPaths as $path) {
@@ -194,13 +195,28 @@ it('names the current page in exactly one breadcrumb', function (string $uri, st
     ['/impressum', 'Impressum'],
     ['/datenschutz', 'Datenschutz'],
     ['/erp-software', 'ERP-Software'],
-    ['/crm-software', 'CRM-System'],
+    ['/crm-software', 'CRM-Software'],
     ['/website-erstellen-lassen', 'Website erstellen lassen'],
+    ['/app-entwickeln-lassen', 'App entwickeln lassen'],
     ['/webdesign-krefeld', 'Webdesign Krefeld'],
     ['/ratgeber', 'Ratgeber'],
     ['/ratgeber/was-kostet-eine-website', 'Website-Kosten'],
     ['/ratgeber/individualsoftware-oder-standardsoftware', 'Individualsoftware'],
 ]);
+
+it('shows Mildcrowd as the own project, with the way into its test', function (string $uri) {
+    $this->get($uri)
+        ->assertSee('href="'.config('company.mildcrowd.join').'"', false)
+        ->assertSee('Beispielansicht mit erfundenen Beiträgen.');
+})->with(['/', '/ueber-mich', '/app-entwickeln-lassen']);
+
+// The packages are website packages, so the app page must not match an app budget with one of them.
+it('calculates an app budget without naming a website package', function () {
+    $this->get('/app-entwickeln-lassen')
+        ->assertSee('id="rechner"', false)
+        ->assertDontSee('Das entspricht dem Paket');
+    $this->get('/preise')->assertSee('Das entspricht dem Paket');
+});
 
 it('renders every answer as a native exclusive accordion', function () {
     $html = $this->get('/faq')->getContent();

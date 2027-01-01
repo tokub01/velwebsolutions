@@ -4,9 +4,10 @@
 
     Usage: <x-price-calculator class="mt-10" />
     A page that lists the packages and explains "netto" itself passes :presets="false" and :explain="false"; in a
-    narrow column, "stacked" puts the parts below each other.
+    narrow column, "stacked" puts the parts below each other. The packages are website packages, so other pages hide
+    the note about the matching one with :hint="false".
 --}}
-@props(['presets' => true, 'explain' => true, 'stacked' => false])
+@props(['presets' => true, 'explain' => true, 'stacked' => false, 'hint' => true])
 
 @php
     use App\Pricing;
@@ -88,7 +89,7 @@
     </div>
 
     {{-- Invoice and next step side by side; with the explanation, the next step moves below the invoice. --}}
-    <div @class(['mt-10 grid gap-x-16 gap-y-4', 'lg:grid-cols-2' => ! $stacked])>
+    <div @class(['mt-10 grid gap-x-16 gap-y-4', 'lg:grid-cols-2' => ! $stacked, 'lg:grid-rows-[auto_1fr]' => $explain && ! $stacked])>
         <dl class="invoice lg:col-start-1">
                 <div>
                     <dt><span x-text="hours">{{ $hours }}</span> Stunden × {{ Pricing::euro($rate) }}</dt>
@@ -105,12 +106,14 @@
         </dl>
 
         <div @class(['lg:col-start-1' => $explain, 'lg:col-start-2 lg:row-start-1 lg:self-end' => ! $explain && ! $stacked])>
+            @if ($hint)
             <p class="text-soft" x-show="fit.extra === 0">
                 Das entspricht dem Paket <strong class="text-ink" x-text="fit.name">{{ $fit['name'] }}</strong>, Dauer <span class="whitespace-nowrap" x-text="fit.duration">{{ $fit['duration'] }}</span>.
             </p>
             <p class="text-soft" x-show="fit.extra > 0" x-cloak>
                 Das ist das Paket <strong class="text-ink" x-text="fit.name"></strong> plus <span x-text="fit.extra"></span> weitere Stunden.
             </p>
+            @endif
 
             <a href="/kontakt?stunden={{ $hours }}" x-bind:href="`/kontakt?stunden=${hours}`" class="btn btn-primary mt-6 w-full sm:w-auto">
                 <span>Mit <span x-text="hours">{{ $hours }}</span> Stunden anfragen</span>

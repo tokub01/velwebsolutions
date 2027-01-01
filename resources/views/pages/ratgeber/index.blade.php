@@ -5,8 +5,8 @@
 @endphp
 
 <x-layouts.guest :title="$title" :description="$description">
-    <x-page-intro crumb="Ratgeber" heading="Ratgeber">
-        <p class="lead">Antworten auf Fragen, die vor einem Auftrag kommen.</p>
+    <x-page-intro crumb="Ratgeber" heading="Ratgeber: Websites und Software">
+        <p class="lead">Antworten auf Fragen, die vor einem Auftrag kommen: was eine Website kostet und wann sich Individualsoftware lohnt.</p>
     </x-page-intro>
 
     <section class="wrap section grid gap-6 md:grid-cols-2">

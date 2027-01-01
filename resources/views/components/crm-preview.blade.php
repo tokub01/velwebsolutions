@@ -19,7 +19,7 @@
 @endphp
 
 <figure {{ $attributes->merge(['class' => 'relative sm:pb-14']) }}>
-    <div role="img" aria-label="Beispiel eines CRM-Systems: Anfragen, Angebote und Aufträge eines Handwerksbetriebs nebeneinander, mit Erinnerung an ein offenes Angebot">
+    <div data-nosnippet role="img" aria-label="Beispiel eines CRM-Systems: Anfragen, Angebote und Aufträge eines Handwerksbetriebs nebeneinander, mit Erinnerung an ein offenes Angebot">
         <div class="mock overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
             <div class="mock-line flex items-center gap-3 border-b px-4 py-3">
                 <span class="grid size-7 place-items-center rounded-lg bg-accent text-xs font-extrabold text-white">MH</span>

@@ -28,14 +28,20 @@
                 {{ $company['name'] }}
             </p>
             <p class="mt-5 max-w-sm text-soft">
-                Individuelle ERP- und CRM-Systeme, Websites und Portale für {{ $company['audience'] }}.
+                Individuelle ERP- und CRM-Systeme, Websites, Portale und Apps für {{ $company['audience'] }},
+                ausschließlich mit Laravel.
                 <span class="font-bold text-ink">100&nbsp;% remote</span> aus {{ $company['town'] }}, für ganz Deutschland.
             </p>
             <a href="mailto:{{ $company['email'] }}" class="mt-4 inline-flex min-h-11 items-center font-bold break-all underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-tape">{{ $company['email'] }}</a>
             <p class="text-soft">Antwort {{ $company['response_time'] }}.</p>
-            <a href="{{ $company['linkedin'] }}" target="_blank" rel="noopener" class="mt-3 inline-flex min-h-11 items-center gap-2.5 text-soft hover:text-ink">
-                <x-icon name="linkedin" class="size-5" /> LinkedIn
-            </a>
+            <div class="mt-3 flex flex-col items-start">
+                <a href="{{ $company['linkedin'] }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2.5 text-soft hover:text-ink">
+                    <x-icon name="linkedin" class="size-5" /> LinkedIn
+                </a>
+                <a href="{{ $company['mildcrowd']['url'] }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2.5 text-soft hover:text-ink">
+                    <x-mildcrowd-logo class="size-5" /> Mildcrowd, mein eigenes Projekt
+                </a>
+            </div>
         </div>
 
         @foreach ($columns as $heading => $pages)

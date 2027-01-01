@@ -212,7 +212,7 @@
 
         /* Two columns from here on: the headline follows the width of its column. */
         @media (min-width: 64rem) {
-            font-size: clamp(3rem, -0.2rem + 5vw, 4.25rem);
+            font-size: clamp(3rem, 0.5rem + 3.75vw, 3.5rem);
         }
     }
 
@@ -1328,6 +1328,41 @@
         background: var(--mock-bg);
         color: var(--mock-text);
         line-height: 1.5;
+    }
+
+    /* The example screen of Mildcrowd, my own product, keeps that app's colours. */
+    .mild {
+        --mild-card: #ffffff;
+        --mild-soft: #545a78;
+        --mild-current: #5560e0;
+
+        background: #f4f5fa;
+        color: #171a2e;
+        line-height: 1.5;
+    }
+
+    .mild-card {
+        background: var(--mild-card);
+        box-shadow: 0 1px 2px rgb(23 26 46 / 0.12);
+    }
+
+    .mild-soft {
+        color: var(--mild-soft);
+    }
+
+    .mild-current {
+        background: var(--mild-current);
+        color: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .mild {
+            --mild-card: #1f2340;
+            --mild-soft: #aeb3d2;
+
+            background: #14162a;
+            color: #eef0fb;
+        }
     }
 
     .mock-soft {

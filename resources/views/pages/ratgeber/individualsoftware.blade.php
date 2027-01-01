@@ -7,7 +7,9 @@
     $large = $company['packages'][2];
 
     $heading = 'Individualsoftware oder Standardsoftware?';
-    $title = $heading.' | VelWebSolutions';
+    // The large headline gets soft hyphens, so the long words break cleanly on narrow phones.
+    $headline = "Individual\u{00AD}software oder Standard\u{00AD}software?";
+    $title = 'Individualsoftware vs. Standardsoftware | VelWebSolutions';
     $description = 'Wann reicht Standardsoftware, wann lohnt sich Individualsoftware? Unterschiede, Kosten im Vergleich und eine Rechnung zum Nachmachen.';
     $published = '2027-01-01';
 
@@ -35,14 +37,14 @@
 <x-layouts.guest :title="$title" :description="$description" enquiry="#anfrage">
     <x-structured-data :data="$structuredData" />
 
-    <x-page-intro crumb="Individualsoftware" :parent="['Ratgeber' => '/ratgeber']" :heading="$heading">
+    <x-page-intro crumb="Individualsoftware" :parent="['Ratgeber' => '/ratgeber']" :heading="$headline">
         <p class="lead">Beides hat seinen Platz. So finden Sie heraus, was zu Ihrem Betrieb passt.</p>
         <p class="text-sm text-soft">Von {{ $company['owner'] }}, Stand <time datetime="{{ $published }}">Januar 2027</time></p>
     </x-page-intro>
 
     <x-guide :contents="[
         'unterschied' => 'Der Unterschied',
-        'vergleich' => 'Der Vergleich',
+        'vergleich' => 'Vor- und Nachteile',
         'standard' => 'Wann Standardsoftware passt',
         'individuell' => 'Wann sich Individualsoftware lohnt',
         'rechnen' => 'Rechnen Sie nach',
@@ -57,11 +59,11 @@
                 </p>
             </div>
 
-            <h2 id="unterschied">Der Unterschied</h2>
+            <h2 id="unterschied">Unterschied zwischen Standard- und Individualsoftware</h2>
             <p>Standardsoftware ist ein fertiges Produkt für viele Betriebe. Sie lässt sich schnell einführen und nur in Grenzen anpassen.</p>
             <p>Individualsoftware wird für einen Betrieb gebaut. Das braucht am Anfang Zeit und Geld, dafür folgt das Programm den Abläufen und wächst mit ihnen.</p>
 
-            <h2 id="vergleich">Der Vergleich</h2>
+            <h2 id="vergleich">Vor- und Nachteile im Vergleich</h2>
             <table class="price-table">
                 <caption class="sr-only">Standardsoftware und Individualsoftware im Vergleich</caption>
                 <thead>
@@ -92,6 +94,7 @@
                 <li>Ihr Ablauf unterscheidet Sie von anderen und soll so bleiben.</li>
                 <li>Gebühren je Nutzer bremsen Sie, wenn der Betrieb wächst.</li>
             </ul>
+            <p>Typische Fälle sind eine eigene <a href="/erp-software">ERP-Software</a>, eine <a href="/crm-software">CRM-Software für Handwerker</a> oder eine <a href="/app-entwickeln-lassen">eigene App</a>.</p>
 
             <h2 id="rechnen">Rechnen Sie nach</h2>
             <p>Der ehrlichste Maßstab ist die Zeit, die heute verloren geht. Stellen Sie Ihre Zahlen ein:</p>

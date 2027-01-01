@@ -14,7 +14,7 @@ function indexablePages(): array
 {
     return [
         '/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/erp-software', '/crm-software',
-        '/website-erstellen-lassen', '/webdesign-krefeld', '/ratgeber', '/ratgeber/was-kostet-eine-website',
+        '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/ratgeber', '/ratgeber/was-kostet-eine-website',
         '/ratgeber/individualsoftware-oder-standardsoftware',
     ];
 }
@@ -148,6 +148,7 @@ it('describes the business, the services and the guides in structured data', fun
     ['/', ['ProfessionalService', 'WebSite']],
     ['/erp-software', ['Service', 'ProfessionalService', 'BreadcrumbList']],
     ['/website-erstellen-lassen', ['Service', 'BreadcrumbList']],
+    ['/app-entwickeln-lassen', ['Service', 'BreadcrumbList']],
     ['/webdesign-krefeld', ['ProfessionalService', 'BreadcrumbList']],
     ['/ratgeber/was-kostet-eine-website', ['Article', 'BreadcrumbList']],
     ['/faq', ['FAQPage', 'BreadcrumbList']],
@@ -170,6 +171,7 @@ it('puts an enquiry form with its subject preselected on each landing page', fun
     ['/erp-software', 'ERP-System'],
     ['/crm-software', 'CRM-System'],
     ['/website-erstellen-lassen', 'Website oder Shop'],
+    ['/app-entwickeln-lassen', 'App für iOS und Android'],
     ['/ratgeber/was-kostet-eine-website', 'Website oder Shop'],
     ['/ratgeber/individualsoftware-oder-standardsoftware', 'Etwas anderes'],
 ]);
@@ -193,4 +195,10 @@ it('hands out a fresh timestamp that the form accepts after a moment', function 
     $this->postJson('/kontakt', $message)->assertOk();
 
     Mail::assertSentCount(1);
+});
+
+it('shows the current share picture with a text alternative', function () {
+    $this->get('/')
+        ->assertSee('<meta property="og:image" content="https://velwebsolutions.de/og-image.png?v=2">', false)
+        ->assertSee('<meta property="og:image:alt" content="VelWebSolutions: ', false);
 });

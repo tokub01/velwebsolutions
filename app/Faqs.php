@@ -57,7 +57,7 @@ class Faqs
             'kosten' => [
                 'category' => 'preise',
                 'question' => 'Welche Kosten fallen für eine professionelle Website an?',
-                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP- und CRM-Systeme kalkuliere ich individuell nach dem kostenlosen Erstgespräch.",
+                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP-Systeme, CRM-Systeme und Apps kalkuliere ich individuell nach dem kostenlosen Erstgespräch.",
                 'links' => ['/kontakt' => 'Angebot anfragen'],
             ],
             'versteckte-kosten' => [
@@ -87,8 +87,14 @@ class Faqs
             'technologien' => [
                 'category' => 'technik',
                 'question' => 'Welche Technologien setzen Sie ein?',
-                'answer' => 'Im Kern Laravel (PHP) im Backend und Vue.js, bei Bedarf mit Nuxt, im Frontend. Dazu kommen PostgreSQL, Tailwind CSS, Docker und GitHub Actions. WordPress-Seiten entwickle ich bewusst nicht.',
+                'answer' => 'Ich arbeite ausschließlich mit Laravel (PHP). Oberflächen baue ich mit Werkzeugen aus dem Laravel-Umfeld wie Vue.js, Inertia.js und Alpine.js, dazu kommen PostgreSQL, Tailwind CSS, Docker und GitHub Actions. WordPress-Seiten entwickle ich bewusst nicht.',
                 'links' => ['/leistungen#technik' => 'Technik ansehen'],
+            ],
+            'apps' => [
+                'category' => 'technik',
+                'question' => 'Entwickeln Sie auch Apps?',
+                'answer' => 'Ja, für iOS und Android. Konten, Daten und Schnittstellen laufen in einem Backend mit Laravel. Ein eigenes Beispiel ist Mildcrowd, mein soziales Netzwerk, für das ich gerade Tester suche.',
+                'links' => ['/app-entwickeln-lassen' => 'App entwickeln lassen'],
             ],
             'ki' => [
                 'category' => 'technik',

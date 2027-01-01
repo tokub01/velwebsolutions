@@ -69,7 +69,7 @@
 
         <ul class="mt-2 grid grid-cols-2 gap-2">
             @foreach ($solutions as $path => $label)
-                <li>
+                <li @class(['col-span-2' => $loop->last && $loop->count % 2 === 1])>
                     <a href="{{ $path }}" @if (request()->is(ltrim($path, '/'))) aria-current="page" @endif class="menu-tile">{{ $label }}</a>
                 </li>
             @endforeach

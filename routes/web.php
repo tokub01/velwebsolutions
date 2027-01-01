@@ -19,6 +19,7 @@ Route::middleware('cache.headers:public;max_age=300;s_maxage=3600;etag')->group(
     Route::view('/erp-software', 'pages.service', ['key' => 'erp'])->name('erp');
     Route::view('/crm-software', 'pages.service', ['key' => 'crm'])->name('crm');
     Route::view('/website-erstellen-lassen', 'pages.service', ['key' => 'websites'])->name('websites');
+    Route::view('/app-entwickeln-lassen', 'pages.service', ['key' => 'app'])->name('app-entwicklung');
     Route::view('/webdesign-krefeld', 'pages.webdesign-krefeld')->name('krefeld');
     Route::view('/ratgeber', 'pages.ratgeber.index')->name('ratgeber');
     Route::view('/ratgeber/was-kostet-eine-website', 'pages.ratgeber.website-kosten')->name('ratgeber.website-kosten');

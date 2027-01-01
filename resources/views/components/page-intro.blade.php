@@ -26,7 +26,7 @@
         <div @class([
             'mt-5 md:mt-10',
             'grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16' => $aside && ! $showcase,
-            'grid gap-10 pb-14 md:pb-20 lg:grid-cols-2 lg:items-center lg:gap-14' => $aside && $showcase,
+            'grid grid-cols-1 gap-10 pb-14 md:pb-20 lg:grid-cols-2 lg:items-center lg:gap-14' => $aside && $showcase,
         ])>
             <div @class(['lg:pb-20' => $aside && ! $showcase])>
                 <h1 @class(['h-page max-w-4xl', 'h-page-showcase' => $showcase])>{{ $heading }}</h1>

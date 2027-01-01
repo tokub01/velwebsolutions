@@ -15,9 +15,9 @@
     :description="'Kontakt zu '.$company['name'].': Schildern Sie kurz Ihr Vorhaben. Das Erstgespräch ist kostenlos, Antwort '.$company['response_time'].'.'"
     :bar="false"
 >
-    <x-page-intro crumb="Kontakt" heading="Kontakt">
+    <x-page-intro crumb="Kontakt" heading="Kostenloses Erstgespräch">
         <p class="lead">
-            Schildern Sie mir kurz Ihr Vorhaben. Das Erstgespräch ist kostenlos, und ich antworte
+            Schildern Sie mir kurz Ihr Software- oder Website-Projekt. Das Erstgespräch ist kostenlos, und ich antworte
             {{ $company['response_time'] }}.
         </p>
     </x-page-intro>

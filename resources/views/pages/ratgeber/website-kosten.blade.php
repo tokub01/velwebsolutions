@@ -36,7 +36,7 @@
         'kosten' => 'Einmalige und laufende Kosten',
         'wege' => 'Baukasten, Freelancer oder Agentur?',
         'preise' => 'Was eine Website bei mir kostet',
-        'vergleichen' => 'So vergleichen Sie Angebote',
+        'vergleichen' => 'So vergleichen Sie Website-Angebote',
         'fragen' => 'Häufige Fragen',
     ]">
         <div class="article">
@@ -95,6 +95,7 @@
                 </tbody>
             </table>
             <p>Netto heißt ohne Umsatzsteuer. Mein Angebot richtet sich ausschließlich an Unternehmen; wer vorsteuerabzugsberechtigt ist, holt sich die Steuer zurück.</p>
+            <p>Was Sie bekommen und wie ich arbeite, steht unter <a href="/website-erstellen-lassen">Website erstellen lassen</a>.</p>
         </div>
 
         <div class="mt-12">
@@ -103,7 +104,7 @@
         </div>
 
         <div class="article mt-12">
-            <h2 id="vergleichen">So vergleichen Sie Angebote</h2>
+            <h2 id="vergleichen">So vergleichen Sie Website-Angebote</h2>
             <p>Diese fünf Fragen machen Angebote vergleichbar, egal von wem sie kommen:</p>
             <ol>
                 <li><strong>Was ist enthalten?</strong> Bei mir: Design, Entwicklung, Qualitätssicherung, Launch mit Dokumentation und ein Support-Zeitraum.</li>

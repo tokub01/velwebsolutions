@@ -4,11 +4,12 @@
     use App\ServicePages;
 
     $company = config('company');
+    $heading = "Webdesign und Software\u{00AD}entwicklung in {$company['town']}";
     $pages = ServicePages::all();
     $rate = Pricing::euro($company['hourly_rate']);
 
     $title = 'Webdesign und Softwareentwicklung in Krefeld | VelWebSolutions';
-    $description = 'Webdesign und Softwareentwicklung aus Krefeld, 100 % remote: Websites, Shops, ERP und CRM. Sie sprechen direkt mit dem Entwickler.';
+    $description = 'Webdesign und Softwareentwicklung aus Krefeld, 100 % remote: Websites, Shops, Apps, ERP und CRM. Sie sprechen direkt mit dem Entwickler.';
 
     $faqs = [
         'Sitzen Sie in Krefeld?' => "Ja, {$company['name']} hat den Sitz in der {$company['street']}, {$company['zip']} {$company['town']}. Ich arbeite 100\u{00A0}% remote: Wir stimmen uns online ab, ein Termin vor Ort ist nicht nötig.",
@@ -21,10 +22,10 @@
 <x-layouts.guest :title="$title" :description="$description" enquiry="#anfrage">
     <x-structured-data :data="[Seo::business()]" />
 
-    <x-page-intro crumb="Webdesign Krefeld" heading="Webdesign und Software aus Krefeld">
+    <x-page-intro crumb="Webdesign Krefeld" :heading="$heading">
         <p class="lead">
-            Ich bin {{ $company['owner'] }}, Informatiker aus {{ $company['town'] }}. Ich entwickle Websites, Shops,
-            ERP- und CRM-Systeme für Betriebe am Niederrhein und in ganz Deutschland, <span class="whitespace-nowrap">100&nbsp;% remote</span>.
+            Ich bin {{ $company['owner'] }}, Informatiker aus {{ $company['town'] }}. Ich entwickle ausschließlich mit Laravel:
+            Websites, Shops, ERP, CRM und Apps für Betriebe am Niederrhein und in ganz Deutschland, <span class="whitespace-nowrap">100&nbsp;% remote</span>.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-cta-cover>
             <a href="#anfrage" class="btn btn-light">Kostenloses Erstgespräch anfragen</a>
@@ -34,13 +35,13 @@
 
     <section class="wrap section">
         <h2 class="h-section">Was ich für Betriebe in {{ $company['town'] }} baue</h2>
-        <div class="mt-10 grid gap-x-8 gap-y-14 lg:grid-cols-3">
-            @foreach (['websites', 'erp', 'crm'] as $key)
+        <div class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 xl:grid-cols-4">
+            @foreach (['websites', 'erp', 'crm', 'app'] as $key)
                 <article class="group relative flex flex-col">
                     <x-dynamic-component :component="'illustration.'.$pages[$key]['picture']" class="transition-shadow group-hover:shadow-xl group-hover:shadow-black/10" />
-                    <h3 class="h-item mt-6">{{ $key === 'websites' ? 'Websites, Shops und Portale' : $pages[$key]['label'] }}</h3>
+                    <h3 class="h-item mt-6">{{ ['websites' => 'Websites, Shops und Portale', 'app' => 'Apps für iOS und Android'][$key] ?? $pages[$key]['label'] }}</h3>
                     <p class="mt-2 grow text-soft">{{ $pages[$key]['lead'] }}</p>
-                    <p class="mt-2"><a href="{{ $pages[$key]['path'] }}" class="more-link after:absolute after:inset-0">Mehr zu {{ $key === 'websites' ? 'Websites' : $pages[$key]['label'] }}</a></p>
+                    <p class="mt-2"><a href="{{ $pages[$key]['path'] }}" class="more-link after:absolute after:inset-0">Mehr zu {{ ['websites' => 'Websites', 'app' => 'Apps'][$key] ?? $pages[$key]['label'] }}</a></p>
                 </article>
             @endforeach
         </div>
@@ -49,7 +50,7 @@
     <section class="on-night">
         <div class="wrap grid gap-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
             <div class="lg:order-2 lg:self-center lg:pb-24">
-                <h2 class="h-section">Ein Ansprechpartner statt Agentur</h2>
+                <h2 class="h-section">Ihr Entwickler aus {{ $company['town'] }} statt Agentur</h2>
                 <p class="lead mt-4">
                     Sie sprechen mit der Person, die Ihre Software baut. Von der ersten Frage bis zum Support nach dem
                     Launch.
@@ -69,7 +70,7 @@
     </section>
 
     <section class="wrap section grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-        <h2 class="h-section">Häufige Fragen</h2>
+        <h2 class="h-section">Fragen zu Webdesign in {{ $company['town'] }}</h2>
         <x-faq-list :faqs="$faqs" />
     </section>
 

@@ -8,6 +8,9 @@ namespace App;
  */
 class Seo
 {
+    /** The picture that link previews show. The number makes platforms that cached an older one fetch it again. */
+    public const SHARE_IMAGE = 'og-image.png?v=2';
+
     /** The address of a path on the one domain that search engines should index. */
     public static function url(string $path = '/'): string
     {
@@ -40,7 +43,7 @@ class Seo
             '@id' => self::businessId(),
             'name' => $company['name'],
             'url' => self::url(),
-            'image' => self::url('og-image.png'),
+            'image' => self::url(self::SHARE_IMAGE),
             'logo' => self::url('apple-touch-icon.png'),
             'email' => $company['email'],
             'founder' => ['@type' => 'Person', 'name' => $company['owner'], 'jobTitle' => $company['role']],
@@ -52,7 +55,7 @@ class Seo
                 'addressCountry' => 'DE',
             ],
             'areaServed' => [$company['town'], 'Deutschland'],
-            'knowsAbout' => ['ERP-Software', 'CRM-Systeme', 'Websites', 'Individualsoftware', 'Laravel'],
+            'knowsAbout' => ['ERP-Software', 'CRM-Software', 'Webdesign', 'Websites', 'App-Entwicklung für iOS und Android', 'Individualsoftware', 'Laravel'],
             'sameAs' => [$company['linkedin']],
         ];
     }
@@ -113,7 +116,7 @@ class Seo
             'datePublished' => $published,
             'dateModified' => $published,
             'inLanguage' => 'de-DE',
-            'image' => self::url('og-image.png'),
+            'image' => self::url(self::SHARE_IMAGE),
             'mainEntityOfPage' => self::currentUrl(),
             'author' => ['@type' => 'Person', 'name' => config('company.owner'), 'url' => self::url('ueber-mich')],
             'publisher' => ['@id' => self::businessId()],

@@ -14,9 +14,8 @@
 ])
 
 @php
-    $description ??= 'Software nach Maß aus '.config('company.town').', 100 % remote: ERP, CRM, Websites und Shops für '
-        .config('company.audience').'. Erstgespräch kostenlos, '
-        .\App\Pricing::euro(config('company.hourly_rate')).' netto pro Stunde.';
+    $description ??= 'Individuelle Software für '.config('company.audience').': ERP, CRM, Websites, Shops und Apps. 100 % remote aus '
+        .config('company.town').', '.\App\Pricing::euro(config('company.hourly_rate')).' netto pro Stunde.';
 @endphp
 
 <!DOCTYPE html>
@@ -41,9 +40,10 @@
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ \App\Seo::currentUrl() }}">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ asset('og-image.png') }}">
+    <meta property="og:image" content="{{ \App\Seo::url(\App\Seo::SHARE_IMAGE) }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VelWebSolutions: Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps, ausschließlich mit Laravel, aus Krefeld.">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

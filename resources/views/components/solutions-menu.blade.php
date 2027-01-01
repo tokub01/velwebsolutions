@@ -13,7 +13,7 @@
 
 <div id="solutions-menu" popover class="solutions-menu">
     <nav aria-label="Leistungen" class="wrap py-6">
-        <ul class="grid grid-cols-4 gap-4">
+        <ul class="grid grid-cols-5 gap-2 xl:gap-4">
             @foreach ($solutions as $solution)
                 <li>
                     <a href="{{ $solution['path'] }}" @if (request()->is(ltrim($solution['path'], '/'))) aria-current="page" @endif class="solution-link">

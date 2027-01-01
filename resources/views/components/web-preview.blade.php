@@ -3,7 +3,7 @@
     invented names and labelled as such.
 --}}
 <figure {{ $attributes->merge(['class' => 'relative sm:pb-12']) }}>
-    <div role="img" aria-label="Beispiel einer Website für einen Handwerksbetrieb am Computer und am Handy, mit Knopf für eine Terminanfrage">
+    <div data-nosnippet role="img" aria-label="Beispiel einer Website für einen Handwerksbetrieb am Computer und am Handy, mit Knopf für eine Terminanfrage">
         <div class="mock overflow-hidden rounded-2xl shadow-2xl shadow-black/40">
             <div class="mock-side mock-line flex items-center gap-1.5 border-b px-4 py-2.5">
                 <span class="size-2.5 rounded-full bg-[#c5cae0]"></span><span class="size-2.5 rounded-full bg-[#c5cae0]"></span><span class="size-2.5 rounded-full bg-[#c5cae0]"></span>
