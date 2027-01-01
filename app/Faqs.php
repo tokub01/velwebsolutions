@@ -57,7 +57,7 @@ class Faqs
             'kosten' => [
                 'category' => 'preise',
                 'question' => 'Welche Kosten fallen für eine professionelle Website an?',
-                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP-Systeme, CRM-Systeme und Apps kalkuliere ich individuell nach dem kostenlosen Erstgespräch.",
+                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP-Systeme, CRM-Systeme und Apps entstehen Schritt für Schritt; ich kalkuliere sie individuell nach dem kostenlosen Erstgespräch.",
                 'links' => ['/kontakt' => 'Angebot anfragen'],
             ],
             'versteckte-kosten' => [
@@ -75,7 +75,7 @@ class Faqs
             'dauer' => [
                 'category' => 'prozess',
                 'question' => 'Wie lange dauert die Entwicklung?',
-                'answer' => "Das hängt vom Umfang ab:\n{$durationList}",
+                'answer' => "Das hängt vom Umfang ab:\n{$durationList}\n\n{$company['pace']}",
                 'links' => [],
             ],
             'remote' => [

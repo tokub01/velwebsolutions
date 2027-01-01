@@ -11,6 +11,10 @@ $hourlyRate = 125;
 // Paid in three parts. The same sentence stands wherever the terms are named.
 $payment = "Bezahlt wird in drei Abschlägen: 30\u{00A0}% zum Start, 40\u{00A0}% beim vereinbarten Zwischenstand und 30\u{00A0}% bei der Abnahme.";
 
+// Project work is planned with at most this many hours a month; the durations of the packages are based on it.
+$projectHours = 32;
+$pace = "Jedes Projekt entwickle ich persönlich. Für Projektarbeit stehen bis zu {$projectHours}\u{00A0}Stunden im Monat bereit, und ich nehme nur so viele Aufträge an, wie darin zuverlässig Platz haben. Die Zeiträume sind darauf gerechnet, den verbindlichen Zeitplan erhalten Sie mit dem Angebot.";
+
 return [
 
     // The brand, and the name of the business as it belongs into the imprint and the footer.
@@ -41,12 +45,16 @@ return [
     'hourly_rate' => $hourlyRate,
     'unused_hours_months' => 6,
     'payment' => $payment,
+    'project_hours_per_month' => $projectHours,
+    // How the durations come about: in full next to the packages, in short where only a duration is named.
+    'pace' => $pace,
+    'pace_short' => "Die Dauer ist mit bis zu {$projectHours}\u{00A0}Stunden Projektarbeit im Monat gerechnet.",
 
     // 'weeks' is the same span as 'duration', for the drawing of the time scale.
     'packages' => [
-        ['name' => 'Landing Page', 'hours' => 40, 'price' => 40 * $hourlyRate, 'duration' => 'ca. 2–3 Wochen', 'weeks' => [2, 3]],
-        ['name' => 'Business-Website', 'hours' => 80, 'price' => 80 * $hourlyRate, 'duration' => 'ca. 4–6 Wochen', 'weeks' => [4, 6]],
-        ['name' => 'Shop, Portal oder Webanwendung', 'hours' => 120, 'price' => 120 * $hourlyRate, 'duration' => 'ab 8–12 Wochen', 'weeks' => [8, 12]],
+        ['name' => 'Landing Page', 'hours' => 40, 'price' => 40 * $hourlyRate, 'duration' => 'ca. 6–8 Wochen', 'weeks' => [6, 8]],
+        ['name' => 'Business-Website', 'hours' => 80, 'price' => 80 * $hourlyRate, 'duration' => 'ca. 3 Monate', 'weeks' => [12, 14]],
+        ['name' => 'Shop, Portal oder Webanwendung', 'hours' => 120, 'price' => 120 * $hourlyRate, 'duration' => 'ab 4 Monaten', 'weeks' => [17, 26]],
     ],
 
     'steps' => [
@@ -70,7 +78,7 @@ return [
     ],
 
     // What a visitor can ask about in the short enquiry form; the choice becomes the subject of the e-mail.
-    'topics' => ['ERP-System', 'CRM-System', 'Website oder Shop', 'App für iOS und Android', 'Etwas anderes'],
+    'topics' => ['Website oder Shop', 'ERP-System', 'CRM-System', 'App für iOS und Android', 'Etwas anderes'],
 
     'support' => [
         'Fehlerbehebung (Bugfixes)',

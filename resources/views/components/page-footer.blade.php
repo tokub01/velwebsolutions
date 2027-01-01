@@ -28,7 +28,7 @@
                 {{ $company['name'] }}
             </p>
             <p class="mt-5 max-w-sm text-soft">
-                Individuelle ERP- und CRM-Systeme, Websites, Portale und Apps für {{ $company['audience'] }}.
+                Websites, Portale und Webanwendungen für {{ $company['audience'] }}, dazu ERP, CRM und Apps.
                 Web und Server ausschließlich mit Laravel.
                 <span class="font-bold text-ink">100&nbsp;% remote</span> aus {{ $company['town'] }}, für ganz Deutschland.
             </p>

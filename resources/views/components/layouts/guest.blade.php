@@ -15,7 +15,7 @@
 ])
 
 @php
-    $description ??= 'Individuelle Software für '.config('company.audience').': ERP, CRM, Websites, Shops und Apps. 100 % remote aus '
+    $description ??= 'Websites, Shops und Webanwendungen für '.config('company.audience').', dazu ERP, CRM und Apps. 100 % remote aus '
         .config('company.town').', '.\App\Pricing::euro(config('company.hourly_rate')).' netto pro Stunde.';
 
     $shareImage = \App\Seo::shareImage();
