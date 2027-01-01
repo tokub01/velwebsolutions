@@ -14,7 +14,7 @@
     $faqs = [
         'Sitzen Sie in Krefeld?' => "Ja, {$company['name']} hat den Sitz in der {$company['street']}, {$company['zip']} {$company['town']}. Ich arbeite 100\u{00A0}% remote: Wir stimmen uns online ab, ein Termin vor Ort ist nicht nötig.",
         'Was kostet Webdesign bei Ihnen?' => "Eine Stunde kostet {$rate} netto. Eine Landing Page beginnt bei ".Pricing::euro($company['packages'][0]['price']).' netto, eine Business-Website bei '.Pricing::euro($company['packages'][1]['price']).' netto.',
-        'Wie erreiche ich Sie?' => "Über das Formular oder per E-Mail; eine Antwort erhalten Sie {$company['response_time']}. Telefonisch bin ich für Bestandskunden da.",
+        'Wie erreiche ich Sie?' => "Über das Formular oder per E-Mail; eine Antwort erhalten Sie {$company['response_time']}. {$company['phone_terms']}",
     ];
 
 @endphp

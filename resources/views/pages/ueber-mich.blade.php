@@ -8,6 +8,7 @@
         'Schwerpunkt' => 'Laravel für Web und Server, native Apps für iOS und Android',
         'Standort' => $company['town'],
         'Arbeitsweise' => "100\u{00A0}% remote, in ganz Deutschland",
+        'Projektarbeit' => "bis zu {$company['project_hours_per_month']}\u{00A0}Stunden im Monat",
         'Rechtsform' => 'Einzelunternehmen',
     ];
 

@@ -30,13 +30,18 @@ class Pricing
     /**
      * What a contingent of the given size consists of: the largest package that fits into it, plus the hours on top.
      *
-     * @return array{name: string, extra: int, duration: string}
+     * @return array{name: string, extra: int, duration: string, months: int}
      */
     public static function fit(int $hours): array
     {
         $packages = config('company.packages');
         $base = collect($packages)->last(fn (array $package) => $package['hours'] <= $hours) ?? $packages[0];
 
-        return ['name' => $base['name'], 'extra' => max(0, $hours - $base['hours']), 'duration' => $base['duration']];
+        return [
+            'name' => $base['name'],
+            'extra' => max(0, $hours - $base['hours']),
+            'duration' => $base['duration'],
+            'months' => (int) ceil($hours / config('company.project_hours_per_month')),
+        ];
     }
 }

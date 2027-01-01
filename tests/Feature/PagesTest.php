@@ -309,16 +309,16 @@ it('shows the same prices, durations and steps in the FAQ and on the prices page
 it('takes the repeated facts from one place', function () {
     config([
         'company.hourly_rate' => 141,
-        'company.response_time' => 'innerhalb von zwei Werktagen',
+        'company.response_time' => 'binnen einer Testfrist',
         'company.hosting' => 'Beispielsatz zum Hosting.',
     ]);
 
     foreach (['/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt'] as $uri) {
         $this->get($uri)
-            ->assertDontSee('innerhalb von 24 Stunden')
+            ->assertDontSee('zwei Werktagen')
             ->assertDontSee('125 €', false)
             ->assertDontSee("125\u{00A0}€", false)
-            ->assertSee('innerhalb von zwei Werktagen');
+            ->assertSee('binnen einer Testfrist');
     }
 
     $this->get('/preise')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
@@ -348,3 +348,21 @@ it('leads with websites on the start page', function () {
 it('shows how ERP, CRM and apps grow step by step', function (string $uri) {
     $this->get($uri)->assertSee('Schritt für Schritt statt Großprojekt');
 })->with(['/erp-software', '/crm-software', '/app-entwickeln-lassen']);
+
+it('promises no reaction time that the monthly project hours cannot keep', function (string $uri) {
+    $this->get($uri)
+        ->assertDontSee('24 Stunden')
+        ->assertDontSee('umgehend')
+        ->assertDontSee('startet, sobald');
+})->with('pages');
+
+it('says how fast an answer comes and how existing clients reach the phone', function () {
+    $this->get('/kontakt')
+        ->assertSee(config('company.response_time'))
+        ->assertSee(config('company.phone_terms'));
+
+    $this->get('/webdesign-krefeld')->assertSee(config('company.phone_terms'));
+    $this->get('/leistungen')->assertSee(config('company.critical_bugs'));
+    $this->get('/faq')->assertSee(config('company.critical_bugs'));
+    $this->get('/ueber-mich')->assertSee('bis zu '.config('company.project_hours_per_month'));
+});
