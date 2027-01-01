@@ -1,75 +1,917 @@
-@import 'tailwindcss';
+/* Only views and scripts are scanned, so words in the Markdown files do not end up as CSS classes. */
+@import 'tailwindcss' source(none);
 
-@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
 
 /*
- * Tailwind v3 colour values for the palettes the site uses. v4 redefined its palette in OKLCH, which
- * made the reds noticeably brighter; the brand red is #dc2626 (red-600), as in the theme-color meta tag.
+ * Design system of velwebsolutions.de, written mobile first.
+ * The idea: made to measure. Deep ink blue, cobalt for everything that can be clicked, and one object from the
+ * workshop, the yellow tape measure, for what is measured: hours, and with them money and time.
  */
-@theme {
-    --color-red-50: #fef2f2;
-    --color-red-100: #fee2e2;
-    --color-red-200: #fecaca;
-    --color-red-300: #fca5a5;
-    --color-red-400: #f87171;
-    --color-red-500: #ef4444;
-    --color-red-600: #dc2626;
-    --color-red-700: #b91c1c;
-    --color-red-800: #991b1b;
-    --color-red-900: #7f1d1d;
 
-    --color-gray-50: #f9fafb;
-    --color-gray-100: #f3f4f6;
-    --color-gray-200: #e5e7eb;
-    --color-gray-300: #d1d5db;
-    --color-gray-400: #9ca3af;
-    --color-gray-500: #6b7280;
-    --color-gray-600: #4b5563;
-    --color-gray-700: #374151;
-    --color-gray-800: #1f2937;
-    --color-gray-900: #111827;
-
-    --color-zinc-50: #fafafa;
-    --color-zinc-100: #f4f4f5;
-    --color-zinc-200: #e4e4e7;
-    --color-zinc-400: #a1a1aa;
-    --color-zinc-500: #71717a;
-    --color-zinc-600: #52525b;
-    --color-zinc-700: #3f3f46;
-    --color-zinc-800: #27272a;
-    --color-zinc-900: #18181b;
-    --color-zinc-950: #09090b;
-
-    --color-green-400: #4ade80;
-    --color-green-500: #22c55e;
-    --color-green-600: #16a34a;
-    --color-green-800: #166534;
-
-    --color-yellow-500: #eab308;
+/* Schibsted Grotesk, SIL OFL 1.1 (resources/fonts/OFL.txt), weights 400-900, served from our own server. */
+@font-face {
+    font-family: 'Schibsted Grotesk';
+    src: url('../fonts/schibsted-grotesk-latin.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+        U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/*
- * The site was built on Tailwind CSS v3. These rules restore the v3 defaults that v4 changed
- * (border colour, placeholder colour, button cursor), so the markup renders as before.
- * Taken from the official v4 upgrade guide.
- */
+@font-face {
+    font-family: 'Schibsted Grotesk';
+    src: url('../fonts/schibsted-grotesk-latin-ext.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+        U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Colour tokens. Dark mode follows the device setting, so nothing has to be stored on the visitor's device. */
+:root {
+    color-scheme: light dark;
+
+    --canvas: #ffffff;
+    --subtle: #f3f5fc;
+    --surface: #ffffff;
+    --text: #0e1333;
+    --soft: #4d5578;
+    --line: #e0e4f3;
+    --line-strong: #bbc2dd;
+    --accent: #2f47e8;
+    --accent-strong: #2136c2;
+    --accent-text: #2a40d4;
+    --accent-soft: #e9edfe;
+    --ok: #10643c;
+    --ok-soft: #e0f3e9;
+    --danger: #a11d2b;
+
+    /* The dark blue of the header, the openings and the footer. */
+    --night: #111845;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --canvas: #080b1d;
+        --subtle: #0e1230;
+        --surface: #141a3b;
+        --text: #eceefb;
+        --soft: #aab1d6;
+        --line: #232a53;
+        --line-strong: #3b4475;
+        --accent: #465cf2;
+        --accent-strong: #374bd8;
+        --accent-text: #a5b2ff;
+        --accent-soft: #1b2150;
+        --ok: #79dcae;
+        --ok-soft: #11372a;
+        --danger: #ffa2aa;
+        --night: #10163f;
+    }
+}
+
+@theme inline {
+    --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    --color-canvas: var(--canvas);
+    --color-subtle: var(--subtle);
+    --color-surface: var(--surface);
+    --color-ink: var(--text);
+    --color-soft: var(--soft);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-accent: var(--accent);
+    --color-accent-text: var(--accent-text);
+    --color-accent-soft: var(--accent-soft);
+    --color-ok: var(--ok);
+    --color-ok-soft: var(--ok-soft);
+    --color-night: var(--night);
+
+    /* The tape measure: the same yellow in both modes, like the real thing. */
+    --color-tape: #ffc736;
+}
+
 @layer base {
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
+        border-color: var(--line);
+    }
+
+    html {
+        scroll-padding-top: 5.5rem; /* the sticky header */
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+
+        @media (prefers-reduced-motion: no-preference) {
+            scroll-behavior: smooth;
+        }
+    }
+
+    body {
+        background: var(--canvas);
+        color: var(--text);
+        line-height: 1.6;
+
+        @media (min-width: 48rem) {
+            font-size: 1.0625rem;
+        }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-weight: 700;
+        letter-spacing: -0.012em;
+        line-height: 1.2;
+        text-wrap: balance;
+        hyphens: auto;
+        hyphenate-limit-chars: 12 5 5;
+        overflow-wrap: break-word;
+    }
+
+    p,
+    li,
+    dd {
+        text-wrap: pretty;
+    }
+
+    strong {
+        font-weight: 700;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--accent-text);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background: #ffc736;
+        color: #10143a;
     }
 
     input::placeholder,
     textarea::placeholder {
-        color: var(--color-gray-400);
+        color: color-mix(in srgb, var(--soft) 88%, transparent);
     }
 
     button:not(:disabled),
-    [role='button']:not(:disabled) {
+    summary {
         cursor: pointer;
+    }
+}
+
+@layer components {
+    /* Layout */
+    .wrap {
+        width: 100%;
+        max-width: 76rem;
+        margin-inline: auto;
+        padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+
+        @media (min-width: 48rem) {
+            padding-inline: 2rem;
+        }
+    }
+
+    .section {
+        padding-block: clamp(4rem, 9vw, 7.5rem);
+    }
+
+    /* On the dark blue the tokens change, so text, lines and buttons placed on it adapt by themselves. */
+    .on-night {
+        --text: #ffffff;
+        --soft: #c4caee;
+        --line: #2c356e;
+        --line-strong: #4b569c;
+        --accent-text: #bcc6ff;
+        --surface: transparent;
+
+        background: var(--night);
+        color: var(--text);
+
+        :focus-visible {
+            outline-color: #ffc736;
+        }
+    }
+
+    /* Type scale */
+    .h-display {
+        font-size: clamp(2.5rem, 1.35rem + 4.6vw, 4.25rem);
+        font-weight: 800;
+        letter-spacing: -0.032em;
+        line-height: 1.04;
+        hyphens: manual;
+
+        /* Two columns from here on: the headline follows the width of its column. */
+        @media (min-width: 64rem) {
+            font-size: clamp(3rem, -0.2rem + 5vw, 4.25rem);
+        }
+    }
+
+    .h-page {
+        font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.06;
+        hyphens: manual;
+    }
+
+    .h-section {
+        font-size: clamp(1.875rem, 1.35rem + 2.1vw, 2.875rem);
+        font-weight: 800;
+        letter-spacing: -0.026em;
+        line-height: 1.1;
+    }
+
+    .h-item {
+        font-size: 1.25rem;
+    }
+
+    .lead {
+        max-width: 34em;
+        font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+        line-height: 1.55;
+        color: var(--soft);
+        hyphens: auto;
+        hyphenate-limit-chars: 14 6 6;
+
+        /* Wide lines need no hyphenation. */
+        @media (min-width: 64rem) {
+            hyphens: manual;
+        }
+    }
+
+    /* Buttons: at least 48px high, so they are easy to hit with a thumb. */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 3.125rem;
+        padding: 0.625rem 1.5rem;
+        border: 1.5px solid transparent;
+        border-radius: 0.625rem;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        touch-action: manipulation;
+        transition:
+            background-color 0.15s,
+            border-color 0.15s,
+            color 0.15s;
+    }
+
+    .btn-sm {
+        min-height: 2.75rem;
+        padding-inline: 1rem;
+        font-size: 0.9375rem;
+    }
+
+    .btn-primary {
+        background: var(--accent);
+        color: #fff;
+
+        &:hover {
+            background: var(--accent-strong);
+        }
+    }
+
+    .btn-secondary {
+        border-color: var(--line-strong);
+        background: var(--surface);
+        color: var(--text);
+
+        &:hover {
+            border-color: var(--text);
+        }
+    }
+
+    /* The main action on the dark blue. */
+    .btn-light {
+        background: #fff;
+        color: #111845;
+
+        &:hover {
+            background: #dfe4ff;
+        }
+    }
+
+    .icon-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-shrink: 0;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 0.625rem;
+        touch-action: manipulation;
+    }
+
+    /* Links */
+    .link {
+        color: var(--accent-text);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+
+        &:hover {
+            text-decoration-thickness: 2px;
+        }
+    }
+
+    /* A link on its own line, with a target high enough for a thumb. */
+    .more-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        color: var(--accent-text);
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+
+        &:hover {
+            text-decoration-thickness: 2px;
+        }
+    }
+
+    /* Form fields: 16px text stops iOS from zooming into a focused field. */
+    .label {
+        display: block;
+        margin-bottom: 0.375rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+    }
+
+    .input {
+        width: 100%;
+        min-height: 3.125rem;
+        padding: 0.625rem 0.875rem;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 0.625rem;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 1rem;
+        scroll-margin-top: 2.5rem; /* keeps the label visible when an invalid field gets the focus */
+
+        &:focus-visible {
+            border-color: var(--accent-text);
+            outline: 3px solid color-mix(in srgb, var(--accent-text) 30%, transparent);
+            outline-offset: 0;
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--danger);
+        }
+    }
+
+    textarea.input {
+        field-sizing: content;
+        min-height: 10rem;
+        resize: vertical;
+    }
+
+    .field-error {
+        margin-top: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--danger);
+    }
+
+    /* Header: dark blue like the opening of every page below it. */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        padding-top: env(safe-area-inset-top);
+        border-bottom: 1px solid var(--line);
+        background: var(--night);
+        view-transition-name: site-header;
+    }
+
+    .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        color: var(--soft);
+        font-size: 0.9375rem;
+        font-weight: 500;
+
+        &:hover {
+            color: var(--text);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 0.35rem 0;
+            height: 3px;
+            border-radius: 2px;
+            background: #ffc736;
+            opacity: 0;
+        }
+
+        &[aria-current='page'] {
+            color: var(--text);
+            font-weight: 700;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
+
+    /*
+     * Mobile menu: a bottom sheet built on the Popover API, reachable with the thumb. The popover covers the whole
+     * screen and dims it itself, so a tap beside the sheet stays inside the menu and never reaches the page behind.
+     */
+    .mobile-menu {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        background: rgb(5 8 26 / 0);
+        color: var(--text);
+        transition:
+            background-color 0.25s,
+            overlay 0.25s allow-discrete,
+            display 0.25s allow-discrete;
+    }
+
+    .mobile-menu-backdrop {
+        flex: 1;
+        min-height: 10dvh;
+        touch-action: none;
+    }
+
+    .mobile-menu-sheet {
+        max-height: 90dvh;
+        padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 1.25rem 1.25rem 0 0;
+        background: var(--canvas);
+        translate: 0 100%;
+        transition: translate 0.25s ease-out;
+    }
+
+    .mobile-menu:popover-open {
+        display: flex;
+        background: rgb(5 8 26 / 0.6);
+
+        .mobile-menu-sheet {
+            translate: 0 0;
+        }
+    }
+
+    @starting-style {
+        .mobile-menu:popover-open {
+            background: rgb(5 8 26 / 0);
+        }
+
+        .mobile-menu:popover-open .mobile-menu-sheet {
+            translate: 0 100%;
+        }
+    }
+
+    /* Browsers without the Popover API (before Safari 17): app.js toggles a class instead. */
+    @supports not selector(:popover-open) {
+        .mobile-menu {
+            z-index: 50;
+            display: none;
+
+            &.is-open {
+                display: flex;
+                background: rgb(5 8 26 / 0.6);
+            }
+
+            &.is-open .mobile-menu-sheet {
+                translate: 0 0;
+            }
+        }
+    }
+
+    .menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 3.375rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.125rem;
+        font-weight: 700;
+
+        &[aria-current='page'] {
+            color: var(--accent-text);
+        }
+    }
+
+    /* Lists with a check mark per point. */
+    .checks {
+        display: grid;
+        gap: 0.625rem;
+
+        > li {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.75rem;
+
+            > svg {
+                width: 1.25rem;
+                height: 1.25rem;
+                margin-top: 0.15rem;
+                color: var(--accent-text);
+            }
+        }
+    }
+
+    /*
+     * The tape measure of the price calculator, 0 to 200 hours. The component draws the ticks, an invisible range
+     * input on top does the work (mouse, touch and keyboard), and the pointer shows its value.
+     */
+    .tape {
+        position: relative;
+        height: 5.25rem;
+        margin-top: 2.75rem; /* room for the value above the pointer */
+        border-radius: 0.5rem;
+        background: linear-gradient(to right, #ffc736 var(--position), #ffe9ad var(--position));
+        color: #211a05;
+        box-shadow: inset 0 0 0 1px rgb(80 58 0 / 0.16);
+    }
+
+    .tape-ticks {
+        position: absolute;
+        inset: 0 0 auto 0;
+        width: 100%;
+        height: 2.5rem;
+        stroke: currentColor;
+    }
+
+    /* A number under the pointer steps aside (see the component); the pointer shows the value itself. */
+    .tape-numbers {
+        position: absolute;
+        inset: auto 0 0.5rem 0;
+        height: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+
+        > span {
+            position: absolute;
+            left: var(--at);
+            translate: -50% 0;
+
+            &:first-child {
+                translate: 0.375rem 0;
+            }
+
+            &:last-child {
+                translate: calc(-100% - 0.375rem) 0;
+            }
+        }
+    }
+
+    /* The thumb of the input is 2.5rem wide, which is no wider than the page margin; the input overhangs by half of it on both sides to match the scale. */
+    .tape input[type='range'] {
+        position: absolute;
+        top: -0.75rem;
+        left: calc(var(--from) - 1.25rem);
+        z-index: 2;
+        width: calc(100% - var(--from) + 2.5rem);
+        height: calc(100% + 1.5rem);
+        margin: 0;
+        opacity: 0;
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: ew-resize;
+        touch-action: pan-y;
+
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 2.5rem;
+            height: 6.75rem;
+        }
+
+        &::-moz-range-thumb {
+            width: 2.5rem;
+            height: 6.75rem;
+            border: 0;
+        }
+    }
+
+    .tape-pointer {
+        position: absolute;
+        top: -0.375rem;
+        bottom: -0.375rem;
+        left: var(--position);
+        width: 4px;
+        translate: -50% 0;
+        border-radius: 4px;
+        background: var(--accent);
+        pointer-events: none;
+        transition: left 0.15s ease-out;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 1.75rem;
+            height: 1.75rem;
+            translate: -50% -0.5rem;
+            border: 4px solid #fff;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 4px 12px rgb(10 14 50 / 0.35);
+        }
+    }
+
+    .tape-value {
+        position: absolute;
+        bottom: calc(100% + 0.375rem);
+        left: 50%;
+        translate: -50% 0;
+        padding: 0.25rem 0.625rem;
+        border-radius: 0.5rem;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .tape input[type='range']:focus-visible ~ .tape-pointer::after {
+        outline: 3px solid var(--accent-text);
+        outline-offset: 3px;
+    }
+
+    /* The buttons that set the calculator to a package; on phones they are a list, from tablets on three columns. */
+    .preset {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: center;
+        align-items: center;
+        gap: 0.125rem 1rem;
+        width: 100%;
+        min-height: 4rem;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 0.75rem;
+        background: var(--surface);
+        line-height: 1.35;
+        text-align: left;
+        touch-action: manipulation;
+        transition:
+            border-color 0.15s,
+            background-color 0.15s;
+
+        &:hover {
+            border-color: var(--text);
+        }
+
+        &[aria-pressed='true'] {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: inset 0 0 0 1px var(--accent);
+        }
+
+        /* Three columns: name and hours at the top, the prices on one line at the bottom. */
+        @media (min-width: 48rem) {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto auto 1fr;
+            align-content: stretch;
+            align-items: start;
+        }
+    }
+
+    /* The three lines of an invoice: net, tax, total. */
+    .invoice {
+
+        > div {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.25rem 1rem;
+            padding-block: 0.875rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        dt {
+            color: var(--soft);
+        }
+
+        dd {
+            margin-left: auto;
+            font-size: 1.25rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        > .invoice-total {
+            border-bottom: 3px solid var(--text);
+
+            dt {
+                color: var(--text);
+                font-weight: 700;
+            }
+
+            dd {
+                font-size: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+                font-weight: 800;
+                letter-spacing: -0.02em;
+            }
+        }
+    }
+
+    /*
+     * The time scale of the packages, a small tape measure in weeks: solid up to the shortest duration, striped for
+     * the part that depends on the project. One stripe of the grid is one week.
+     */
+    .weeks {
+        position: relative;
+        display: block;
+        height: 1.25rem;
+        overflow: hidden;
+        border-radius: 0.375rem;
+        background: var(--subtle);
+
+        > span {
+            position: absolute;
+            inset-block: 0;
+        }
+
+        > span:first-child {
+            left: 0;
+            width: var(--sure);
+            background: #ffc736;
+        }
+
+        > span:last-child {
+            left: var(--sure);
+            width: var(--span);
+            background: repeating-linear-gradient(135deg, #ffc736 0 3px, #ffe9ad 3px 7px);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: repeating-linear-gradient(
+                to right,
+                transparent 0 calc(100% / var(--weeks) - 1px),
+                rgb(110 80 0 / 0.35) calc(100% / var(--weeks) - 1px) calc(100% / var(--weeks))
+            );
+            box-shadow: inset 0 0 0 1px var(--line-strong);
+        }
+    }
+
+    /* The share of value added tax in a bar, striped like everything that comes on top. */
+    .stripes {
+        background: repeating-linear-gradient(135deg, #ffc736 0 3px, #ffe9ad 3px 7px);
+    }
+
+    /* Exclusive accordion built on native details. */
+    .accordion {
+        interpolate-size: allow-keywords;
+
+        summary {
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+        }
+
+        .accordion-icon {
+            transition: rotate 0.2s;
+        }
+
+        details[open] .accordion-icon {
+            rotate: 45deg;
+        }
+
+        details::details-content {
+            block-size: 0;
+            overflow-y: clip;
+            transition:
+                block-size 0.25s ease,
+                content-visibility 0.25s allow-discrete;
+        }
+
+        details[open]::details-content {
+            block-size: auto;
+        }
+    }
+
+    .filter {
+        min-height: 2.75rem;
+        padding-inline: 1rem;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 999px;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        white-space: nowrap;
+
+        &[aria-pressed='true'] {
+            border-color: var(--text);
+            background: var(--text);
+            color: var(--canvas);
+        }
+    }
+
+    /* Messages of the contact form */
+    .toast {
+        padding: 0.875rem 1.125rem;
+        border-radius: 0.625rem;
+        background: #a11d2b;
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.5);
+
+        &[data-type='success'] {
+            background: #10643c;
+        }
+    }
+
+    /* Long legal texts */
+    .legal {
+        max-width: 46rem;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+
+        > section + section {
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--line);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-size: 1.375rem;
+        }
+
+        h3 {
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+        }
+
+        p + p,
+        p + ul,
+        p + dl,
+        ul + p,
+        dl + p,
+        address + address {
+            margin-top: 1rem;
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        ul:not([class]) {
+            list-style: disc;
+            padding-left: 1.25rem;
+
+            li + li {
+                margin-top: 0.5rem;
+            }
+        }
+
+        dt {
+            font-size: 0.9375rem;
+            color: var(--soft);
+        }
+
+        dd {
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        a:not([class]) {
+            color: var(--accent-text);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
     }
 }
 
@@ -77,64 +919,150 @@
     display: none !important;
 }
 
-/* Animated grid in the page headers (Kontakt, Datenschutz, Impressum). */
-@keyframes grid-move {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(40px);
+/* The page behind the open mobile menu does not scroll. */
+@media (width < 64rem) {
+    :root:has(.mobile-menu:popover-open) {
+        overflow: hidden;
     }
 }
 
-@keyframes grid-move-diagonal {
-    0% {
-        transform: translate(0, 0);
-    }
-    100% {
-        transform: translate(40px, 40px);
+/* Cross-document view transitions: pages fade into each other where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
     }
 }
 
-/* Underline that grows under the active/hovered desktop navigation link. */
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 3px;
-    background-color: #dc2626;
-    transition: width 0.3s ease;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
 
-.nav-link:hover::after,
-.nav-link.is-active::after {
-    width: 100%;
+@media print {
+    .site-header,
+    footer,
+    .mobile-menu,
+    .no-print {
+        display: none !important;
+    }
 }
 
-.footer-link {
-    @apply text-gray-400 hover:text-white transition-colors font-bold uppercase italic text-[13px] tracking-[0.15em];
-}
+/*
+ * The illustrations (opening and services): little pieces of software, drawn in HTML. Their colours are their own, so
+ * they look the same on the dark blue and on white.
+ */
+@layer components {
+    .mock {
+        --mock-bg: #ffffff;
+        --mock-text: #0e1333;
+        --mock-soft: #545c82;
+        --mock-line: #e5e8f5;
+        --mock-side: #f5f7fd;
+        --mock-current: #e6eaff;
+        --mock-current-text: #2336c0;
 
-details summary::-webkit-details-marker {
-    display: none;
-}
+        background: var(--mock-bg);
+        color: var(--mock-text);
+        line-height: 1.5;
+    }
 
-/* Scrollbar styling for a clean look. */
-::-webkit-scrollbar {
-    width: 8px;
-}
+    .mock-soft {
+        color: var(--mock-soft);
+    }
 
-::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
+    .mock-line {
+        border-color: var(--mock-line);
+    }
 
-::-webkit-scrollbar-thumb {
-    background: #dc2626;
-    border-radius: 10px;
-}
+    .mock-side,
+    .mock-field {
+        background: var(--mock-side);
+    }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #b91c1c;
+    .mock-field {
+        color: var(--mock-soft);
+    }
+
+    .mock-current {
+        background: var(--mock-current);
+        color: var(--mock-current-text);
+    }
+
+    .chip {
+        display: inline-block;
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        white-space: nowrap;
+        background: #eceef6;
+        color: #3d4466;
+
+        &[data-state='done'] {
+            background: #dcf3e7;
+            color: #0c5c37;
+        }
+
+        &[data-state='active'] {
+            background: #e3e8ff;
+            color: #2336c0;
+        }
+
+        &[data-state='open'] {
+            background: #ffefc2;
+            color: #6b4600;
+        }
+    }
+
+    .tick {
+        display: grid;
+        place-items: center;
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+        border: 1.5px solid var(--mock-line);
+        border-radius: 0.3rem;
+
+        &[data-done='true'] {
+            border-color: #12804c;
+            background: #12804c;
+            color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .mock {
+            --mock-bg: #171d45;
+            --mock-text: #eceefb;
+            --mock-soft: #aeb5da;
+            --mock-line: #2c356a;
+            --mock-side: #121737;
+            --mock-current: #2a3580;
+            --mock-current-text: #fff;
+        }
+
+        .chip {
+            background: #2a3050;
+            color: #d5d9ef;
+
+            &[data-state='done'] {
+                background: #133d2c;
+                color: #8fe3bb;
+            }
+
+            &[data-state='active'] {
+                background: #28347c;
+                color: #dbe0ff;
+            }
+
+            &[data-state='open'] {
+                background: #493a10;
+                color: #ffd97a;
+            }
+        }
+    }
 }

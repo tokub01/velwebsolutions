@@ -10,12 +10,15 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('cache.headers:public;max_age=300;s_maxage=3600;etag')->group(function () {
     Route::view('/', 'pages.home')->name('home');
     Route::view('/leistungen', 'pages.leistungen')->name('leistungen');
+    Route::view('/preise', 'pages.preise')->name('preise');
     Route::view('/ueber-mich', 'pages.ueber-mich')->name('ueber-mich');
-    Route::view('/technologien', 'pages.technologien')->name('technologien');
     Route::view('/faq', 'pages.faq')->name('faq');
     Route::view('/impressum', 'pages.impressum')->name('impressum');
     Route::view('/datenschutz', 'pages.datenschutz')->name('datenschutz');
 });
+
+// The former technology page is a section of the services page now; old links keep working.
+Route::permanentRedirect('/technologien', '/leistungen#technik');
 
 // The contact page carries a fresh encrypted timestamp for the spam check, so it must not come from the edge cache.
 Route::view('/kontakt', 'pages.kontakt')->middleware('cache.headers:no_store')->name('kontakt');

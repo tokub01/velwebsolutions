@@ -36,7 +36,7 @@ it('renders the form with a fresh encrypted timestamp and a honeypot', function 
 });
 
 it('mails the message to our mailbox with the visitor as reply-to', function () {
-    $this->postJson('/kontakt', contactForm())->assertOk()->assertJsonPath('message', fn ($m) => str_contains($m, 'gesendet'));
+    $this->postJson('/kontakt', contactForm())->assertOk()->assertJsonPath('message', 'Anfrage gesendet. Ich melde mich '.config('company.response_time').'.');
 
     Mail::assertSent(ContactMessage::class, function (ContactMessage $mail) {
         return $mail->hasTo('info@example.tld')
@@ -77,4 +77,11 @@ it('answers with a hint to write directly when the mail cannot be sent', functio
     $this->postJson('/kontakt', contactForm())
         ->assertServiceUnavailable()
         ->assertJsonPath('message', fn ($m) => str_contains($m, 'info@example.tld'));
+});
+
+it('explains a missing or wrong field in German', function () {
+    $this->postJson('/kontakt', contactForm(['title' => '', 'email' => 'kein-mail', 'message' => str_repeat('a', 5001)]))
+        ->assertJsonPath('errors.title.0', 'Bitte geben Sie einen Betreff an.')
+        ->assertJsonPath('errors.email.0', 'Bitte prüfen Sie Ihre E-Mail-Adresse.')
+        ->assertJsonPath('errors.message.0', 'Bitte höchstens 5000 Zeichen.');
 });

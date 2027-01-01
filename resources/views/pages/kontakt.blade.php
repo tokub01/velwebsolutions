@@ -1,189 +1,119 @@
 @php
-    $usps = [
-        ['title' => 'Stack Expertise', 'desc' => 'High-End Entwicklung mit <span class="text-red-600 underline">PHP/Laravel</span> & <span class="text-red-600 underline">JS/Vue.js</span>.'],
-        ['title' => 'Academic Level', 'desc' => 'Fundierte Beratung durch <span class="text-gray-900 font-black">Bachelor of Science</span> Informatik.'],
-        ['title' => 'Fast Lane', 'desc' => 'Projektstart <span class="text-red-600 underline">unmittelbar</span> nach Zahlungseingang (Vorkasse).'],
-        ['title' => 'Remote Only', 'desc' => 'Effiziente digitale Kollaboration. Deutschlandweite Realisierung.'],
-    ];
-
+    $company = config('company');
     $formConfig = ['action' => route('kontakt.store')];
 
-    $inputClass = 'w-full p-4 md:p-6 rounded-2xl border-2 border-gray-100 bg-gray-50 focus:bg-white focus:border-red-600 outline-hidden transition-all font-bold italic';
-    $labelClass = 'block text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-4 italic';
+    $notes = [
+        'Erstanfragen bitte über das Formular oder per E-Mail. Telefonisch bin ich für Bestandskunden da.',
+        'Das Erstgespräch ist kostenlos.',
+        'Ein Projekt startet nach 100 % Vorkasse.',
+        'Mein Angebot richtet sich ausschließlich an Unternehmen (§ 14 BGB).',
+        'Die Zusammenarbeit läuft remote, deutschlandweit.',
+    ];
 @endphp
 
-<x-layouts.guest title="Schnittstelle: Kontakt | VelWebSolutions">
-    <div class="font-sans text-gray-900 bg-white selection:bg-red-100 selection:text-red-600" x-data="contactForm(@js($formConfig))">
-        <header class="relative py-16 md:py-44 bg-linear-to-br from-red-700 via-red-600 to-red-500 text-white px-4 sm:px-6 overflow-hidden mt-[80px] md:mt-[81px]">
-            <div class="absolute inset-0 opacity-10 pointer-events-none">
-                <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] animate-[grid-move_20s_linear_infinite]"></div>
-            </div>
-            <div class="relative z-10 max-w-6xl mx-auto text-center">
-                <span class="inline-block px-4 py-2 mb-6 rounded-full bg-white text-red-600 text-[10px] font-black uppercase tracking-[0.2em] shadow-xl italic">
-                    ✓ Response Time &lt; 24H
-                </span>
-                <h1 class="text-4xl sm:text-5xl md:text-9xl font-black mb-6 md:mb-10 leading-[1] md:leading-[0.85] tracking-tighter uppercase italic">
-                    Starten wir den <br/><span class="text-white/90 underline decoration-white/30 italic">Dialog.</span>
-                </h1>
-                <p class="text-lg md:text-2xl text-red-50 max-w-4xl mx-auto leading-relaxed font-medium italic opacity-90 px-4">
-                    Professionelle Web-Lösungen erfordern präzise Kommunikation. Ich freue mich auf Ihre technische Herausforderung.
-                </p>
-            </div>
-        </header>
+<x-layouts.guest
+    title="Kontakt | VelWebSolutions"
+    :description="'Kontakt zu '.$company['name'].': Das Erstgespräch ist kostenlos, Antwort '.$company['response_time'].'.'"
+>
+    <div x-data="contactForm(@js($formConfig))">
+        <x-page-intro crumb="Kontakt" heading="Kontakt">
+            <p class="lead">
+                Schildern Sie mir kurz Ihr Vorhaben. Das Erstgespräch ist kostenlos, und ich antworte
+                {{ $company['response_time'] }}.
+            </p>
+        </x-page-intro>
 
-        <section class="bg-gray-50 py-12 md:py-16 border-y border-gray-100">
-            <div class="max-w-7xl mx-auto px-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-                    @foreach ($usps as $usp)
-                        <div class="group">
-                            <div class="flex items-center gap-4 mb-3 md:mb-4">
-                                <div class="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-red-600 flex items-center justify-center text-white font-mono font-bold shadow-lg italic shrink-0">
-                                    0{{ $loop->iteration }}
-                                </div>
-                                <h3 class="text-lg md:text-xl font-black uppercase italic tracking-tighter text-gray-900">{{ $usp['title'] }}</h3>
-                            </div>
-                            {{-- Trusted, hard-coded markup from the array above. --}}
-                            <p class="text-gray-600 text-sm md:text-base font-medium italic">{!! $usp['desc'] !!}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
+        <div class="wrap section grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+            <section class="min-w-0">
+                <h2 class="h-section">Ihre Anfrage</h2>
 
-        <section class="py-16 md:py-32 px-4 sm:px-6 bg-white">
-            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-                <div class="order-2 lg:order-1">
-                    <div class="flex items-center gap-2 mb-6">
-                        <span class="relative flex h-3 w-3">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                        </span>
-                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic">Status: Available for Remote Projects</span>
-                    </div>
-
-                    <h2 class="text-4xl md:text-6xl font-black mb-8 md:mb-12 uppercase italic tracking-tighter text-gray-900 leading-none">
-                        Projekt <br/><span class="text-red-600">Briefing.</span>
-                    </h2>
-
-                    <div class="space-y-4 mb-10">
-                        <div class="p-6 bg-red-50 rounded-[1.5rem] border-l-8 border-red-600 italic shadow-xs">
-                            <p class="text-[10px] font-black text-red-600 uppercase tracking-widest mb-1">// Workflow-Protokoll</p>
-                            <p class="text-gray-900 font-bold text-sm leading-relaxed">
-                                Projektstarts erfolgen nach 100% Vorkasse. Dies garantiert die sofortige Reservierung Ihrer Kapazitäten.
-                            </p>
-                        </div>
-
-                        <div class="p-6 bg-zinc-900 rounded-[1.5rem] border-l-8 border-zinc-400 italic shadow-xl">
-                            <p class="text-[10px] font-black text-zinc-400 uppercase tracking-widest mb-1">// Erstkontakt</p>
-                            <p class="text-white font-bold text-sm leading-relaxed">
-                                Bitte nutzen Sie für Erstanfragen ausschließlich das Formular oder E-Mail. Telefonischer Support erfolgt nach Projektstart.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div x-show="sent" x-cloak class="bg-gray-900 p-8 md:p-10 rounded-[2rem] text-white shadow-2xl mb-12 flex flex-col sm:flex-row items-center gap-6 border-l-8 border-red-600">
-                        <div class="bg-red-600 p-4 rounded-2xl text-white text-3xl">✓</div>
-                        <div class="text-center sm:text-left">
-                            <h3 class="text-xl md:text-2xl font-black italic uppercase tracking-tighter">Nachricht im System</h3>
-                            <p class="text-gray-400 italic font-medium">Ich melde mich in der Regel innerhalb von 24 Stunden.</p>
-                        </div>
-                    </div>
-
-                    <form x-show="!sent" @submit.prevent="submit" class="space-y-4 md:space-y-6">
-                        <input type="hidden" x-ref="startedAt" value="{{ Crypt::encryptString((string) now()->timestamp) }}">
-                        {{-- Honeypot: hidden from people, bots fill it in. --}}
-                        <div class="hidden" aria-hidden="true">
-                            <label>Website <input type="text" x-model="form.website" tabindex="-1" autocomplete="off"></label>
-                        </div>
-
-                        <div class="space-y-1">
-                            <label for="contact-title" class="{{ $labelClass }}">Betreff *</label>
-                            <input id="contact-title" type="text" x-model="form.title" placeholder="Worum geht es?" class="{{ $inputClass }}" maxlength="150" required />
-                            <p x-show="errors.title" x-text="errors.title?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                            <div class="space-y-1">
-                                <label for="contact-name" class="{{ $labelClass }}">Name *</label>
-                                <input id="contact-name" type="text" x-model="form.name" placeholder="Ihr Name" class="{{ $inputClass }}" maxlength="120" autocomplete="name" required />
-                                <p x-show="errors.name" x-text="errors.name?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
-                            </div>
-                            <div class="space-y-1">
-                                <label for="contact-email" class="{{ $labelClass }}">E-Mail *</label>
-                                <input id="contact-email" type="email" x-model="form.email" placeholder="mail@beispiel.de" class="{{ $inputClass }}" maxlength="190" autocomplete="email" required />
-                                <p x-show="errors.email" x-text="errors.email?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
-                            </div>
-                        </div>
-
-                        <div class="space-y-1">
-                            <label for="contact-message" class="{{ $labelClass }}">Nachricht *</label>
-                            <textarea id="contact-message" x-model="form.message" rows="5" placeholder="Beschreiben Sie Ihr Vorhaben..." class="{{ $inputClass }}" maxlength="5000" required></textarea>
-                            <p x-show="errors.message" x-text="errors.message?.[0]" class="text-sm text-red-600 font-bold ml-4"></p>
-                        </div>
-
-                        <button
-                            type="submit"
-                            x-bind:disabled="loading"
-                            class="w-full py-6 md:py-8 rounded-2xl font-black text-lg md:text-xl uppercase tracking-widest transition-all shadow-2xl active:scale-[0.98] italic"
-                            x-bind:class="loading ? 'bg-gray-300 cursor-not-allowed text-gray-500' : 'bg-red-600 text-white hover:bg-gray-900'"
-                            x-text="loading ? 'Sende Daten...' : 'Anfrage absenden →'"
-                        >Anfrage absenden →</button>
-
-                        <p class="text-gray-500 text-sm italic font-medium">* Pflichtfelder. Ihre Angaben nutzen wir nur, um Ihre Anfrage zu beantworten (<a href="/datenschutz" class="text-red-600 underline">Datenschutzerklärung</a>). Das Formular braucht JavaScript; ohne schreiben Sie uns einfach per E-Mail.</p>
-                    </form>
-                </div>
-
-                <div class="order-1 lg:order-2 space-y-8 md:space-y-12">
-                    <h2 class="text-4xl md:text-6xl font-black mb-8 md:mb-12 uppercase italic tracking-tighter text-gray-900 leading-none">
-                        Direkt <br/><span class="text-red-600">Kontakt.</span>
-                    </h2>
-                    <div class="space-y-6 md:space-y-8">
-                        <div class="group bg-gray-50 p-6 md:p-8 rounded-[2rem] border border-gray-100 hover:bg-white transition-all duration-500">
-                            <div class="flex items-center gap-4 md:gap-6">
-                                <div class="bg-red-600 p-4 rounded-xl text-white shadow-lg group-hover:rotate-6 transition-transform shrink-0"><x-icon name="mail" class="w-5 h-5" /></div>
-                                <div class="overflow-hidden w-full">
-                                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest italic">// E-Mail Terminal</p>
-                                    <a href="mailto:info@velwebsolutions.de" class="text-[clamp(0.85rem,4vw,1.125rem)] font-black text-gray-900 hover:text-red-600 italic uppercase transition-colors break-all block leading-tight">info@velwebsolutions.de</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="group bg-gray-50 p-6 md:p-8 rounded-[2rem] border border-gray-100 hover:bg-white transition-all duration-500">
-                            <div class="flex items-center gap-4 md:gap-6">
-                                <div class="bg-red-600 p-4 rounded-xl text-white shadow-lg group-hover:-rotate-6 transition-transform shrink-0"><x-icon name="phone" class="w-5 h-5" /></div>
-                                <div class="overflow-hidden w-full">
-                                    <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest italic">// Mobilfunk (Bestandskunden)</p>
-                                    <a href="tel:+4917632544620" class="text-[clamp(0.85rem,4vw,1.125rem)] font-black text-gray-900 hover:text-red-600 italic uppercase transition-colors block leading-tight">0176 32544620</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-900 p-8 md:p-10 rounded-[2rem] text-white shadow-2xl relative overflow-hidden">
-                            <div class="absolute top-0 right-0 p-8 opacity-10"><x-icon name="user" class="w-24 h-24" /></div>
-                            <div class="relative z-10 space-y-6">
-                                <div>
-                                    <p class="text-[9px] font-black text-red-500 uppercase tracking-[0.3em] mb-2 italic">// Diensteanbieter</p>
-                                    <h3 class="text-lg md:text-2xl font-black italic tracking-tighter uppercase leading-tight">Tobias Kubina – VelWebSolutions</h3>
-                                    <p class="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mt-1 italic leading-none">Einzelunternehmen | B.Sc. Informatik</p>
-                                </div>
-                                <div class="space-y-1 text-sm md:text-base text-gray-300 font-medium italic border-l-2 border-red-600 pl-4 md:pl-6">
-                                    <p>Gubener Str. 14</p>
-                                    <p>47829 Krefeld</p>
-                                </div>
-                            </div>
-                        </div>
+                <div hidden :hidden="!sent" x-ref="success" tabindex="-1" role="status" class="mt-8 flex items-start gap-4 rounded-2xl bg-ok-soft p-6">
+                    <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ok text-canvas">
+                        <x-icon name="check" class="size-6" />
+                    </span>
+                    <div>
+                        <h3 class="h-item">Anfrage gesendet</h3>
+                        <p class="mt-1">Ich melde mich {{ $company['response_time'] }}.</p>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] flex flex-col gap-3 w-full max-w-md px-4">
+                <form :hidden="sent" @submit.prevent="submit" class="mt-8 grid gap-5">
+                    <input type="hidden" x-ref="startedAt" value="{{ Crypt::encryptString((string) now()->timestamp) }}">
+                    {{-- Honeypot: hidden from people, bots fill it in. --}}
+                    <div class="hidden" aria-hidden="true">
+                        <label>Website <input type="text" x-model="form.website" tabindex="-1" autocomplete="off"></label>
+                    </div>
+
+                    <div>
+                        <label for="contact-title" class="label">Betreff *</label>
+                        <input id="contact-title" type="text" x-model="form.title" placeholder="Worum geht es?" class="input" maxlength="150" enterkeyhint="next" required x-bind:aria-invalid="errors.title ? 'true' : 'false'" aria-describedby="contact-title-error">
+                        <p id="contact-title-error" x-show="errors.title" x-cloak x-text="errors.title?.[0]" class="field-error"></p>
+                    </div>
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="contact-name" class="label">Name *</label>
+                            <input id="contact-name" type="text" x-model="form.name" placeholder="Ihr Name" class="input" maxlength="120" autocomplete="name" enterkeyhint="next" required x-bind:aria-invalid="errors.name ? 'true' : 'false'" aria-describedby="contact-name-error">
+                            <p id="contact-name-error" x-show="errors.name" x-cloak x-text="errors.name?.[0]" class="field-error"></p>
+                        </div>
+                        <div>
+                            <label for="contact-email" class="label">E-Mail *</label>
+                            <input id="contact-email" type="email" x-model="form.email" placeholder="mail@beispiel.de" class="input" maxlength="190" autocomplete="email" enterkeyhint="next" required x-bind:aria-invalid="errors.email ? 'true' : 'false'" aria-describedby="contact-email-error">
+                            <p id="contact-email-error" x-show="errors.email" x-cloak x-text="errors.email?.[0]" class="field-error"></p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contact-message" class="label">Nachricht *</label>
+                        <textarea id="contact-message" x-model="form.message" rows="5" placeholder="Beschreiben Sie Ihr Vorhaben" class="input" maxlength="5000" required x-bind:aria-invalid="errors.message ? 'true' : 'false'" aria-describedby="contact-message-error"></textarea>
+                        <p id="contact-message-error" x-show="errors.message" x-cloak x-text="errors.message?.[0]" class="field-error"></p>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary justify-self-stretch disabled:cursor-wait disabled:opacity-60 sm:justify-self-start"
+                        x-bind:disabled="loading"
+                        x-text="loading ? 'Wird gesendet …' : 'Anfrage absenden'"
+                    >Anfrage absenden</button>
+
+                    <p class="text-sm text-soft">* Pflichtfelder. Ihre Angaben nutze ich nur, um Ihre Anfrage zu beantworten (<a href="/datenschutz" class="link">Datenschutzerklärung</a>). Das Formular braucht JavaScript; ohne schreiben Sie mir einfach per E-Mail.</p>
+                </form>
+            </section>
+
+            <aside class="grid content-start gap-10">
+                <div class="border-t-4 border-tape pt-5">
+                    <h2 class="h-item">Direkt erreichen</h2>
+                    <dl class="mt-4 grid gap-4">
+                        <div>
+                            <dt class="text-sm text-soft">E-Mail</dt>
+                            <dd><a href="mailto:{{ $company['email'] }}" class="link inline-flex min-h-8 items-center font-bold break-all">{{ $company['email'] }}</a></dd>
+                        </div>
+                        <div>
+                            <dt class="text-sm text-soft">Telefon (Bestandskunden)</dt>
+                            <dd><a href="tel:{{ $company['phone_link'] }}" class="link inline-flex min-h-8 items-center font-bold">{{ $company['phone'] }}</a></dd>
+                        </div>
+                        <div>
+                            <dt class="text-sm text-soft">Anschrift</dt>
+                            <dd>{{ $company['owner'] }}<br>{{ $company['street'] }}<br>{{ $company['zip'] }} {{ $company['town'] }}</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="rounded-2xl bg-subtle p-6">
+                    <h2 class="h-item">Gut zu wissen</h2>
+                    <ul class="checks mt-4 text-[0.9375rem]">
+                        @foreach ($notes as $note)
+                            <li><x-icon name="check" /><span>{{ $note }}</span></li>
+                        @endforeach
+                    </ul>
+                    <p class="mt-4"><a href="/preise" class="more-link">Preise und Ablauf</a></p>
+                </div>
+            </aside>
+        </div>
+
+        <div class="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto flex w-full max-w-md flex-col gap-3 px-4" role="status" aria-live="polite">
             <template x-for="toast in toasts" :key="toast.id">
-                <div
-                    class="px-6 py-4 rounded-2xl font-black text-sm md:text-lg text-center border-b-4 uppercase italic tracking-tighter"
-                    x-bind:class="toast.type === 'success' ? 'bg-green-600 text-white border-green-800' : 'bg-red-600 text-white border-red-800'"
-                    x-text="toast.message"
-                ></div>
+                <div class="toast" x-bind:data-type="toast.type" x-text="toast.message"></div>
             </template>
         </div>
     </div>

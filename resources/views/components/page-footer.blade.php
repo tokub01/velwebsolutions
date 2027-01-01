@@ -1,79 +1,54 @@
-<footer class="bg-gray-900 border-t-8 border-red-600 pt-16 pb-12 text-white selection:bg-red-600 selection:text-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24">
+@php
+    $company = config('company');
 
-        <div class="space-y-6">
-            <div class="flex items-center gap-4 group">
-                <div class="bg-red-600 p-3 rounded-2xl group-hover:rotate-6 transition-transform shadow-lg shadow-red-900/20">
-                    <x-icon name="laptop" class="h-7 w-7 text-white" />
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-black italic uppercase tracking-tighter">
-                    VelWeb<span class="text-red-600">Solutions</span>
-                </h3>
-            </div>
-            <p class="text-gray-400 text-base sm:text-lg leading-relaxed italic font-medium max-w-md">
-                Individuelle <span class="text-white">ERP- & CRM-Systeme</span> für Handwerk, Handel und Mittelstand.
-                Ich mache Ihre tägliche Arbeit digitaler, einfacher und schneller.
+    $pages = [
+        '/leistungen' => 'Leistungen',
+        '/preise' => 'Preise und Ablauf',
+        '/ueber-mich' => 'Über mich',
+        '/faq' => 'Häufige Fragen',
+        '/kontakt' => 'Kontakt',
+    ];
+@endphp
+
+<footer class="on-night mt-auto border-t border-line pb-[env(safe-area-inset-bottom)]">
+    <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr] lg:gap-16 lg:py-20">
+        <div class="md:col-span-2 lg:col-span-1">
+            <p class="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+                <x-logo class="size-8 text-tape" />
+                {{ $company['name'] }}
             </p>
-            <div class="flex gap-4">
-                <a href="https://www.linkedin.com/in/tobias-kubina-9683a6199" target="_blank" class="p-4 bg-gray-800 rounded-2xl hover:bg-red-600 transition-all hover:-translate-y-1">
-                    <x-icon name="linkedin" class="h-6 w-6 text-white" />
-                </a>
-                <a href="mailto:info@velwebsolutions.de" class="p-4 bg-gray-800 rounded-2xl hover:bg-red-600 transition-all hover:-translate-y-1">
-                    <x-icon name="mail" class="h-6 w-6 text-white" />
-                </a>
-            </div>
+            <p class="mt-5 max-w-sm text-soft">
+                Individuelle ERP- und CRM-Systeme, Websites und Portale für {{ $company['audience'] }}. Aus
+                {{ $company['town'] }}, remote in ganz Deutschland.
+            </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-4 sm:gap-8 border-t border-gray-800 pt-10 lg:border-none lg:pt-0">
-            <div class="space-y-6">
-                <h4 class="text-[10px] font-black text-red-600 uppercase tracking-[0.3em] italic">// Menü</h4>
-                <ul class="space-y-4">
-                    <li><a href="/leistungen" class="footer-link">Was ich anbiete</a></li>
-                    <li><a href="/ueber-mich" class="footer-link">Über mich</a></li>
-                    <li><a href="/technologien" class="footer-link">Die Technik</a></li>
-                </ul>
-            </div>
-            <div class="space-y-6">
-                <h4 class="text-[10px] font-black text-red-600 uppercase tracking-[0.3em] italic">// Hilfe</h4>
-                <ul class="space-y-4">
-                    <li><a href="/faq" class="footer-link">Häufige Fragen</a></li>
-                    <li><a href="/kontakt" class="footer-link">Kontakt</a></li>
-                </ul>
-            </div>
-        </div>
+        <nav aria-label="Seiten">
+            <h2 class="text-base">Seiten</h2>
+            <ul class="mt-3">
+                @foreach ($pages as $href => $label)
+                    <li><a href="{{ $href }}" class="inline-flex min-h-11 items-center text-soft hover:text-ink">{{ $label }}</a></li>
+                @endforeach
+            </ul>
+        </nav>
 
-        <div class="bg-gray-800/50 p-6 sm:p-10 rounded-[2.5rem] border border-gray-700/50 space-y-8 relative overflow-hidden">
-            <div class="absolute top-0 right-0 p-6 opacity-5 pointer-events-none text-white">
-                <x-icon name="send" class="w-20 h-20" />
-            </div>
-            <div>
-                <h4 class="text-[10px] font-black text-red-600 uppercase tracking-[0.3em] mb-4 italic">// Direkter Draht</h4>
-                <div class="space-y-4">
-                    <a href="mailto:info@velwebsolutions.de"
-                       class="text-[min(5.2vw,20px)] sm:text-xl font-black text-white hover:text-red-600 transition-colors block italic tracking-tighter uppercase whitespace-nowrap">
-                        info@velwebsolutions.de
-                    </a>
-                    <p class="text-gray-400 font-medium text-[11px] tracking-tight italic leading-tight">
-                        Antwort in der Regel <br>
-                        innerhalb von 24 Stunden.
-                    </p>
-                </div>
-            </div>
-            <a href="/kontakt" class="block w-full py-5 bg-white text-gray-900 text-center rounded-2xl font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all italic shadow-xl text-sm">
-                Beratung anfordern
+        <div>
+            <h2 class="text-base">Kontakt</h2>
+            <a href="mailto:{{ $company['email'] }}" class="mt-3 inline-flex min-h-11 items-center text-lg font-bold break-all underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-tape">{{ $company['email'] }}</a>
+            <p class="mt-1 text-soft">Antwort {{ $company['response_time'] }}.</p>
+            <a href="{{ $company['linkedin'] }}" target="_blank" rel="noopener" class="mt-5 inline-flex min-h-11 items-center gap-2.5 text-soft hover:text-ink">
+                <x-icon name="linkedin" class="size-5" /> LinkedIn
             </a>
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-8">
-        <p class="text-[10px] font-black text-gray-600 uppercase tracking-[0.2em] italic text-center md:text-left leading-relaxed">
-            © {{ date('Y') }} Tobias Kubina // VelWebSolutions <br class="md:hidden">
-            <span class="text-red-900/50 ml-2 hidden md:inline">|</span>
-            Softwareentwicklung & Digitalisierung
-        </p>
-        <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 items-center">
-            <a href="/impressum" class="text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.2em] italic">Impressum</a>
-            <a href="/datenschutz" class="text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.2em] italic">Datenschutz</a>
+    <div class="border-t border-line">
+        <div class="wrap flex flex-col gap-1 py-5 text-sm text-soft md:flex-row md:items-center md:justify-between">
+            <p>© {{ date('Y') }} {{ $company['owner'] }}, {{ $company['name'] }}</p>
+            <ul class="flex gap-6">
+                <li><a href="/impressum" class="inline-flex min-h-11 items-center hover:text-ink">Impressum</a></li>
+                <li><a href="/datenschutz" class="inline-flex min-h-11 items-center hover:text-ink">Datenschutz</a></li>
+            </ul>
         </div>
     </div>
 </footer>
