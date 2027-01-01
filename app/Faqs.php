@@ -1,0 +1,131 @@
+<?php
+
+namespace App;
+
+/**
+ * Questions and answers, for the FAQ page and the short list on the home page. Prices, durations, steps and the other
+ * facts come from config/company.php, so the answers cannot contradict the rest of the site.
+ */
+class Faqs
+{
+    /** @return array<string, string> category id => name, in the order of the filter buttons */
+    public static function categories(): array
+    {
+        return [
+            'preise' => 'Preise und Kosten',
+            'prozess' => 'Ablauf und Dauer',
+            'technik' => 'Technik',
+            'support' => 'Wartung und Support',
+            'allgemein' => 'Allgemein',
+        ];
+    }
+
+    /**
+     * @return array<string, array{category: string, question: string, answer: string, links: array<string, string>}>
+     */
+    public static function all(): array
+    {
+        $company = config('company');
+        $rate = Pricing::euro($company['hourly_rate']);
+        $months = $company['unused_hours_months'];
+        $bullets = fn (array $lines) => implode("\n", array_map(fn (string $line) => '• '.$line, $lines));
+
+        $priceList = $bullets(array_map(
+            fn (array $package) => $package['name'].' ('.$package['hours'].' Stunden): ab '.Pricing::euro($package['price']).' netto ('.Pricing::euro(Pricing::gross($package['price'])).' brutto)',
+            $company['packages'],
+        ));
+        $durationList = $bullets(array_map(fn (array $package) => $package['name'].': '.$package['duration'], $company['packages']));
+        $stepList = implode("\n", array_map(
+            fn (int $index, array $step) => ($index + 1).'. '.$step['title'],
+            array_keys($company['steps']),
+            $company['steps'],
+        ));
+
+        return [
+            'netto' => [
+                'category' => 'preise',
+                'question' => "Was bedeutet {$rate} netto?",
+                'answer' => "Netto ist der Preis ohne Umsatzsteuer. Auf der Rechnung kommen {$company['vat_percent']}\u{00A0}% dazu: Eine Stunde kostet {$rate} netto oder ".Pricing::euro(Pricing::gross($company['hourly_rate']))." brutto.\n\nIst Ihr Betrieb vorsteuerabzugsberechtigt, ziehen Sie die Umsatzsteuer als Vorsteuer wieder ab; dann kostet Sie die Stunde {$rate}. Kleinunternehmer können das nicht und zahlen den Bruttobetrag.",
+                'links' => ['/preise#rechner' => 'Selbst nachrechnen'],
+            ],
+            'kontingent' => [
+                'category' => 'preise',
+                'question' => 'Wie funktioniert das Abrechnungsmodell mit Stundenkontingenten?',
+                'answer' => "Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Danach erhalten Sie ein verbindliches Angebot mit passendem Stundenkontingent. Das Projekt startet nach 100\u{00A0}% Vorkasse. Nicht verbrauchte Stunden bleiben weitere {$months} Monate gültig, und bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig. Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB); alle Preise verstehen sich netto zuzüglich {$company['vat_percent']}\u{00A0}% Umsatzsteuer.",
+                'links' => ['/preise' => 'Alle Preise ansehen', '/kontakt' => 'Erstgespräch anfragen'],
+            ],
+            'kosten' => [
+                'category' => 'preise',
+                'question' => 'Welche Kosten fallen für eine professionelle Website an?',
+                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP- und CRM-Systeme kalkuliere ich individuell nach dem kostenlosen Erstgespräch.",
+                'links' => ['/kontakt' => 'Angebot anfragen'],
+            ],
+            'versteckte-kosten' => [
+                'category' => 'preise',
+                'question' => 'Gibt es versteckte Kosten?',
+                'answer' => "Nein. Das Angebot weist alle Kosten aus, einschließlich {$company['vat_percent']}\u{00A0}% Umsatzsteuer. Für meine Software zahlen Sie keine monatlichen Lizenzgebühren. {$company['hosting']}",
+                'links' => [],
+            ],
+            'ablauf' => [
+                'category' => 'prozess',
+                'question' => 'Wie läuft ein Projekt ab?',
+                'answer' => "{$stepList}\n\nDas Projekt startet nach 100\u{00A0}% Vorkasse.",
+                'links' => ['/preise#ablauf' => 'Ablauf im Detail'],
+            ],
+            'dauer' => [
+                'category' => 'prozess',
+                'question' => 'Wie lange dauert die Entwicklung?',
+                'answer' => "Das hängt vom Umfang ab:\n{$durationList}",
+                'links' => [],
+            ],
+            'technologien' => [
+                'category' => 'technik',
+                'question' => 'Welche Technologien setzen Sie ein?',
+                'answer' => 'Im Kern Laravel (PHP) im Backend und Vue.js, bei Bedarf mit Nuxt, im Frontend. Dazu kommen PostgreSQL, Tailwind CSS, Docker und GitHub Actions. WordPress-Seiten entwickle ich bewusst nicht.',
+                'links' => ['/leistungen#technik' => 'Technik ansehen'],
+            ],
+            'dsgvo' => [
+                'category' => 'technik',
+                'question' => 'Ist die Website DSGVO-konform?',
+                'answer' => 'Datenschutz plane ich bei jedem Projekt von Anfang an mit: Schriften liefert Ihre Website selbst aus, Dienste von Drittanbietern laden erst nach Einwilligung, und Datenschutzerklärung und Cookie-Hinweis passen zur tatsächlichen Technik. Die rechtliche Prüfung Ihrer Texte ersetzt das nicht – dafür ist eine Anwältin oder ein Anwalt zuständig.',
+                'links' => [],
+            ],
+            'wordpress' => [
+                'category' => 'technik',
+                'question' => 'Warum setzen Sie keine Standard-CMS wie WordPress ein?',
+                'answer' => 'Standard-Systeme sind oft überladen, langsam und wartungsintensiv. Maßgeschneiderte Laravel-Lösungen bieten genau die Funktionen, die Sie brauchen, sind deutlich performanter (Core Web Vitals) und bieten Angreifern weniger Angriffsfläche.',
+                'links' => [],
+            ],
+            'support' => [
+                'category' => 'support',
+                'question' => 'Was umfasst der Support?',
+                'answer' => "Der Support umfasst:\n".$bullets($company['support']),
+                'links' => ['/leistungen#support' => 'Wartung und Support'],
+            ],
+            'reaktion' => [
+                'category' => 'support',
+                'question' => 'Wie schnell erhalte ich Hilfe?',
+                'answer' => "Eine Rückmeldung erhalten Sie {$company['response_time']}. Bei kritischen Fehlern in einer laufenden Anwendung reagiere ich umgehend.",
+                'links' => [],
+            ],
+            'reststunden' => [
+                'category' => 'preise',
+                'question' => 'Was passiert mit Stunden, die ich nicht verbrauche?',
+                'answer' => "Nicht verbrauchte Stunden bleiben weitere {$months} Monate gültig. Bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig.",
+                'links' => [],
+            ],
+            'zusammenarbeit' => [
+                'category' => 'allgemein',
+                'question' => 'Warum sollte ich mit Ihnen zusammenarbeiten?',
+                'answer' => 'Sie sprechen direkt mit dem Entwickler. Als Informatiker (B.Sc.) liefere ich sauberen Code statt reiner Template-Anpassung und kalkuliere transparent, ohne Agentur-Overhead.',
+                'links' => ['/ueber-mich' => 'Mehr über mich'],
+            ],
+            'eigentum' => [
+                'category' => 'allgemein',
+                'question' => 'Gehört die Website nach dem Launch mir?',
+                'answer' => "Ja. {$company['ownership']} Sie erhalten vollen Zugriff auf das Repository (GitHub oder GitLab), ohne Vendor-Lock-in.",
+                'links' => [],
+            ],
+        ];
+    }
+}

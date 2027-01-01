@@ -8,12 +8,12 @@ use Illuminate\Support\Facades\Blade;
  */
 
 dataset('pages', [
-    'home' => ['/', 'VelWebSolutions | Digitale Lösungen für den Mittelstand', 'Chaos-Systemen.'],
-    'leistungen' => ['/leistungen', 'Software Engineering &amp; ERP Systeme | Tobias Kubina', 'Mission Control'],
-    'ueber-mich' => ['/ueber-mich', 'Über mich | Tobias Kubina', 'Track <br /><span class="text-[#FF2D20]">Record.</span>'],
-    'technologien' => ['/technologien', 'Tech-Stack &amp; Engineering | VelWebSolutions', 'GitHub Actions'],
-    'faq' => ['/faq', 'FAQ - Häufig gestellte Fragen | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
-    'kontakt' => ['/kontakt', 'Schnittstelle: Kontakt | VelWebSolutions', 'Projekt <br/><span class="text-red-600">Briefing.</span>'],
+    'home' => ['/', 'VelWebSolutions | Digitale Lösungen für den Mittelstand', 'Software nach&nbsp;Maß für Ihren&nbsp;Betrieb'],
+    'leistungen' => ['/leistungen', 'Leistungen | VelWebSolutions', 'ERP-Systeme'],
+    'preise' => ['/preise', 'Preise und Ablauf | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
+    'ueber-mich' => ['/ueber-mich', 'Über mich | VelWebSolutions', 'Geschäftskritische Systeme'],
+    'faq' => ['/faq', 'FAQ | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
+    'kontakt' => ['/kontakt', 'Kontakt | VelWebSolutions', 'Ihre Anfrage'],
     'impressum' => ['/impressum', 'Impressum | VelWebSolutions', 'DE459259380'],
     'datenschutz' => ['/datenschutz', 'Datenschutz &amp; Compliance | VelWebSolutions', 'Drittanbieter & Hosting'],
 ]);
@@ -40,7 +40,7 @@ it('lets the edge cache the pages', function (string $uri) {
         ->toContain('public')
         ->toContain('s-maxage=3600')
         ->toContain('max-age=300');
-})->with(['/', '/leistungen', '/datenschutz']);
+})->with(['/', '/leistungen', '/preise', '/datenschutz']);
 
 // The contact page carries a fresh timestamp for the spam check, so no cache may serve an old copy.
 it('keeps the contact page out of every cache', function () {
@@ -88,17 +88,45 @@ it('keeps the Impressum free of outdated or unnecessary details', function () {
 });
 
 it('links no pages that do not exist', function () {
-    $this->get('/faq')->assertDontSee('/preise', false)->assertDontSee('/kostenrechner', false);
+    $this->get('/faq')->assertDontSee('/kostenrechner', false);
     $this->get('/')->assertDontSee('/leistungen/', false);
 });
 
+// Every internal link leads to a page that answers, and every "#anchor" to an element with that id.
+it('has no broken internal links or anchors', function (string $uri) {
+    preg_match_all('#href="(/[^"]*|\#[^"]+)"#', $this->get($uri)->getContent(), $links);
+    $pages = [];
+
+    foreach (array_unique($links[1]) as $link) {
+        [$path, $anchor] = array_pad(explode('#', $link, 2), 2, null);
+        $path = parse_url($path === '' ? $uri : $path, PHP_URL_PATH);
+
+        if (preg_match('#\.[a-z0-9]+$#', $path)) {
+            expect(public_path($path))->toBeFile();
+
+            continue;
+        }
+
+        $pages[$path] ??= $this->get($path)->assertOk()->getContent();
+
+        if ($anchor !== null) {
+            expect($pages[$path])->toContain('id="'.$anchor.'"');
+        }
+    }
+})->with(['/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/impressum', '/datenschutz']);
+
 it('falls back to the default description', function () {
-    $this->get('/')->assertSee('<meta name="description" content="Ihre Webentwicklung Agentur.">', false);
+    $description = 'Individuelle ERP- und CRM-Systeme, Websites und Portale für Handwerk, Handel und Mittelstand. Tobias Kubina, Krefeld.';
+
+    $this->get('/')
+        ->assertSee('<meta name="description" content="'.$description.'">', false)
+        ->assertSee('<meta property="og:description" content="'.$description.'">', false);
 });
 
-it('uses page specific descriptions', function () {
-    $this->get('/faq')->assertSee('Antworten auf Fragen zu Preisen, Laravel, Vue.js und Projektablauf.', false);
-    $this->get('/technologien')->assertSee('<meta property="og:title" content="Tech-Stack &amp; Engineering | VelWebSolutions">', false);
+it('uses page specific descriptions and titles for search results and link previews', function () {
+    $this->get('/faq')
+        ->assertSee('<meta name="description" content="Antworten zu Preisen, Ablauf, Technik und Support von VelWebSolutions.">', false)
+        ->assertSee('<meta property="og:title" content="FAQ | VelWebSolutions">', false);
 });
 
 it('keeps legal pages out of the search index', function (string $uri) {
@@ -110,8 +138,79 @@ it('does not mark regular pages as noindex', function () {
 });
 
 it('marks the active main navigation link', function () {
-    $this->get('/leistungen')->assertSee('text-red-600 is-active', false);
-    $this->get('/')->assertDontSee('is-active"', false);
+    expect($this->get('/leistungen')->getContent())->toMatch('#href="/leistungen"\s+aria-current="page"#');
+    $this->get('/')->assertDontSee('aria-current="page"', false);
+});
+
+it('links every page from the desktop navigation, the mobile menu and the footer', function () {
+    $html = $this->get('/')->getContent();
+    preg_match('#<nav[^>]*aria-label="Hauptnavigation".*?</nav>#s', $html, $desktop);
+    preg_match('#<nav aria-label="Mobile Navigation".*?</nav>#s', $html, $mobile);
+    preg_match('#<footer.*?</footer>#s', $html, $footer);
+
+    foreach (['/leistungen', '/preise', '/ueber-mich', '/faq'] as $path) {
+        expect($desktop[0])->toContain('href="'.$path.'"');
+        expect($mobile[0])->toContain('href="'.$path.'"');
+        expect($footer[0])->toContain('href="'.$path.'"');
+    }
+
+    expect($footer[0])->toContain('href="/kontakt"')->toContain('href="/impressum"')->toContain('href="/datenschutz"');
+    expect($html)->toContain('popovertarget="mobile-menu"')->toContain('id="mobile-menu" popover');
+});
+
+it('names the current page in exactly one breadcrumb', function (string $uri, string $crumb) {
+    $html = $this->get($uri)->getContent();
+
+    expect(substr_count($html, 'aria-label="Breadcrumb"'))->toBe(1)
+        ->and($html)->toMatch('#<li aria-current="page"[^>]*>'.preg_quote($crumb, '#').'</li>#');
+})->with([
+    ['/leistungen', 'Leistungen'],
+    ['/ueber-mich', 'Über mich'],
+    ['/preise', 'Preise'],
+    ['/faq', 'FAQ'],
+    ['/kontakt', 'Kontakt'],
+    ['/impressum', 'Impressum'],
+    ['/datenschutz', 'Datenschutz'],
+]);
+
+it('renders every answer as a native exclusive accordion', function () {
+    $html = $this->get('/faq')->getContent();
+    $answers = substr_count($html, '<details name="faq"');
+
+    expect($answers)->toBeGreaterThanOrEqual(12)
+        ->and(substr_count($html, '<details'))->toBe($answers);
+});
+
+it('links the sections the privacy policy refers to', function () {
+    $html = $this->get('/datenschutz')->getContent();
+
+    foreach (['abschnitt-04', 'abschnitt-03-4'] as $anchor) {
+        expect($html)->toContain('href="#'.$anchor.'"')->toContain('id="'.$anchor.'"');
+    }
+});
+
+it('references only image and icon files that exist', function (string $uri) {
+    $html = $this->get($uri)->getContent();
+    preg_match_all('#(?:src|href|srcset|content)="([^"]+)"#', $html, $attributes);
+
+    $files = collect($attributes[1])
+        ->flatMap(fn (string $value) => preg_split('#,\s*#', $value))
+        ->map(fn (string $value) => parse_url(explode(' ', $value)[0], PHP_URL_PATH))
+        ->filter(fn (?string $path) => $path && preg_match('#\.(svg|png|ico|jpe?g|webp|avif|webmanifest)$#', $path))
+        ->unique();
+
+    expect($files)->not->toBeEmpty();
+    $files->each(fn (string $path) => expect(public_path($path))->toBeFile());
+})->with(['/', '/ueber-mich', '/preise']);
+
+it('lists only existing, indexable pages in the sitemap', function () {
+    preg_match_all('#<loc>https://velwebsolutions\.de([^<]*)</loc>#', file_get_contents(public_path('sitemap.xml')), $locations);
+
+    expect($locations[1])->toContain('/preise')->not->toContain('/ablauf')->not->toContain('/technologien');
+
+    foreach ($locations[1] as $path) {
+        $this->get($path)->assertOk()->assertDontSee('noindex', false);
+    }
 });
 
 it('redirects unknown urls to the home page', function () {
@@ -128,4 +227,45 @@ it('renders every configured icon as inline svg', function () {
             ->toContain('<svg class="lucide lucide-'.$name.' w-4"')
             ->toContain(config("icons.{$name}"));
     }
+});
+
+it('sends the former technology page to the section on the services page', function () {
+    $this->get('/technologien')->assertStatus(301)->assertRedirect('/leistungen#technik');
+    $this->get('/leistungen')->assertSee('id="technik"', false);
+});
+
+// Prices, durations and steps appear on several pages; they all read config/company.php, so they cannot drift apart.
+it('shows the same prices, durations and steps in the FAQ and on the prices page', function (string $uri) {
+    $response = $this->get($uri);
+    $vat = 100 + config('company.vat_percent');
+
+    foreach (config('company.packages') as $package) {
+        $response->assertSee($package['name'])
+            ->assertSee(number_format($package['price'], 0, ',', '.')."\u{00A0}€", false)
+            ->assertSee(number_format($package['price'] * $vat / 100, 0, ',', '.')."\u{00A0}€", false)
+            ->assertSee($package['duration']);
+    }
+
+    foreach (config('company.steps') as $step) {
+        $response->assertSee($step['title']);
+    }
+})->with(['/faq', '/preise']);
+
+it('takes the repeated facts from one place', function () {
+    config([
+        'company.hourly_rate' => 141,
+        'company.response_time' => 'innerhalb von zwei Werktagen',
+        'company.hosting' => 'Beispielsatz zum Hosting.',
+    ]);
+
+    foreach (['/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt'] as $uri) {
+        $this->get($uri)
+            ->assertDontSee('innerhalb von 24 Stunden')
+            ->assertDontSee('125 €', false)
+            ->assertDontSee("125\u{00A0}€", false)
+            ->assertSee('innerhalb von zwei Werktagen');
+    }
+
+    $this->get('/preise')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
+    $this->get('/faq')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
 });

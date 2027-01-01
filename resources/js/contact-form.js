@@ -12,6 +12,15 @@ export function contactForm(config) {
         sent: false,
         toasts: [],
 
+        /** The price calculator links here with the chosen hours; they become the subject, which can still be changed. */
+        init() {
+            const hours = Number(new URLSearchParams(window.location.search).get('stunden'));
+
+            if (Number.isInteger(hours) && hours > 0 && hours <= 1000) {
+                this.form.title = `Anfrage über ${hours} Stunden`;
+            }
+        },
+
         async submit() {
             if (this.loading) {
                 return;
@@ -32,12 +41,29 @@ export function contactForm(config) {
                     this.sent = true;
                     this.form = { title: '', name: '', email: '', message: '', website: '' };
                     this.addToast(body.message, 'success');
+                    // The form disappears, so bring the confirmation into view and announce it. The two are swapped with
+                    // `hidden`, not x-show: x-show changes the layout a frame later, after the focus would have run.
+                    this.$nextTick(() => {
+                        this.$refs.success.focus({ preventScroll: true });
+                        this.$refs.success.scrollIntoView({ block: 'nearest' });
+                    });
 
                     return;
                 }
 
                 if (response.status === 422) {
                     this.errors = body.errors ?? {};
+                    // WebKit's own focus scrolling leaves the label under the sticky header, scrollIntoView does not.
+                    this.$nextTick(() => {
+                        const field = this.$root.querySelector('[aria-invalid="true"]');
+                        field?.focus({ preventScroll: true });
+                        field?.scrollIntoView({ block: 'nearest' });
+                    });
+                    // Errors of the spam check belong to no visible field, so the toast has to name them.
+                    const spam = this.errors.website ?? this.errors.started_at;
+                    this.addToast(spam?.[0] ?? 'Bitte prüfen Sie die markierten Felder.');
+
+                    return;
                 }
 
                 this.addToast(
@@ -46,7 +72,7 @@ export function contactForm(config) {
                         : (body.message ?? 'Die Nachricht konnte nicht gesendet werden.'),
                 );
             } catch {
-                this.addToast('Keine Verbindung. Bitte versuchen Sie es erneut oder schreiben Sie uns per E-Mail.');
+                this.addToast('Keine Verbindung. Bitte versuchen Sie es erneut oder schreiben Sie mir per E-Mail.');
             } finally {
                 this.loading = false;
             }

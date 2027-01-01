@@ -1,20 +1,35 @@
 # VelWebSolutions
 
-Website von VelWebSolutions (Tobias Kubina): Laravel 13 mit Blade, Tailwind CSS 4 und Alpine.js. Die Seite ist ein 1:1-Umbau
-der früheren Nuxt-Version und läuft auf Laravel Cloud.
+Website von VelWebSolutions (Tobias Kubina): Laravel 13 mit Blade, Tailwind CSS 4 und Alpine.js, gehostet auf Laravel Cloud.
 
 ## Aufbau
 
-- **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen)
+- **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen;
+  `/technologien` leitet dauerhaft auf `/leistungen#technik` weiter)
+- **Fakten:** Alles, was auf mehreren Seiten steht (Stundensatz, Umsatzsteuer, Pakete, Ablauf, Support, Hosting,
+  Antwortzeit, Kontaktdaten), kommt aus `config/company.php`. Dort ändern, nicht in den einzelnen Seiten, damit
+  Preisrechner, Preisseite, FAQ und Footer dasselbe sagen. Beträge formatiert und versteuert nur `app/Pricing.php`,
+  die Fragen und Antworten stehen in `app/Faqs.php`.
 - **Layout:** `resources/views/components/layouts/guest.blade.php` mit Header und Footer als Blade-Komponenten
-- **Icons:** `<x-icon name="mail" />`, SVG-Pfade aus Lucide in `config/icons.php`
-- **Interaktivität (Alpine.js):** `resources/js/contact-form.js` (Kontaktformular), `faq.js` (FAQ-Filter)
+- **Icons:** `<x-icon name="mail" />`, SVG-Pfade aus Lucide in `config/icons.php`; das Logo ist `<x-logo />`
+- **Interaktivität (Alpine.js):** `resources/js/price-calculator.js` (Preisrechner mit Maßband),
+  `contact-form.js` (Kontaktformular, füllt den Betreff bei `?stunden=80` vor), `faq.js` (FAQ-Filter),
+  `mobile-menu.js` (Ergänzungen zum Popover-Menü)
 - **Kontaktformular:** Das Formular schickt die Felder als JSON an `POST /kontakt` (`ContactController`), der sie per
   Laravel Mail an `MAIL_CONTACT_ADDRESS` weiterleitet. Spamschutz ohne Drittanbieter: Honeypot-Feld, verschlüsselter
   Zeitstempel (mindestens 3 Sekunden) und Rate-Limit (5 Nachrichten in 10 Minuten je IP).
 
 Es wird keine Datenbank benötigt. Sessions und CSRF-Schutz sind abgeschaltet (`bootstrap/app.php`), weil es keine Logins
 gibt; die Website setzt deshalb keine eigenen Cookies und braucht kein Cookie-Banner.
+
+## Design
+
+Leitidee „Software nach Maß“: Dunkelblau für den Rahmen, Kobaltblau für alles Anklickbare und ein gelbes Maßband
+für alles, was gemessen wird (Stunden, Preis, Dauer). Mobile first, hell und dunkel nach Geräteeinstellung. Farben,
+Schrift und Bausteine (`wrap`, `on-night`, `btn`, `tape`, `invoice`, `weeks`, `input` …) stehen in
+`resources/css/app.css`. Schrift ist Schibsted Grotesk (variabel, selbst gehostet). Die Programmansichten auf Start-
+und Leistungsseite sind in HTML gezeichnete Beispiele mit erfundenen Daten. Bewegung kommt ohne Bibliothek aus:
+View Transitions und natives Akkordeon; bei „Bewegung reduzieren“ entfallen die Animationen.
 
 ## Lokale Entwicklung
 
@@ -25,6 +40,9 @@ cp .env.example .env
 php artisan key:generate
 composer run dev
 ```
+
+Für KI-gestützte Entwicklung ist [Laravel Boost](https://laravel.com/docs/boost) eingerichtet: Der MCP-Server steht in
+`.mcp.json` (`php artisan boost:mcp`), die Richtlinien in `CLAUDE.md` bzw. `AGENTS.md`.
 
 ## Konfiguration
 
@@ -50,4 +68,5 @@ vendor/bin/pint --test
 
 ## Lizenz
 
-Alle Rechte vorbehalten, sofern nicht anders angegeben. Die Icons stammen aus [Lucide](https://lucide.dev) (ISC-Lizenz).
+Alle Rechte vorbehalten, sofern nicht anders angegeben. Die Icons stammen aus [Lucide](https://lucide.dev) (ISC-Lizenz),
+die Schrift [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) steht unter der SIL Open Font License (`resources/fonts/OFL.txt`).

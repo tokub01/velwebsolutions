@@ -37,6 +37,12 @@ class ContactFormRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'title.required' => 'Bitte geben Sie einen Betreff an.',
+            'name.required' => 'Bitte geben Sie Ihren Namen an.',
+            'email.required' => 'Bitte geben Sie Ihre E-Mail-Adresse an.',
+            'email.email' => 'Bitte prüfen Sie Ihre E-Mail-Adresse.',
+            'message.required' => 'Bitte beschreiben Sie Ihr Anliegen.',
+            'max' => 'Bitte höchstens :max Zeichen.',
             'website.prohibited' => 'Die Spam-Prüfung ist fehlgeschlagen. Bitte laden Sie die Seite neu.',
             'started_at.required' => 'Die Spam-Prüfung ist fehlgeschlagen. Bitte laden Sie die Seite neu.',
         ];
