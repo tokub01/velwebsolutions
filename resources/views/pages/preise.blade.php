@@ -9,15 +9,6 @@
     $taxRate = Pricing::euro(Pricing::tax($rate));
     $grossRate = Pricing::euro(Pricing::gross($rate));
 
-    $included = [
-        'Design der Oberfläche',
-        'Entwicklung',
-        'Qualitätssicherung',
-        'Launch mit Dokumentation und Zugriff auf das Repository',
-        'Support-Zeitraum nach dem Launch',
-        'Alle Nutzungsrechte nach vollständiger Bezahlung',
-    ];
-
     $terms = [
         'Zahlung' => "Das Projekt startet nach 100\u{00A0}% Vorkasse, unmittelbar nach Zahlungseingang. Damit ist Ihre Kapazität reserviert.",
         'Umsatzsteuer' => "Alle Preise zuzüglich {$vat}\u{00A0}% Umsatzsteuer. Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB).",
@@ -27,13 +18,13 @@
         'Hosting' => $company['hosting'],
     ];
 
-    $description = "{$netRate} netto pro Stunde ({$grossRate} brutto), Pakete ab ".Pricing::euro($packages[0]['price']).' netto und der Ablauf in sieben Schritten.';
+    $description = "Was Software, Websites und Apps bei mir kosten: {$netRate} netto pro Stunde ({$grossRate} brutto), Pakete ab ".Pricing::euro($packages[0]['price']).' netto, Ablauf in sieben Schritten.';
 
     $anchors = ['netto' => 'Netto erklärt', 'pakete' => 'Pakete', 'rechner' => 'Rechner', 'zahlung' => 'Zahlung', 'ablauf' => 'Ablauf'];
 @endphp
 
-<x-layouts.guest title="Preise und Ablauf | VelWebSolutions" :description="$description">
-    <x-page-intro crumb="Preise" heading="Preise und Ablauf">
+<x-layouts.guest title="Preise für Software, Websites und Apps | VelWebSolutions" :description="$description">
+    <x-page-intro crumb="Preise" heading="Preise für Software, Websites und Apps">
         <p class="lead">
             {{ $netRate }} netto pro Stunde, gebucht als Kontingent. Hier steht, was das heißt, was die Pakete enthalten
             und wie ein Projekt abläuft.
@@ -96,7 +87,7 @@
 
     <section id="pakete" class="border-y border-line bg-subtle">
         <div class="wrap section">
-            <h2 class="h-section">Die Pakete</h2>
+            <h2 class="h-section">Pakete für Websites, Shops und Portale</h2>
             <p class="lead mt-4">Drei Größen als Ausgangspunkt. Den genauen Preis nennt das verbindliche Angebot.</p>
 
             <ul class="mt-10 border-t border-line-strong">
@@ -124,16 +115,17 @@
 
             <h3 class="h-item mt-12">In jedem Paket</h3>
             <ul class="checks mt-5 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($included as $point)
+                @foreach ($company['included'] as $point)
                     <li><x-icon name="check" /><span>{{ $point }}</span></li>
                 @endforeach
             </ul>
-            <p class="mt-8 max-w-2xl text-soft">ERP- und CRM-Systeme kalkuliere ich individuell nach dem kostenlosen Erstgespräch.</p>
+            <p class="mt-8 max-w-2xl text-soft">ERP-Systeme, CRM-Systeme und Apps kalkuliere ich individuell nach dem kostenlosen Erstgespräch.</p>
+            <p class="mt-2"><a href="/ratgeber/was-kostet-eine-website" class="more-link">Was kostet eine Website? Der Ratgeber dazu</a></p>
         </div>
     </section>
 
     <section id="rechner" class="wrap section">
-        <h2 class="h-section">Eigene Größe nachrechnen</h2>
+        <h2 class="h-section">Preisrechner: Ihre Stundenzahl</h2>
         <p class="lead needs-js mt-4">Ziehen Sie das Maßband auf Ihre Stundenzahl.</p>
         <x-price-calculator class="mt-6" :presets="false" :explain="false" />
     </section>
@@ -153,7 +145,7 @@
     </section>
 
     <section id="ablauf" class="wrap section">
-        <h2 class="h-section">So läuft ein Projekt</h2>
+        <h2 class="h-section">So läuft ein Softwareprojekt</h2>
         <p class="lead mt-4">Sieben Schritte, in dieser Reihenfolge.</p>
         <x-process class="mt-10 md:mt-14" />
     </section>

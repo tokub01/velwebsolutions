@@ -5,7 +5,7 @@
 --}}
 @props(['heading' => 'Erzählen Sie mir, wo es hakt', 'button' => 'Erstgespräch anfragen'])
 
-<section class="bg-accent text-white">
+<section class="bg-accent text-white" data-cta-cover>
     <div class="wrap section grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
         <div>
             <h2 class="h-section">{{ $heading }}</h2>

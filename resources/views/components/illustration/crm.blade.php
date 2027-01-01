@@ -1,5 +1,5 @@
 {{-- Illustration: everything that happened with one customer, in one place. --}}
-<div {{ $attributes->merge(['class' => 'mock mock-line h-60 rounded-2xl border p-5']) }} aria-hidden="true">
+<div data-nosnippet {{ $attributes->merge(['class' => 'mock mock-line h-60 rounded-2xl border p-5']) }} aria-hidden="true">
     <div class="flex items-center gap-3">
         <span class="grid size-10 place-items-center rounded-full bg-accent text-sm font-extrabold text-white">BM</span>
         <span class="leading-tight"><span class="block text-sm font-extrabold">Bäckerei Muster</span><span class="mock-soft block text-xs">Kundin seit März</span></span>

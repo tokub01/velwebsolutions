@@ -2,16 +2,20 @@
     Page shell for every page: head meta, header and footer.
 
     Usage: <x-layouts.guest title="..." description="..." robots="noindex, follow"> ... </x-layouts.guest>
+    A page with its own enquiry form passes enquiry="#anfrage", so the buttons lead there. Pages that sell nothing
+    pass :bar="false" to do without the bar on phones.
 --}}
 @props([
     'title' => 'Tobias Kubina - VelWebSolutions',
     'description' => null,
     'robots' => null,
+    'enquiry' => '/kontakt',
+    'bar' => true,
 ])
 
 @php
-    $description ??= 'Individuelle ERP- und CRM-Systeme, Websites und Portale für '.config('company.audience').'. '
-        .config('company.owner').', '.config('company.town').'.';
+    $description ??= 'Individuelle Software für '.config('company.audience').': ERP, CRM, Websites, Shops und Apps. 100 % remote aus '
+        .config('company.town').', '.\App\Pricing::euro(config('company.hourly_rate')).' netto pro Stunde.';
 @endphp
 
 <!DOCTYPE html>
@@ -26,14 +30,20 @@
     <meta name="theme-color" content="#10163f" media="(prefers-color-scheme: dark)">
     @if ($robots)
         <meta name="robots" content="{{ $robots }}">
+    @else
+        <link rel="canonical" href="{{ \App\Seo::currentUrl() }}">
     @endif
+    <meta property="og:site_name" content="{{ config('company.name') }}">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ \App\Seo::currentUrl() }}">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="{{ asset('og-image.png') }}">
+    <meta property="og:image" content="{{ \App\Seo::url(\App\Seo::SHARE_IMAGE) }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VelWebSolutions: Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps. Mit Laravel entwickelt, aus Krefeld.">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -41,7 +51,7 @@
     <link rel="preload" href="{{ Vite::asset('resources/fonts/schibsted-grotesk-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- Parts that only work with JavaScript (the tape measure) stay away without it. --}}
-    <noscript><style>.needs-js { display: none !important; }</style></noscript>
+    <noscript><style>.needs-js { display: none !important; } .cta-bar { visibility: visible !important; translate: none !important; }</style></noscript>
     @stack('head')
     {{-- Browsers that support it fetch the next page as soon as a visitor is about to open a link. --}}
     <script type="speculationrules">
@@ -53,12 +63,16 @@
         Zum Inhalt springen
     </a>
 
-    <x-page-header />
+    <x-page-header :enquiry="$enquiry" :bar="$bar" />
 
     <main id="inhalt" class="grow">
         {{ $slot }}
     </main>
 
     <x-page-footer />
+
+    @if ($bar)
+        <x-cta-bar :href="$enquiry" />
+    @endif
 </body>
 </html>

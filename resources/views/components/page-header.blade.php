@@ -1,14 +1,24 @@
 {{--
-    Site header: the navigation in one row on large screens and, on small screens, a bottom sheet built on the
-    Popover API, which closes by itself on Escape or a tap outside.
+    Site header: the navigation in one row on large screens, with a panel of all solutions behind "Leistungen", and on
+    small screens a bottom sheet. Both are built on the Popover API, which closes by itself on Escape or a tap outside.
 --}}
+@props(['enquiry' => '/kontakt', 'bar' => false])
+
 @php
+    use App\ServicePages;
+
     $links = [
-        'leistungen' => 'Leistungen',
         'preise' => 'Preise',
+        'ratgeber' => 'Ratgeber',
         'ueber-mich' => 'Über mich',
         'faq' => 'FAQ',
     ];
+
+    $solutions = [
+        ...array_column(ServicePages::all(), 'label', 'path'),
+        '/webdesign-krefeld' => 'Webdesign Krefeld',
+    ];
+    $inSolutions = request()->is('leistungen', ...array_map(fn (string $path) => ltrim($path, '/'), array_keys($solutions)));
 @endphp
 
 <header class="on-night site-header">
@@ -19,14 +29,18 @@
         </a>
 
         <nav class="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
+            <button type="button" popovertarget="solutions-menu" class="nav-link solutions-toggle" @if ($inSolutions) data-current @endif>
+                Leistungen <x-icon name="chevron-down" class="size-4" />
+            </button>
             @foreach ($links as $path => $label)
-                <a href="/{{ $path }}" @if (request()->is($path)) aria-current="page" @endif class="nav-link">{{ $label }}</a>
+                <a href="/{{ $path }}" @if (request()->is($path, $path.'/*')) aria-current="page" @endif class="nav-link">{{ $label }}</a>
             @endforeach
         </nav>
 
         <div class="flex items-center gap-2">
             {{-- Too narrow for the words below 23.5rem, and no room at all below 22.5rem: the menu has the link too. --}}
-            <a href="/kontakt" class="btn btn-light btn-sm max-[22.49rem]:hidden">
+            {{-- On phones the bar at the bottom of the screen does this job, where a page has one. --}}
+            <a href="{{ $enquiry }}" @class(['btn btn-light btn-sm', 'max-md:hidden' => $bar, 'max-[22.49rem]:hidden' => ! $bar])>
                 <x-icon name="send" class="size-4 min-[23.5rem]:hidden" />
                 <span class="sr-only min-[23.5rem]:not-sr-only sm:hidden">Anfragen</span>
                 <span class="hidden sm:inline">Erstgespräch anfragen</span>
@@ -38,6 +52,8 @@
         </div>
     </div>
 </header>
+
+<x-solutions-menu />
 
 <div id="mobile-menu" popover class="mobile-menu lg:hidden">
     {{-- Catches taps beside the sheet; keyboard and screen readers use Escape or the close button. --}}
@@ -51,8 +67,16 @@
             </button>
         </div>
 
+        <ul class="mt-2 grid grid-cols-2 gap-2">
+            @foreach ($solutions as $path => $label)
+                <li @class(['col-span-2' => $loop->last && $loop->count % 2 === 1])>
+                    <a href="{{ $path }}" @if (request()->is(ltrim($path, '/'))) aria-current="page" @endif class="menu-tile">{{ $label }}</a>
+                </li>
+            @endforeach
+        </ul>
+
         <ul class="mt-2">
-            @foreach ([...$links, 'kontakt' => 'Kontakt'] as $path => $label)
+            @foreach (['leistungen' => 'Alle Leistungen', ...$links, 'kontakt' => 'Kontakt'] as $path => $label)
                 <li>
                     <a href="/{{ $path }}" @if (request()->is($path)) aria-current="page" @endif class="menu-link">
                         {{ $label }}
