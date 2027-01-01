@@ -112,7 +112,8 @@ it('gives every indexable page one canonical address on the canonical domain', f
     $this->get($uri.'?utm=1')
         ->assertOk()
         ->assertSee('<link rel="canonical" href="'.config('company.url').$uri.'">', false)
-        ->assertDontSee('name="robots"', false);
+        ->assertSee('<meta name="robots" content="max-image-preview:large">', false)
+        ->assertDontSee('noindex', false);
 })->with(fn () => indexablePages());
 
 it('gives legal pages no canonical address', function (string $uri) {
@@ -197,8 +198,30 @@ it('hands out a fresh timestamp that the form accepts after a moment', function 
     Mail::assertSentCount(1);
 });
 
-it('shows the current share picture with a text alternative', function () {
-    $this->get('/')
-        ->assertSee('<meta property="og:image" content="https://velwebsolutions.de/og-image.png?v=2">', false)
-        ->assertSee('<meta property="og:image:alt" content="VelWebSolutions: ', false);
+it('gives every indexable page its own share picture with a text alternative', function () {
+    $pictures = [];
+
+    foreach (indexablePages() as $page) {
+        $html = $this->get($page)->getContent();
+        preg_match('#<meta property="og:image" content="https://velwebsolutions\.de/([a-z-]+\.png)\?v=\d+">#', $html, $image);
+
+        expect($image)->not->toBeEmpty("{$page} has no share picture");
+        expect(public_path($image[1]))->toBeFile();
+        expect(array_slice(getimagesize(public_path($image[1])), 0, 2))->toBe([1200, 630]);
+        expect($html)->toContain('<meta property="og:image:alt" content="VelWebSolutions: ');
+
+        $pictures[$page] = $image[1];
+    }
+
+    expect(array_unique($pictures))->toBe($pictures);
+});
+
+// The preise picture shows the hourly rate as pixels, so it has to be rendered again when the rate changes.
+it('keeps the rate that the price picture shows', function () {
+    expect(config('company.hourly_rate'))->toBe(125);
+});
+
+it('marks the guides as articles', function () {
+    $this->get('/ratgeber/was-kostet-eine-website')->assertSee('<meta property="og:type" content="article">', false);
+    $this->get('/leistungen')->assertSee('<meta property="og:type" content="website">', false);
 });

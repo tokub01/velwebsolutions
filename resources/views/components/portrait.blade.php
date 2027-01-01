@@ -1,5 +1,5 @@
 {{-- The photo in modern formats and three widths, so phones download a small file. --}}
-@props(['sizes', 'priority' => false, 'alt' => 'Tobias Kubina'])
+@props(['sizes', 'priority' => false, 'alt' => 'Tobias Kubina, Softwareentwickler aus Krefeld'])
 
 <picture>
     <source type="image/avif" srcset="/tobias-kubina-320.avif 320w, /tobias-kubina-640.avif 640w, /tobias-kubina-800.avif 800w" sizes="{{ $sizes }}">

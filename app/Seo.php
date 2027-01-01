@@ -8,8 +8,42 @@ namespace App;
  */
 class Seo
 {
-    /** The picture that link previews show. The number makes platforms that cached an older one fetch it again. */
-    public const SHARE_IMAGE = 'og-image.png?v=2';
+    /**
+     * The picture that link previews show, one per indexable page: file in public/ and what it says, as its text
+     * alternative. Pages without their own use the one of the start page.
+     */
+    private const SHARE_IMAGES = [
+        '/' => ['og-image', 'Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps.'],
+        '/erp-software' => ['og-erp', 'ERP-Software nach Maß. Angebote, Aufträge und Rechnungen in einem System.'],
+        '/crm-software' => ['og-crm', 'CRM-Software nach Maß. Anfragen, Angebote und Zahlungen an einem Ort.'],
+        '/website-erstellen-lassen' => ['og-website', 'Website erstellen lassen. Nach Maß, ohne WordPress.'],
+        '/app-entwickeln-lassen' => ['og-app', 'App entwickeln lassen für iOS und Android. Native Apps, Backend mit Laravel.'],
+        '/webdesign-krefeld' => ['og-krefeld', 'Webdesign und Softwareentwicklung in Krefeld. Direkt mit dem Entwickler.'],
+        '/leistungen' => ['og-leistungen', 'Softwareentwicklung, Websites und Apps. Alles aus einer Hand.'],
+        '/preise' => ['og-preise', 'Preise für Software, Websites und Apps. Pakete und Stundenkontingente.'],
+        '/ueber-mich' => ['og-ueber-mich', 'Tobias Kubina, Laravel-Entwickler aus Krefeld.'],
+        '/faq' => ['og-faq', 'Häufige Fragen zu Website und Software: Preise, Ablauf, Technik und Support.'],
+        '/kontakt' => ['og-kontakt', 'Kostenloses Erstgespräch. Erzählen Sie mir, wo es hakt.'],
+        '/ratgeber' => ['og-ratgeber', 'Ratgeber zu Websites und Software.'],
+        '/ratgeber/was-kostet-eine-website' => ['og-website-kosten', 'Was kostet eine Website 2027?'],
+        '/ratgeber/individualsoftware-oder-standardsoftware' => ['og-individualsoftware', 'Individualsoftware oder Standardsoftware? Unterschiede und Kosten.'],
+    ];
+
+    /** Counted up when the pictures change, so that platforms which cached an older one fetch it again. */
+    private const SHARE_VERSION = 3;
+
+    /**
+     * @return array{url: string, alt: string}
+     */
+    public static function shareImage(?string $path = null): array
+    {
+        [$file, $text] = self::SHARE_IMAGES[$path ?? request()->getPathInfo()] ?? self::SHARE_IMAGES['/'];
+
+        return [
+            'url' => self::url($file.'.png?v='.self::SHARE_VERSION),
+            'alt' => 'VelWebSolutions: '.$text,
+        ];
+    }
 
     /** The address of a path on the one domain that search engines should index. */
     public static function url(string $path = '/'): string
@@ -43,7 +77,7 @@ class Seo
             '@id' => self::businessId(),
             'name' => $company['name'],
             'url' => self::url(),
-            'image' => self::url(self::SHARE_IMAGE),
+            'image' => self::shareImage('/')['url'],
             'logo' => self::url('apple-touch-icon.png'),
             'email' => $company['email'],
             'founder' => ['@type' => 'Person', 'name' => $company['owner'], 'jobTitle' => $company['role']],
@@ -116,7 +150,7 @@ class Seo
             'datePublished' => $published,
             'dateModified' => $published,
             'inLanguage' => 'de-DE',
-            'image' => self::url(self::SHARE_IMAGE),
+            'image' => self::shareImage()['url'],
             'mainEntityOfPage' => self::currentUrl(),
             'author' => ['@type' => 'Person', 'name' => config('company.owner'), 'url' => self::url('ueber-mich')],
             'publisher' => ['@id' => self::businessId()],

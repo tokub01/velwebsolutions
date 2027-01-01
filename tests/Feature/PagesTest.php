@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Blade;
  */
 
 dataset('pages', [
-    'home' => ['/', 'Individuelle Software, Websites und Apps | VelWebSolutions', 'Software nach&nbsp;Maß für Handwerk und Mittelstand'],
+    'home' => ['/', 'Software, Websites und Apps entwickeln lassen | VelWebSolutions', 'Software nach&nbsp;Maß für Handwerk und Mittelstand'],
     'leistungen' => ['/leistungen', 'Softwareentwicklung, Websites und Apps | VelWebSolutions', 'ERP-Software nach Maß'],
     'preise' => ['/preise', 'Preise für Software, Websites und Apps | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
     'ueber-mich' => ['/ueber-mich', 'Tobias Kubina, Laravel-Entwickler | VelWebSolutions', 'Geschäftskritische Systeme'],
@@ -147,7 +147,7 @@ it('keeps legal pages out of the search index', function (string $uri) {
 })->with(['/impressum', '/datenschutz']);
 
 it('does not mark regular pages as noindex', function () {
-    $this->get('/')->assertDontSee('name="robots"', false);
+    $this->get('/')->assertDontSee('noindex', false);
 });
 
 it('marks the active main navigation link', function () {
@@ -207,8 +207,18 @@ it('names the current page in exactly one breadcrumb', function (string $uri, st
 it('shows Mildcrowd as the own project, with the way into its test', function (string $uri) {
     $this->get($uri)
         ->assertSee('href="'.config('company.mildcrowd.join').'"', false)
-        ->assertSee('Beispielansicht mit erfundenen Beiträgen.');
+        ->assertSee('src="/mildcrowd-pc-1280.webp"', false)
+        ->assertSee('Echte Screenshots aus Mildcrowd')
+        ->assertSee('sind Beispiele.');
 })->with(['/', '/ueber-mich', '/app-entwickeln-lassen']);
+
+it('shows the screenshots at the top of the start page, once, and leads from there to what Mildcrowd is', function () {
+    $html = $this->get('/')->getContent();
+
+    expect(substr_count($html, 'src="/mildcrowd-pc-1280.webp"'))->toBe(1)
+        ->and(strpos($html, 'src="/mildcrowd-pc-1280.webp"'))->toBeLessThan(strpos($html, 'id="preise"'))
+        ->and($html)->toContain('href="#mildcrowd"')->toContain('id="mildcrowd"');
+});
 
 // The packages are website packages, so the app page must not match an app budget with one of them.
 it('calculates an app budget without naming a website package', function () {
@@ -246,7 +256,7 @@ it('references only image and icon files that exist', function (string $uri) {
 
     expect($files)->not->toBeEmpty();
     $files->each(fn (string $path) => expect(public_path($path))->toBeFile());
-})->with(['/', '/ueber-mich', '/preise']);
+})->with(['/', '/ueber-mich', '/preise', '/app-entwickeln-lassen']);
 
 it('lists only existing, indexable pages in the sitemap', function () {
     preg_match_all('#<loc>https://velwebsolutions\.de([^<]*)</loc>#', file_get_contents(public_path('sitemap.xml')), $locations);

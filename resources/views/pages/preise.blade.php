@@ -88,7 +88,12 @@
     <section id="pakete" class="border-y border-line bg-subtle">
         <div class="wrap section">
             <h2 class="h-section">Pakete für Websites, Shops und Portale</h2>
-            <p class="lead mt-4">Drei Größen als Ausgangspunkt. Den genauen Preis nennt das verbindliche Angebot.</p>
+            <p class="lead mt-4">
+                Drei Größen als Ausgangspunkt für <a href="/website-erstellen-lassen" class="link">eine neue Website</a>.
+                <a href="/erp-software" class="link">ERP-Software</a>, <a href="/crm-software" class="link">CRM-Software</a> und
+                <a href="/app-entwickeln-lassen" class="link">Apps</a> kalkuliere ich individuell. Den genauen Preis nennt das
+                verbindliche Angebot.
+            </p>
 
             <ul class="mt-10 border-t border-line-strong">
                 @foreach ($packages as $package)
