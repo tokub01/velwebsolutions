@@ -4,7 +4,11 @@ Website von VelWebSolutions (Tobias Kubina): Laravel 13 mit Blade, Tailwind CSS 
 
 ## Aufbau
 
-- **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen)
+- **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen;
+  `/technologien` leitet dauerhaft auf `/leistungen#technik` weiter)
+- **Fakten:** Alles, was auf mehreren Seiten steht (Preise, Stundensatz, Ablauf, Support, Hosting, Antwortzeit,
+  Kontaktdaten), kommt aus `config/company.php`. Dort ändern, nicht in den einzelnen Seiten, damit FAQ,
+  Preistabelle und Footer dasselbe sagen.
 - **Layout:** `resources/views/components/layouts/guest.blade.php` mit Header und Footer als Blade-Komponenten
 - **Icons:** `<x-icon name="mail" />`, SVG-Pfade aus Lucide in `config/icons.php`; das Logo ist `<x-logo />`
 - **Interaktivität (Alpine.js):** `resources/js/contact-form.js` (Kontaktformular), `faq.js` (FAQ-Filter),
@@ -18,9 +22,10 @@ gibt; die Website setzt deshalb keine eigenen Cookies und braucht kein Cookie-Ba
 
 ## Design
 
-Mobile first, hell und dunkel nach Geräteeinstellung. Farben, Schrift und Bausteine (`btn`, `sheet`, `input` …) stehen in
-`resources/css/app.css`. Schrift ist Archivo (variabel, selbst gehostet). Auf der Startseite zeigt
-`<x-order-board />` per reinem CSS, wie aus losen Zetteln eine Auftragsliste wird.
+Mobile first, hell und dunkel nach Geräteeinstellung. Farben, Schrift und Bausteine (`btn`, `tile`, `register`,
+`timeline`, `input` …) stehen in `resources/css/app.css`. Schrift ist Archivo (variabel, selbst gehostet).
+Bewegung kommt ohne Bibliothek aus: View Transitions, scrollgesteuerte Zeitleiste und natives Akkordeon; bei
+„Bewegung reduzieren“ entfallen die Animationen.
 
 ## Lokale Entwicklung
 

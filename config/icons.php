@@ -2,6 +2,7 @@
 
 // Lucide icons (ISC licence): the first block from lucide-vue-next v0.562.0, the later ones from lucide-static v1.98.0.
 return [
+    'arrow-right' => '<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />',
     'laptop' => '<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" />',
     'chevron-down' => '<path d="m6 9 6 6 6-6" />',
     'menu' => '<path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" />',

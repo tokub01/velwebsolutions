@@ -8,6 +8,9 @@
  * @param {Array<{ category: string, text: string }>} entries question and answer text per entry
  */
 export function faq(entries) {
+    // The answers use non-breaking spaces (before "€"), which nobody types into a search field.
+    const normalise = (text) => text.toLowerCase().replace(/\s+/g, ' ').trim();
+
     return {
         selectedCategory: 'all',
         searchQuery: '',
@@ -19,9 +22,9 @@ export function faq(entries) {
                 return false;
             }
 
-            const query = this.searchQuery.trim().toLowerCase();
+            const query = normalise(this.searchQuery);
 
-            return query === '' || entry.text.toLowerCase().includes(query);
+            return query === '' || normalise(entry.text).includes(query);
         },
 
         get count() {

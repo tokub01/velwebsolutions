@@ -14,18 +14,17 @@
     description="DSGVO Dokumentation der Web-Infrastruktur: Laravel, Laravel Cloud, Cloudflare und Resend."
     robots="noindex, follow"
 >
-    <x-page-intro crumb="Datenschutz">
-        <x-slot:heading>Datenschutz.</x-slot:heading>
+    <x-page-intro crumb="Datenschutz" heading="Datenschutz">
         <p class="lead">Umfassende Dokumentation der Datenverarbeitungsprozesse und Infrastruktur-Logik.</p>
     </x-page-intro>
 
-    <div class="border-t border-line bg-surface">
-        <div class="wrap section grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
+    <div>
+        <div class="wrap section register">
             <nav aria-label="Inhalt der Datenschutzerklärung" class="lg:sticky lg:top-24 lg:self-start">
                 <ul class="border-t border-line">
                     @foreach ($sections as $number => $title)
                         <li class="border-b border-line">
-                            <a href="#abschnitt-{{ $number }}" class="flex min-h-11 items-center gap-3 py-2 font-semibold hover:text-signal-text">
+                            <a href="#abschnitt-{{ $number }}" class="flex min-h-11 items-center gap-3 py-2 text-[0.9375rem] font-medium hover:text-accent-text">
                                 <span class="text-soft tabular-nums">{{ $number }}</span>
                                 {{ $title }}
                             </a>
@@ -38,12 +37,12 @@
                 <section id="abschnitt-01">
                     <h2><span class="text-soft">01</span> Verantwortung</h2>
                     <address>
-                        <p><strong class="text-2xl">Tobias Kubina, B.Sc.</strong><br>VelWebSolutions</p>
+                        <p><strong class="text-xl">Tobias Kubina, B.Sc.</strong><br>VelWebSolutions</p>
                         <p>Gubener Str. 14, 47829 Krefeld, Deutschland</p>
                     </address>
                     <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-                        <a href="/kontakt" class="btn btn-outline"><x-icon name="send" class="size-5" /> Kontaktformular</a>
-                        <a href="mailto:info@velwebsolutions.de" class="btn btn-outline"><x-icon name="mail" class="size-5" /> info@velwebsolutions.de</a>
+                        <a href="/kontakt" class="btn btn-secondary"><x-icon name="send" class="size-5" /> Kontaktformular</a>
+                        <a href="mailto:info@velwebsolutions.de" class="btn btn-secondary"><x-icon name="mail" class="size-5" /> info@velwebsolutions.de</a>
                     </div>
                 </section>
 
@@ -55,7 +54,7 @@
                     <p>
                         Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
                     </p>
-                    <a href="https://github.com/tokub01/velwebsolutions" target="_blank" rel="noopener" class="btn btn-outline mt-5">
+                    <a href="https://github.com/tokub01/velwebsolutions" target="_blank" rel="noopener" class="btn btn-secondary mt-5">
                         <x-icon name="github" class="size-5" /> View Source on GitHub
                     </a>
                 </section>
@@ -111,7 +110,7 @@
                     <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt. Einen Datenschutzbeauftragten haben wir nicht benannt, weil wir dazu nicht verpflichtet sind.</p>
 
                     {{-- Art. 21 (4) GDPR: the right to object is shown apart from the other information. --}}
-                    <div class="mt-8 rounded-2xl border-2 border-signal p-5 sm:p-7">
+                    <div class="mt-8 rounded-xl border-2 border-accent p-5 sm:p-7">
                         <h3 class="!mt-0">05.2 Widerspruchsrecht (Art. 21 DSGVO)</h3>
                         <p>
                             Verarbeiten wir Ihre Daten auf Grundlage unseres berechtigten Interesses (<span class="whitespace-nowrap">Art. 6 Abs. 1 lit. f DSGVO</span>), können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Ein formloser Hinweis an info@velwebsolutions.de genügt.

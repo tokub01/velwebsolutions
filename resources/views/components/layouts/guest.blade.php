@@ -5,11 +5,14 @@
 --}}
 @props([
     'title' => 'Tobias Kubina - VelWebSolutions',
-    'description' => 'Ihre Webentwicklung Agentur.',
+    'description' => null,
     'robots' => null,
-    'ogTitle' => null,
-    'ogDescription' => null,
 ])
+
+@php
+    $description ??= 'Individuelle ERP- und CRM-Systeme, Websites und Portale für '.config('company.audience').'. '
+        .config('company.owner').', '.config('company.town').'.';
+@endphp
 
 <!DOCTYPE html>
 <html lang="de">
@@ -19,17 +22,14 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d131c" media="(prefers-color-scheme: dark)">
     @if ($robots)
         <meta name="robots" content="{{ $robots }}">
     @endif
-    @if ($ogTitle)
-        <meta property="og:title" content="{{ $ogTitle }}">
-    @endif
-    @if ($ogDescription)
-        <meta property="og:description" content="{{ $ogDescription }}">
-    @endif
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="website">
     <meta property="og:image" content="{{ asset('og-image.png') }}">
     <meta property="og:image:width" content="1200">
@@ -40,7 +40,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preload" href="{{ Vite::asset('resources/fonts/archivo-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @stack('styles')
+    @stack('head')
     {{-- Browsers that support it fetch the next page as soon as a visitor is about to open a link. --}}
     <script type="speculationrules">
         {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/kontakt"}}]}, "eagerness": "moderate"}]}

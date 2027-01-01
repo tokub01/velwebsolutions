@@ -23,10 +23,10 @@ class ContactController extends Controller
             report($exception);
 
             return response()->json([
-                'message' => 'Die Nachricht konnte gerade nicht versendet werden. Bitte schreiben Sie uns direkt an '.config('mail.contact_address').'.',
+                'message' => 'Die Nachricht konnte gerade nicht versendet werden. Bitte schreiben Sie mir direkt an '.config('mail.contact_address').'.',
             ], 503);
         }
 
-        return response()->json(['message' => 'Nachricht gesendet. Ich melde mich in der Regel innerhalb von 24 Stunden.']);
+        return response()->json(['message' => 'Anfrage gesendet. Ich melde mich '.config('company.response_time').'.']);
     }
 }

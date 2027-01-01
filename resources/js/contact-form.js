@@ -63,7 +63,7 @@ export function contactForm(config) {
                         : (body.message ?? 'Die Nachricht konnte nicht gesendet werden.'),
                 );
             } catch {
-                this.addToast('Keine Verbindung. Bitte versuchen Sie es erneut oder schreiben Sie uns per E-Mail.');
+                this.addToast('Keine Verbindung. Bitte versuchen Sie es erneut oder schreiben Sie mir per E-Mail.');
             } finally {
                 this.loading = false;
             }
