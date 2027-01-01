@@ -49,7 +49,7 @@
                 <section id="abschnitt-02">
                     <h2><span class="text-soft">02</span> Technologische Basis</h2>
                     <p>
-                        Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen über <strong>Alpine.js</strong> im Browser. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Cookies und bindet keine Skripte von Drittanbietern ein; welche Cookies unser Netzwerkdienstleister setzt, steht in <a href="#abschnitt-04">Abschnitt 04</a>.
+                        Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen im Browser mit <strong>Alpine.js</strong> und etwas eigenem JavaScript. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Cookies und bindet keine Skripte von Drittanbietern ein; welche Cookies unser Netzwerkdienstleister setzt, steht in <a href="#abschnitt-04">Abschnitt 04</a>.
                     </p>
                     <p>
                         Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
