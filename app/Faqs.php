@@ -51,7 +51,7 @@ class Faqs
             'kontingent' => [
                 'category' => 'preise',
                 'question' => 'Wie funktioniert das Abrechnungsmodell mit Stundenkontingenten?',
-                'answer' => "Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Danach erhalten Sie ein verbindliches Angebot mit passendem Stundenkontingent. Das Projekt startet nach 100\u{00A0}% Vorkasse. Nicht verbrauchte Stunden bleiben weitere {$months} Monate gültig, und bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig. Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB); alle Preise verstehen sich netto zuzüglich {$company['vat_percent']}\u{00A0}% Umsatzsteuer.",
+                'answer' => "Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Danach erhalten Sie ein verbindliches Angebot mit passendem Stundenkontingent. {$company['payment']} Nicht verbrauchte Stunden bleiben weitere {$months} Monate gültig, und bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig. Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB); alle Preise verstehen sich netto zuzüglich {$company['vat_percent']}\u{00A0}% Umsatzsteuer.",
                 'links' => ['/preise' => 'Alle Preise ansehen', '/kontakt' => 'Erstgespräch anfragen'],
             ],
             'kosten' => [
@@ -69,7 +69,7 @@ class Faqs
             'ablauf' => [
                 'category' => 'prozess',
                 'question' => 'Wie läuft ein Projekt ab?',
-                'answer' => "{$stepList}\n\nDas Projekt startet nach 100\u{00A0}% Vorkasse.",
+                'answer' => "{$stepList}\n\n{$company['payment']}",
                 'links' => ['/preise#ablauf' => 'Ablauf im Detail'],
             ],
             'dauer' => [

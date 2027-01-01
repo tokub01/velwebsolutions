@@ -58,7 +58,7 @@
 
     <div class="border-t border-line">
         <div class="wrap flex flex-col gap-1 py-5 text-sm text-soft md:flex-row md:items-center md:justify-between">
-            <p>© {{ date('Y') }} {{ $company['owner'] }}, {{ $company['name'] }}</p>
+            <p>© {{ date('Y') }} {{ $company['legal_name'] }}</p>
             <p>Angebot nur für Unternehmen (§&nbsp;14&nbsp;BGB). Preise netto zzgl. {{ $company['vat_percent'] }}&nbsp;% Umsatzsteuer.</p>
             <ul class="flex gap-6">
                 <li><a href="/impressum" class="inline-flex min-h-11 items-center hover:text-ink">Impressum</a></li>

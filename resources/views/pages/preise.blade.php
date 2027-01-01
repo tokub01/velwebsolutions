@@ -10,7 +10,7 @@
     $grossRate = Pricing::euro(Pricing::gross($rate));
 
     $terms = [
-        'Zahlung' => "Das Projekt startet nach 100\u{00A0}% Vorkasse, unmittelbar nach Zahlungseingang. Damit ist Ihre Kapazität reserviert.",
+        'Zahlung' => "{$company['payment']} Das Projekt startet, sobald der erste Abschlag eingegangen ist. Damit ist Ihre Kapazität reserviert.",
         'Umsatzsteuer' => "Alle Preise zuzüglich {$vat}\u{00A0}% Umsatzsteuer. Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB).",
         'Weitere Stunden' => "{$netRate} netto je Stunde.",
         'Kontingent' => "Nicht verbrauchte Stunden bleiben weitere {$company['unused_hours_months']} Monate gültig. Bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig.",

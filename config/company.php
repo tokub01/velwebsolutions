@@ -8,9 +8,14 @@
 // Net, in euros. A package costs its hours times this rate.
 $hourlyRate = 125;
 
+// Paid in three parts. The same sentence stands wherever the terms are named.
+$payment = "Bezahlt wird in drei Abschlägen: 30\u{00A0}% zum Start, 40\u{00A0}% beim vereinbarten Zwischenstand und 30\u{00A0}% bei der Abnahme.";
+
 return [
 
+    // The brand, and the name of the business as it belongs into the imprint and the footer.
     'name' => 'VelWebSolutions',
+    'legal_name' => 'Tobias Kubina - VelWebSolutions',
     // The one address search engines should index; the same pages also answer on other host names.
     'url' => 'https://velwebsolutions.de',
     'owner' => 'Tobias Kubina',
@@ -35,6 +40,7 @@ return [
     'vat_percent' => 19,
     'hourly_rate' => $hourlyRate,
     'unused_hours_months' => 6,
+    'payment' => $payment,
 
     // 'weeks' is the same span as 'duration', for the drawing of the time scale.
     'packages' => [
@@ -45,7 +51,7 @@ return [
 
     'steps' => [
         ['title' => 'Erstgespräch und Bedarfsanalyse', 'text' => 'Kostenlos: Wir klären Ziele und Umfang.'],
-        ['title' => 'Verbindliches Angebot und Zeitplan', 'text' => 'Mit passendem Stundenkontingent und allen Kosten. Das Projekt startet nach 100 % Vorkasse.'],
+        ['title' => 'Verbindliches Angebot und Zeitplan', 'text' => 'Mit passendem Stundenkontingent und allen Kosten. '.$payment],
         ['title' => 'Design (UI/UX)', 'text' => 'Ich entwerfe Oberfläche und Bedienung.'],
         ['title' => 'Entwicklung', 'text' => 'Umsetzung mit Laravel.'],
         ['title' => 'Qualitätssicherung', 'text' => 'Testen und Fehler beheben.'],
