@@ -1,201 +1,131 @@
+@php
+    $sections = [
+        '01' => 'Verantwortung',
+        '02' => 'Technologische Basis',
+        '03' => 'Drittanbieter & Hosting',
+        '04' => 'Cookies',
+        '05' => 'Ihre Rechte',
+        '06' => 'Stand',
+    ];
+@endphp
+
 <x-layouts.guest
     title="Datenschutz & Compliance | VelWebSolutions"
     description="DSGVO Dokumentation der Web-Infrastruktur: Laravel, Laravel Cloud, Cloudflare und Resend."
     robots="noindex, follow"
 >
-    <div class="font-sans text-gray-900 bg-white selection:bg-red-100 selection:text-red-600">
+    <x-page-intro crumb="Datenschutz">
+        <x-slot:heading>Datenschutz.</x-slot:heading>
+        <p class="lead">Umfassende Dokumentation der Datenverarbeitungsprozesse und Infrastruktur-Logik.</p>
+    </x-page-intro>
 
-        <header class="relative pt-32 pb-16 md:pt-48 md:pb-32 bg-linear-to-br from-red-700 via-red-600 to-red-500 text-white px-6 overflow-hidden mt-[81px]">
-            <div class="absolute inset-0 opacity-10 pointer-events-none">
-                <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:40px_40px] animate-[grid-move_20s_linear_infinite]"></div>
-            </div>
-
-            <div class="relative z-10 max-w-5xl mx-auto text-center px-4">
-                <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-black uppercase tracking-[0.2em] italic text-white">
-                    <x-icon name="shield-check" class="w-3 h-3 text-red-300" /> Professional Privacy Layer // B.Sc. Standard
-                </div>
-                <h1 class="text-3xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight tracking-tighter uppercase italic">
-                    Data<span class="text-white/80 underline decoration-white/30 italic">Privacy.</span>
-                </h1>
-                <p class="text-base md:text-xl text-red-50 max-w-3xl mx-auto leading-relaxed font-medium italic opacity-90">
-                    Umfassende Dokumentation der Datenverarbeitungsprozesse und Infrastruktur-Logik.
-                </p>
-            </div>
-        </header>
-
-        <main class="py-16 md:py-24 px-4 sm:px-6 bg-white">
-            <div class="max-w-4xl mx-auto space-y-24">
-
-                <section>
-                    <div class="flex items-center gap-4 mb-8">
-                        <span class="text-red-600 font-black text-2xl italic tracking-tighter">01 //</span>
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Verantwortung</h2>
-                    </div>
-                    <div class="bg-gray-900 p-8 rounded-[2rem] text-white shadow-2xl relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                            <x-icon name="user" class="w-32 h-32" />
-                        </div>
-                        <div class="relative z-10 space-y-4 italic">
-                            <div>
-                                <p class="text-2xl md:text-3xl font-black tracking-tight italic uppercase">Tobias Kubina, B.Sc.</p>
-                                <p class="text-red-500 font-bold uppercase tracking-widest text-sm">VelWebSolutions</p>
-                            </div>
-                            <p class="text-gray-400 font-medium">Gubener Str. 14, 47829 Krefeld, Deutschland</p>
-                            <div class="pt-4 flex flex-wrap gap-6 text-xs font-bold uppercase tracking-widest">
-                                <a href="/kontakt" class="flex items-center gap-2 hover:text-red-500 transition-colors"><x-icon name="mail" class="w-4 h-4" /> Kontaktformular</a>
-                                <a href="mailto:info@velwebsolutions.de" class="flex items-center gap-2 hover:text-red-500 transition-colors"><x-icon name="mail" class="w-4 h-4" /> info@velwebsolutions.de</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="bg-gray-50 p-8 md:p-12 rounded-[3rem] border border-gray-200">
-                    <div class="flex items-center gap-4 mb-8">
-                        <x-icon name="code" class="text-red-600 w-8 h-8" />
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">02 // Technologische Basis</h2>
-                    </div>
-                    <div class="text-sm md:text-base italic text-gray-700 leading-relaxed space-y-4">
-                        <p>
-                            Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen über <strong>Alpine.js</strong> im Browser. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Cookies und bindet keine Skripte von Drittanbietern ein; welche Cookies unser Netzwerkdienstleister setzt, steht in Abschnitt 04.
-                        </p>
-                        <p>
-                            Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
-                        </p>
-                        <div class="pt-2">
-                            <a href="https://github.com/tokub01/velwebsolutions" target="_blank" class="inline-flex items-center gap-2 text-red-600 font-bold hover:underline">
-                                <x-icon name="github" class="w-4 h-4" /> // View Source on GitHub
+    <div class="border-t border-line bg-surface">
+        <div class="wrap section grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
+            <nav aria-label="Inhalt der Datenschutzerklärung" class="lg:sticky lg:top-24 lg:self-start">
+                <ul class="border-t border-line">
+                    @foreach ($sections as $number => $title)
+                        <li class="border-b border-line">
+                            <a href="#abschnitt-{{ $number }}" class="flex min-h-11 items-center gap-3 py-2 font-semibold hover:text-signal-text">
+                                <span class="text-soft tabular-nums">{{ $number }}</span>
+                                {{ $title }}
                             </a>
-                        </div>
+                        </li>
+                    @endforeach
+                </ul>
+            </nav>
+
+            <div class="legal min-w-0">
+                <section id="abschnitt-01">
+                    <h2><span class="text-soft">01</span> Verantwortung</h2>
+                    <address>
+                        <p><strong class="text-2xl">Tobias Kubina, B.Sc.</strong><br>VelWebSolutions</p>
+                        <p>Gubener Str. 14, 47829 Krefeld, Deutschland</p>
+                    </address>
+                    <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+                        <a href="/kontakt" class="btn btn-outline"><x-icon name="send" class="size-5" /> Kontaktformular</a>
+                        <a href="mailto:info@velwebsolutions.de" class="btn btn-outline"><x-icon name="mail" class="size-5" /> info@velwebsolutions.de</a>
                     </div>
                 </section>
 
-                <section class="space-y-12">
-                    <div class="flex items-center gap-4">
-                        <span class="text-red-600 font-black text-2xl italic tracking-tighter">03 //</span>
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Drittanbieter & Hosting</h2>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.1 // Hosting (Laravel Cloud)</h3>
-                            <x-icon name="server" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Betreiber: <strong>Laravel Holdings Inc.</strong>, 60 Broad Street, 24th Floor, #1559, New York, NY 10004, USA.</p>
-                            <p>Standort: Die Website wird in der Region Frankfurt am Main (Deutschland) auf Infrastruktur von Amazon Web Services (AWS) betrieben. Ausgeliefert und vor Angriffen und automatisierten Zugriffen geschützt wird sie über das Netzwerk der <strong>Cloudflare, Inc.</strong>, 101 Townsend Street, San Francisco, CA 94107, USA. Beim Aufruf werden dabei technisch notwendige Verbindungsdaten verarbeitet: IP-Adresse, Zeitpunkt, aufgerufene Seite, Statuscode, Browser und Betriebssystem sowie die zuvor besuchte Seite (Referrer). Diese Server-Logdateien werden nach 7 Tagen gelöscht.</p>
-                            <p>Zweck und Rechtsgrundlage: sichere und zuverlässige Auslieferung der Website und Abwehr von Angriffen (Art. 6 Abs. 1 lit. f DSGVO). Die Anbieter verarbeiten die Daten in unserem Auftrag (Art. 28 DSGVO, Data Processing Agreement von Laravel als Teil der Nutzungsbedingungen).</p>
-                            <p>Fehler- und Leistungsüberwachung: Mit Laravel Nightwatch, einem Dienst desselben Anbieters, erfassen wir Fehler sowie bei einer zufälligen Auswahl von Seitenaufrufen aufgerufene Adresse, Dauer und Statuscode, ohne Ihre IP-Adresse. Die Daten liegen in Frankfurt am Main und werden nach 14 Tagen gelöscht (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einem fehlerfreien Betrieb).</p>
-                            <p>Link: <a href="https://laravel.com/legal/privacy" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">Laravel Datenschutzerklärung</a></p>
-                        </div>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.2 // Kontaktformular</h3>
-                            <x-icon name="mail" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Wenn Sie uns über das Kontaktformular schreiben, schickt Ihr Browser Betreff, Name, E-Mail-Adresse und Nachricht an unseren eigenen Server, der sie als E-Mail an unser Postfach info@velwebsolutions.de weiterleitet. Auf dem Server speichern wir die Nachricht nicht. Betreff, Name, E-Mail-Adresse und Nachricht sind Pflichtangaben; ohne sie können wir Ihnen nicht antworten.</p>
-                            <p>Versanddienst: Die E-Mail wird über Resend der <strong>Plus Five Five, Inc.</strong>, 2261 Market Street #5039, San Francisco, CA 94114, USA, verschickt, der in unserem Auftrag handelt (Art. 28 DSGVO). Resend versendet über Server in der EU (Irland), speichert die E-Mails und Angaben zu ihrer Zustellung aber in den USA (Abschnitt 03.4). Unser Postfach liegt bei der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur.</p>
-                            <p>Spamschutz: Das Formular enthält ein für Menschen unsichtbares Feld und einen verschlüsselten Zeitstempel; außerdem begrenzen wir, wie oft das Formular von einer IP-Adresse aus in kurzer Zeit genutzt werden kann, und merken uns die IP-Adresse dafür höchstens zehn Minuten. Dienste Dritter wie ein Captcha setzen wir nicht ein.</p>
-                            <p>Rechtsgrundlage: Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO) bzw. unser berechtigtes Interesse an der Beantwortung sonstiger Anfragen und am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).</p>
-                            <p>Speicherdauer: Ihre Nachricht in unserem Postfach löschen wir, sobald Ihr Anliegen erledigt ist; kommt ein Auftrag zustande, bewahren wir geschäftliche Korrespondenz nach den handels- und steuerrechtlichen Fristen auf (bis zu 6 bzw. 8 Jahre, § 257 HGB, § 147 AO).</p>
-                            <p>Link: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">Datenschutzerklärung von Resend</a></p>
-                        </div>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.3 // Kontakt per E-Mail oder Telefon</h3>
-                            <x-icon name="phone" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie wie beim Kontaktformular.</p>
-                        </div>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">03.4 // Übermittlung in die USA</h3>
-                            <x-icon name="scale" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Laravel Holdings Inc., Cloudflare, Inc. und Plus Five Five, Inc. (Resend) haben ihren Sitz in den USA. Auch wenn die Website in Frankfurt am Main betrieben wird, lässt sich ein Zugriff aus den USA, etwa für Wartung und Support, nicht ausschließen. Die Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert (nachzulesen unter <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener noreferrer" class="text-red-600 underline">dataprivacyframework.gov</a>); die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO), zusätzlich auf die Standardvertragsklauseln der EU-Kommission in den Auftragsverarbeitungsverträgen (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie erhalten Sie auf Anfrage.</p>
-                        </div>
-                    </div>
+                <section id="abschnitt-02">
+                    <h2><span class="text-soft">02</span> Technologische Basis</h2>
+                    <p>
+                        Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen über <strong>Alpine.js</strong> im Browser. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Cookies und bindet keine Skripte von Drittanbietern ein; welche Cookies unser Netzwerkdienstleister setzt, steht in <a href="#abschnitt-04">Abschnitt 04</a>.
+                    </p>
+                    <p>
+                        Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
+                    </p>
+                    <a href="https://github.com/tokub01/velwebsolutions" target="_blank" rel="noopener" class="btn btn-outline mt-5">
+                        <x-icon name="github" class="size-5" /> View Source on GitHub
+                    </a>
                 </section>
 
-                <section class="space-y-12">
-                    <div class="flex items-center gap-4">
-                        <span class="text-red-600 font-black text-2xl italic tracking-tighter">04 //</span>
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Cookies</h2>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">04.1 // Was auf Ihrem Gerät gespeichert wird</h3>
-                            <x-icon name="shield-check" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>__cf_bm</strong> (Cloudflare, 30 Minuten) und <strong>_cfuvid</strong> (Cloudflare, bis zum Schließen des Browsers): Erkennung automatisierter Zugriffe und Begrenzung der Zugriffe pro Besucher. Beide enthalten keine Angaben, mit denen wir Sie wiedererkennen könnten.</li>
-                            </ul>
-                            <p>Diese Cookies sind für den sicheren Betrieb der Website unbedingt erforderlich; eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO). Eigene Cookies sowie Analyse-, Tracking- oder Werbe-Cookies setzt diese Website nicht, deshalb gibt es auch kein Cookie-Banner.</p>
-                        </div>
-                    </div>
+                <section id="abschnitt-03">
+                    <h2><span class="text-soft">03</span> Drittanbieter & Hosting</h2>
+
+                    <h3>03.1 Hosting (Laravel Cloud)</h3>
+                    <p>Betreiber: <strong>Laravel Holdings Inc.</strong>, 60 Broad Street, 24th Floor, #1559, New York, NY 10004, USA.</p>
+                    <p>Standort: Die Website wird in der Region Frankfurt am Main (Deutschland) auf Infrastruktur von Amazon Web Services (AWS) betrieben. Ausgeliefert und vor Angriffen und automatisierten Zugriffen geschützt wird sie über das Netzwerk der <strong>Cloudflare, Inc.</strong>, 101 Townsend Street, San Francisco, CA 94107, USA. Beim Aufruf werden dabei technisch notwendige Verbindungsdaten verarbeitet: IP-Adresse, Zeitpunkt, aufgerufene Seite, Statuscode, Browser und Betriebssystem sowie die zuvor besuchte Seite (Referrer). Diese Server-Logdateien werden nach 7 Tagen gelöscht.</p>
+                    <p>Zweck und Rechtsgrundlage: sichere und zuverlässige Auslieferung der Website und Abwehr von Angriffen (<span class="whitespace-nowrap">Art. 6 Abs. 1 lit. f DSGVO</span>). Die Anbieter verarbeiten die Daten in unserem Auftrag (<span class="whitespace-nowrap">Art. 28 DSGVO</span>, Data Processing Agreement von Laravel als Teil der Nutzungsbedingungen).</p>
+                    <p>Fehler- und Leistungsüberwachung: Mit Laravel Nightwatch, einem Dienst desselben Anbieters, erfassen wir Fehler sowie bei einer zufälligen Auswahl von Seitenaufrufen aufgerufene Adresse, Dauer und Statuscode, ohne Ihre IP-Adresse. Die Daten liegen in Frankfurt am Main und werden nach 14 Tagen gelöscht (<span class="whitespace-nowrap">Art. 6 Abs. 1 lit. f DSGVO</span>, berechtigtes Interesse an einem fehlerfreien Betrieb).</p>
+                    <p>Link: <a href="https://laravel.com/legal/privacy" target="_blank" rel="noopener noreferrer">Laravel Datenschutzerklärung</a></p>
+
+                    <h3>03.2 Kontaktformular</h3>
+                    <p>Wenn Sie uns über das Kontaktformular schreiben, schickt Ihr Browser Betreff, Name, E-Mail-Adresse und Nachricht an unseren eigenen Server, der sie als E-Mail an unser Postfach info@velwebsolutions.de weiterleitet. Auf dem Server speichern wir die Nachricht nicht. Betreff, Name, E-Mail-Adresse und Nachricht sind Pflichtangaben; ohne sie können wir Ihnen nicht antworten.</p>
+                    <p>Versanddienst: Die E-Mail wird über Resend der <strong>Plus Five Five, Inc.</strong>, 2261 Market Street #5039, San Francisco, CA 94114, USA, verschickt, der in unserem Auftrag handelt (<span class="whitespace-nowrap">Art. 28 DSGVO</span>). Resend versendet über Server in der EU (Irland), speichert die E-Mails und Angaben zu ihrer Zustellung aber in den USA (<a href="#abschnitt-03-4">Abschnitt 03.4</a>). Unser Postfach liegt bei der IONOS SE, Elgendorfer Straße 57, 56410 Montabaur.</p>
+                    <p>Spamschutz: Das Formular enthält ein für Menschen unsichtbares Feld und einen verschlüsselten Zeitstempel; außerdem begrenzen wir, wie oft das Formular von einer IP-Adresse aus in kurzer Zeit genutzt werden kann, und merken uns die IP-Adresse dafür höchstens zehn Minuten. Dienste Dritter wie ein Captcha setzen wir nicht ein.</p>
+                    <p>Rechtsgrundlage: Anbahnung eines Vertrags (<span class="whitespace-nowrap">Art. 6 Abs. 1 lit. b DSGVO</span>) bzw. unser berechtigtes Interesse an der Beantwortung sonstiger Anfragen und am Schutz vor Missbrauch (<span class="whitespace-nowrap">Art. 6 Abs. 1 lit. f DSGVO</span>).</p>
+                    <p>Speicherdauer: Ihre Nachricht in unserem Postfach löschen wir, sobald Ihr Anliegen erledigt ist; kommt ein Auftrag zustande, bewahren wir geschäftliche Korrespondenz nach den handels- und steuerrechtlichen Fristen auf (bis zu 6 bzw. 8 Jahre, <span class="whitespace-nowrap">§ 257 HGB</span>, <span class="whitespace-nowrap">§ 147 AO</span>).</p>
+                    <p>Link: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Resend</a></p>
+
+                    <h3>03.3 Kontakt per E-Mail oder Telefon</h3>
+                    <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (<span class="whitespace-nowrap">Art. 6 Abs. 1</span> lit. b bzw. f DSGVO), und löschen sie wie beim Kontaktformular.</p>
+
+                    <h3 id="abschnitt-03-4">03.4 Übermittlung in die USA</h3>
+                    <p>Laravel Holdings Inc., Cloudflare, Inc. und Plus Five Five, Inc. (Resend) haben ihren Sitz in den USA. Auch wenn die Website in Frankfurt am Main betrieben wird, lässt sich ein Zugriff aus den USA, etwa für Wartung und Support, nicht ausschließen. Die Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert (nachzulesen unter <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener noreferrer">dataprivacyframework.gov</a>); die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (<span class="whitespace-nowrap">Art. 45 DSGVO</span>), zusätzlich auf die Standardvertragsklauseln der EU-Kommission in den Auftragsverarbeitungsverträgen (<span class="whitespace-nowrap">Art. 46 Abs. 2 lit. c DSGVO</span>). Eine Kopie erhalten Sie auf Anfrage.</p>
                 </section>
 
-                <section class="space-y-12">
-                    <div class="flex items-center gap-4">
-                        <span class="text-red-600 font-black text-2xl italic tracking-tighter">05 //</span>
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Ihre Rechte</h2>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">05.1 // Betroffenenrechte</h3>
-                            <x-icon name="user" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Sie haben gegenüber uns das Recht auf:</p>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li>Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO)</li>
-                                <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
-                                <li>Löschung (Art. 17 DSGVO), soweit keine Aufbewahrungspflicht besteht</li>
-                                <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-                                <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-                            </ul>
-                            <p>Wenden Sie sich dazu formlos an info@velwebsolutions.de. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der für uns zuständigen: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
-                            <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt. Einen Datenschutzbeauftragten haben wir nicht benannt, weil wir dazu nicht verpflichtet sind.</p>
-                        </div>
-                    </div>
-                    <div class="p-8 bg-white rounded-3xl border-2 border-red-600 relative overflow-hidden">
-                        <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900 mb-6">05.2 // Widerspruchsrecht (Art. 21 DSGVO)</h3>
-                        <p class="text-sm italic text-gray-700 leading-relaxed">
-                            Verarbeiten wir Ihre Daten auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO), können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Ein formloser Hinweis an info@velwebsolutions.de genügt.
+                <section id="abschnitt-04">
+                    <h2><span class="text-soft">04</span> Cookies</h2>
+
+                    <h3>04.1 Was auf Ihrem Gerät gespeichert wird</h3>
+                    <ul>
+                        <li><strong>__cf_bm</strong> (Cloudflare, 30 Minuten) und <strong>_cfuvid</strong> (Cloudflare, bis zum Schließen des Browsers): Erkennung automatisierter Zugriffe und Begrenzung der Zugriffe pro Besucher. Beide enthalten keine Angaben, mit denen wir Sie wiedererkennen könnten.</li>
+                    </ul>
+                    <p>Diese Cookies sind für den sicheren Betrieb der Website unbedingt erforderlich; eine Einwilligung ist dafür nicht nötig (<span class="whitespace-nowrap">§ 25 Abs. 2 Nr. 2 TDDDG</span>, <span class="whitespace-nowrap">Art. 6 Abs. 1 lit. f DSGVO</span>). Eigene Cookies sowie Analyse-, Tracking- oder Werbe-Cookies setzt diese Website nicht, deshalb gibt es auch kein Cookie-Banner.</p>
+                </section>
+
+                <section id="abschnitt-05">
+                    <h2><span class="text-soft">05</span> Ihre Rechte</h2>
+
+                    <h3>05.1 Betroffenenrechte</h3>
+                    <p>Sie haben gegenüber uns das Recht auf:</p>
+                    <ul>
+                        <li>Auskunft über Ihre gespeicherten Daten (<span class="whitespace-nowrap">Art. 15 DSGVO</span>)</li>
+                        <li>Berichtigung unrichtiger Daten (<span class="whitespace-nowrap">Art. 16 DSGVO</span>)</li>
+                        <li>Löschung (<span class="whitespace-nowrap">Art. 17 DSGVO</span>), soweit keine Aufbewahrungspflicht besteht</li>
+                        <li>Einschränkung der Verarbeitung (<span class="whitespace-nowrap">Art. 18 DSGVO</span>)</li>
+                        <li>Datenübertragbarkeit (<span class="whitespace-nowrap">Art. 20 DSGVO</span>)</li>
+                    </ul>
+                    <p>Wenden Sie sich dazu formlos an info@velwebsolutions.de. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (<span class="whitespace-nowrap">Art. 77 DSGVO</span>), zum Beispiel bei der für uns zuständigen: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
+                    <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt. Einen Datenschutzbeauftragten haben wir nicht benannt, weil wir dazu nicht verpflichtet sind.</p>
+
+                    {{-- Art. 21 (4) GDPR: the right to object is shown apart from the other information. --}}
+                    <div class="mt-8 rounded-2xl border-2 border-signal p-5 sm:p-7">
+                        <h3 class="!mt-0">05.2 Widerspruchsrecht (Art. 21 DSGVO)</h3>
+                        <p>
+                            Verarbeiten wir Ihre Daten auf Grundlage unseres berechtigten Interesses (<span class="whitespace-nowrap">Art. 6 Abs. 1 lit. f DSGVO</span>), können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Ein formloser Hinweis an info@velwebsolutions.de genügt.
                         </p>
                     </div>
                 </section>
 
-                <section class="space-y-12">
-                    <div class="flex items-center gap-4">
-                        <span class="text-red-600 font-black text-2xl italic tracking-tighter">06 //</span>
-                        <h2 class="text-2xl md:text-3xl font-black text-gray-900 uppercase italic tracking-tighter">Stand</h2>
-                    </div>
-                    <div class="p-8 bg-gray-50 rounded-3xl border border-gray-100 relative group overflow-hidden">
-                        <div class="flex justify-between items-start mb-6">
-                            <h3 class="font-black uppercase text-sm tracking-[0.2em] text-gray-900">06.1 // Änderungen</h3>
-                            <x-icon name="info" class="w-5 h-5 text-red-600" />
-                        </div>
-                        <div class="text-sm italic text-gray-600 space-y-4 leading-relaxed">
-                            <p>Diese Datenschutzerklärung hat den Stand Dezember 2026. Wir passen sie an, bevor wir Daten für einen neuen Zweck verarbeiten oder einen neuen Dienstleister einsetzen.</p>
-                        </div>
-                    </div>
-                </section>
+                <section id="abschnitt-06">
+                    <h2><span class="text-soft">06</span> Stand</h2>
 
-                <section class="border-t border-gray-100 pt-16">
-                    <div class="flex flex-wrap gap-8 text-xs font-black uppercase tracking-widest italic text-gray-400">
-                        <a href="/" class="hover:text-red-600 transition-colors">Startseite</a>
-                        <a href="/impressum" class="hover:text-red-600 transition-colors">Impressum</a>
-                        <a href="/kontakt" class="hover:text-red-600 transition-colors">Kontakt</a>
-                    </div>
+                    <h3>06.1 Änderungen</h3>
+                    <p>Diese Datenschutzerklärung hat den Stand Dezember 2026. Wir passen sie an, bevor wir Daten für einen neuen Zweck verarbeiten oder einen neuen Dienstleister einsetzen.</p>
                 </section>
-
             </div>
-        </main>
+        </div>
     </div>
 </x-layouts.guest>

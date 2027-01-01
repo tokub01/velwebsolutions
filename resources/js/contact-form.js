@@ -32,12 +32,20 @@ export function contactForm(config) {
                     this.sent = true;
                     this.form = { title: '', name: '', email: '', message: '', website: '' };
                     this.addToast(body.message, 'success');
+                    // The form disappears, so bring the confirmation into view and announce it.
+                    this.$nextTick(() => this.$refs.success.focus());
 
                     return;
                 }
 
                 if (response.status === 422) {
                     this.errors = body.errors ?? {};
+                    this.$nextTick(() => this.$root.querySelector('[aria-invalid="true"]')?.focus());
+                    // Errors of the spam check belong to no visible field, so the toast has to name them.
+                    const spam = this.errors.website ?? this.errors.started_at;
+                    this.addToast(spam?.[0] ?? 'Bitte prüfen Sie die markierten Felder.');
+
+                    return;
                 }
 
                 this.addToast(

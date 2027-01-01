@@ -1,5 +1,6 @@
 /**
- * FAQ page: category filter, free-text search and a single open answer at a time.
+ * FAQ page: category filter and free-text search. The answers are native <details> elements, so opening
+ * and closing them needs no script.
  *
  * The entries are rendered server-side (so search engines see every answer); this component only
  * decides which ones are visible.
@@ -10,7 +11,6 @@ export function faq(entries) {
     return {
         selectedCategory: 'all',
         searchQuery: '',
-        openFaq: null,
 
         matches(index) {
             const entry = entries[index];
@@ -24,18 +24,18 @@ export function faq(entries) {
             return query === '' || entry.text.toLowerCase().includes(query);
         },
 
-        get hasMatches() {
-            return entries.some((entry, index) => this.matches(index));
+        get count() {
+            return entries.filter((entry, index) => this.matches(index)).length;
         },
 
-        toggle(index) {
-            this.openFaq = this.openFaq === index ? null : index;
+        get hasMatches() {
+            return this.count > 0;
         },
 
         reset() {
             this.searchQuery = '';
             this.selectedCategory = 'all';
-            this.openFaq = null;
+            this.$root.querySelectorAll('details[open]').forEach((details) => (details.open = false));
         },
     };
 }

@@ -1,79 +1,67 @@
-<footer class="bg-gray-900 border-t-8 border-red-600 pt-16 pb-12 text-white selection:bg-red-600 selection:text-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24">
+@php
+    $columns = [
+        'Menü' => ['/leistungen' => 'Was ich anbiete', '/ueber-mich' => 'Über mich', '/technologien' => 'Die Technik'],
+        'Hilfe' => ['/faq' => 'Häufige Fragen', '/kontakt' => 'Kontakt'],
+    ];
+@endphp
 
-        <div class="space-y-6">
-            <div class="flex items-center gap-4 group">
-                <div class="bg-red-600 p-3 rounded-2xl group-hover:rotate-6 transition-transform shadow-lg shadow-red-900/20">
-                    <x-icon name="laptop" class="h-7 w-7 text-white" />
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-black italic uppercase tracking-tighter">
-                    VelWeb<span class="text-red-600">Solutions</span>
-                </h3>
-            </div>
-            <p class="text-gray-400 text-base sm:text-lg leading-relaxed italic font-medium max-w-md">
+<footer class="mt-auto border-t border-band-line bg-band pb-[env(safe-area-inset-bottom)] text-band-ink">
+    <div class="wrap grid gap-12 py-14 lg:grid-cols-[1.2fr_1fr_1.1fr] lg:gap-16">
+        <div>
+            <p class="flex items-center gap-3 text-2xl font-extrabold font-stretch-[78%]">
+                <span class="grid size-11 place-items-center rounded-lg bg-white text-brand">
+                    <x-logo class="size-6" />
+                </span>
+                VelWebSolutions
+            </p>
+            <p class="mt-5 max-w-md text-band-soft">
                 Individuelle <span class="text-white">ERP- & CRM-Systeme</span> für Handwerk, Handel und Mittelstand.
                 Ich mache Ihre tägliche Arbeit digitaler, einfacher und schneller.
             </p>
-            <div class="flex gap-4">
-                <a href="https://www.linkedin.com/in/tobias-kubina-9683a6199" target="_blank" class="p-4 bg-gray-800 rounded-2xl hover:bg-red-600 transition-all hover:-translate-y-1">
-                    <x-icon name="linkedin" class="h-6 w-6 text-white" />
-                </a>
-                <a href="mailto:info@velwebsolutions.de" class="p-4 bg-gray-800 rounded-2xl hover:bg-red-600 transition-all hover:-translate-y-1">
-                    <x-icon name="mail" class="h-6 w-6 text-white" />
-                </a>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 sm:gap-8 border-t border-gray-800 pt-10 lg:border-none lg:pt-0">
-            <div class="space-y-6">
-                <h4 class="text-[10px] font-black text-red-600 uppercase tracking-[0.3em] italic">// Menü</h4>
-                <ul class="space-y-4">
-                    <li><a href="/leistungen" class="footer-link">Was ich anbiete</a></li>
-                    <li><a href="/ueber-mich" class="footer-link">Über mich</a></li>
-                    <li><a href="/technologien" class="footer-link">Die Technik</a></li>
-                </ul>
-            </div>
-            <div class="space-y-6">
-                <h4 class="text-[10px] font-black text-red-600 uppercase tracking-[0.3em] italic">// Hilfe</h4>
-                <ul class="space-y-4">
-                    <li><a href="/faq" class="footer-link">Häufige Fragen</a></li>
-                    <li><a href="/kontakt" class="footer-link">Kontakt</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="bg-gray-800/50 p-6 sm:p-10 rounded-[2.5rem] border border-gray-700/50 space-y-8 relative overflow-hidden">
-            <div class="absolute top-0 right-0 p-6 opacity-5 pointer-events-none text-white">
-                <x-icon name="send" class="w-20 h-20" />
-            </div>
-            <div>
-                <h4 class="text-[10px] font-black text-red-600 uppercase tracking-[0.3em] mb-4 italic">// Direkter Draht</h4>
-                <div class="space-y-4">
-                    <a href="mailto:info@velwebsolutions.de"
-                       class="text-[min(5.2vw,20px)] sm:text-xl font-black text-white hover:text-red-600 transition-colors block italic tracking-tighter uppercase whitespace-nowrap">
-                        info@velwebsolutions.de
+            <ul class="mt-6 flex gap-3">
+                <li>
+                    <a href="https://www.linkedin.com/in/tobias-kubina-9683a6199" target="_blank" rel="noopener" class="grid size-12 place-items-center rounded-lg border border-band-line hover:border-white" aria-label="Tobias Kubina auf LinkedIn">
+                        <x-icon name="linkedin" class="size-5" />
                     </a>
-                    <p class="text-gray-400 font-medium text-[11px] tracking-tight italic leading-tight">
-                        Antwort in der Regel <br>
-                        innerhalb von 24 Stunden.
-                    </p>
-                </div>
-            </div>
-            <a href="/kontakt" class="block w-full py-5 bg-white text-gray-900 text-center rounded-2xl font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all italic shadow-xl text-sm">
-                Beratung anfordern
+                </li>
+                <li>
+                    <a href="mailto:info@velwebsolutions.de" class="grid size-12 place-items-center rounded-lg border border-band-line hover:border-white" aria-label="E-Mail schreiben">
+                        <x-icon name="mail" class="size-5" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 border-t border-band-line pt-10 lg:border-0 lg:pt-0">
+            @foreach ($columns as $heading => $links)
+                <nav aria-label="{{ $heading }}">
+                    <h2 class="text-lg text-white">{{ $heading }}</h2>
+                    <ul class="mt-3">
+                        @foreach ($links as $href => $label)
+                            <li><a href="{{ $href }}" class="inline-flex min-h-11 items-center text-band-soft hover:text-white">{{ $label }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
+            @endforeach
+        </div>
+
+        <div class="border-t border-band-line pt-10 lg:border-0 lg:pt-0">
+            <h2 class="text-lg text-white">Direkter Draht</h2>
+            <a href="mailto:info@velwebsolutions.de" class="mt-3 inline-flex min-h-11 items-center text-[clamp(1.125rem,5.6vw,1.375rem)] font-bold text-white underline decoration-signal decoration-2 underline-offset-4">
+                info@velwebsolutions.de
             </a>
+            <p class="mt-2 text-band-soft">Antwort in der Regel innerhalb von 24 Stunden.</p>
+            <a href="/kontakt" class="btn btn-light mt-6 w-full sm:w-auto">Beratung anfordern</a>
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-8">
-        <p class="text-[10px] font-black text-gray-600 uppercase tracking-[0.2em] italic text-center md:text-left leading-relaxed">
-            © {{ date('Y') }} Tobias Kubina // VelWebSolutions <br class="md:hidden">
-            <span class="text-red-900/50 ml-2 hidden md:inline">|</span>
-            Softwareentwicklung & Digitalisierung
-        </p>
-        <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 items-center">
-            <a href="/impressum" class="text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.2em] italic">Impressum</a>
-            <a href="/datenschutz" class="text-[10px] font-black text-gray-500 hover:text-white uppercase tracking-[0.2em] italic">Datenschutz</a>
+    <div class="border-t border-band-line">
+        <div class="wrap flex flex-col gap-3 py-6 text-sm text-band-soft md:flex-row md:items-center md:justify-between">
+            <p>© {{ date('Y') }} Tobias Kubina, VelWebSolutions. Softwareentwicklung & Digitalisierung.</p>
+            <ul class="flex gap-6">
+                <li><a href="/impressum" class="inline-flex min-h-11 items-center hover:text-white">Impressum</a></li>
+                <li><a href="/datenschutz" class="inline-flex min-h-11 items-center hover:text-white">Datenschutz</a></li>
+            </ul>
         </div>
     </div>
 </footer>

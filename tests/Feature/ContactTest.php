@@ -78,3 +78,10 @@ it('answers with a hint to write directly when the mail cannot be sent', functio
         ->assertServiceUnavailable()
         ->assertJsonPath('message', fn ($m) => str_contains($m, 'info@example.tld'));
 });
+
+it('explains a missing or wrong field in German', function () {
+    $this->postJson('/kontakt', contactForm(['title' => '', 'email' => 'kein-mail', 'message' => str_repeat('a', 5001)]))
+        ->assertJsonPath('errors.title.0', 'Bitte geben Sie einen Betreff an.')
+        ->assertJsonPath('errors.email.0', 'Bitte prüfen Sie Ihre E-Mail-Adresse.')
+        ->assertJsonPath('errors.message.0', 'Bitte höchstens 5000 Zeichen.');
+});
