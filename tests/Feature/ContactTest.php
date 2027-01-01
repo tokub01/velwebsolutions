@@ -45,6 +45,22 @@ it('mails the message to our mailbox with the visitor as reply-to', function () 
     });
 });
 
+it('writes the title, the sender and the unescaped message into the mail', function () {
+    $mail = new ContactMessage([
+        'title' => 'Neue Website',
+        'name' => 'Erika Muster',
+        'email' => 'erika@example.tld',
+        'message' => "Wir brauchen eine neue Website.\nBitte um Rückruf.",
+    ]);
+
+    $mail->assertSeeInOrderInText([
+        'Betreff: Neue Website',
+        'Name: Erika Muster',
+        'E-Mail: erika@example.tld',
+        "Wir brauchen eine neue Website.\nBitte um Rückruf.",
+    ]);
+});
+
 it('requires every field', function () {
     $this->postJson('/kontakt', contactForm(['title' => '', 'name' => '', 'email' => 'kein-mail', 'message' => '']))
         ->assertUnprocessable()
