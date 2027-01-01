@@ -11,7 +11,7 @@
     $pages = ServicePages::all();
 @endphp
 
-<x-layouts.guest title="Individuelle Software, Websites und Apps | VelWebSolutions" enquiry="#anfrage">
+<x-layouts.guest title="Software, Websites und Apps entwickeln lassen | VelWebSolutions" enquiry="#anfrage">
     <x-structured-data :data="[Seo::business(), Seo::website()]" />
 
     <div class="on-night overflow-x-clip">
@@ -30,7 +30,10 @@
                 <p class="mt-4 max-w-xl text-[0.9375rem] text-soft">Angebot für Unternehmen, Preise zzgl. {{ $company['vat_percent'] }}&nbsp;% Umsatzsteuer. Antwort {{ $company['response_time'] }}.</p>
             </div>
 
-            <x-app-preview />
+            <x-mildcrowd-shots column priority class="mx-auto w-full max-w-2xl lg:max-w-none">
+                Echte Screenshots aus Mildcrowd, meinem eigenen sozialen Netzwerk. Die Profile und Beiträge sind Beispiele.
+                <a href="#mildcrowd" class="link font-bold">Mehr dazu</a>
+            </x-mildcrowd-shots>
         </div>
     </div>
 
@@ -106,7 +109,7 @@
         </div>
     </section>
 
-    <x-mildcrowd />
+    <x-mildcrowd id="mildcrowd" :pictures="false" />
 
     <section class="wrap section grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div>

@@ -1,6 +1,6 @@
 @php
     $title = 'Ratgeber zu Websites und Software | VelWebSolutions';
-    $description = 'Verständliche Ratgeber für Betriebe: was eine Website kostet und wann Individualsoftware sich lohnt.';
+    $description = 'Ratgeber für Betriebe: was eine Website kostet, welche laufenden Kosten dazukommen und wann sich Individualsoftware statt Standardsoftware lohnt.';
 
 @endphp
 

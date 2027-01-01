@@ -104,6 +104,7 @@
             Softwareentwicklung für Unternehmen, die über Standardlösungen hinausgewachsen sind: ERP- und CRM-Systeme,
             Websites, Portale und Apps nach Maß.
         </p>
+        <p>Was das kostet, steht auf der <a href="/preise" class="link">Seite mit Preisen und Ablauf</a>.</p>
         <nav aria-label="Auf dieser Seite">
             <ul class="flex flex-wrap gap-2">
                 @foreach ([...array_column($services, 'title', 'id'), 'support' => 'Wartung und Support', 'technik' => 'Technik'] as $id => $label)
