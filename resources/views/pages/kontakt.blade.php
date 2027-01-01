@@ -27,7 +27,7 @@
             <section class="min-w-0">
                 <h2 class="h-section">Ihre Anfrage</h2>
 
-                <div hidden :hidden="!sent" x-ref="success" tabindex="-1" role="status" class="mt-8 flex items-start gap-4 rounded-xl bg-ok-soft p-6">
+                <div hidden :hidden="!sent" x-ref="success" tabindex="-1" role="status" class="mt-8 flex items-start gap-4 rounded-2xl bg-ok-soft p-6">
                     <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ok text-canvas">
                         <x-icon name="check" class="size-6" />
                     </span>
@@ -80,17 +80,17 @@
                 </form>
             </section>
 
-            <aside class="grid content-start gap-4">
-                <div class="tile">
+            <aside class="grid content-start gap-10">
+                <div class="border-t-4 border-tape pt-5">
                     <h2 class="h-item">Direkt erreichen</h2>
                     <dl class="mt-4 grid gap-4">
                         <div>
                             <dt class="text-sm text-soft">E-Mail</dt>
-                            <dd><a href="mailto:{{ $company['email'] }}" class="link inline-flex min-h-8 items-center font-semibold break-all">{{ $company['email'] }}</a></dd>
+                            <dd><a href="mailto:{{ $company['email'] }}" class="link inline-flex min-h-8 items-center font-bold break-all">{{ $company['email'] }}</a></dd>
                         </div>
                         <div>
                             <dt class="text-sm text-soft">Telefon (Bestandskunden)</dt>
-                            <dd><a href="tel:{{ $company['phone_link'] }}" class="link inline-flex min-h-8 items-center font-semibold">{{ $company['phone'] }}</a></dd>
+                            <dd><a href="tel:{{ $company['phone_link'] }}" class="link inline-flex min-h-8 items-center font-bold">{{ $company['phone'] }}</a></dd>
                         </div>
                         <div>
                             <dt class="text-sm text-soft">Anschrift</dt>
@@ -99,13 +99,14 @@
                     </dl>
                 </div>
 
-                <div class="tile bg-subtle">
+                <div class="rounded-2xl bg-subtle p-6">
                     <h2 class="h-item">Gut zu wissen</h2>
                     <ul class="checks mt-4 text-[0.9375rem]">
                         @foreach ($notes as $note)
                             <li><x-icon name="check" /><span>{{ $note }}</span></li>
                         @endforeach
                     </ul>
+                    <p class="mt-4"><a href="/preise" class="more-link">Preise und Ablauf</a></p>
                 </div>
             </aside>
         </div>

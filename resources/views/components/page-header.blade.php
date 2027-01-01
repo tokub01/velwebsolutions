@@ -5,22 +5,20 @@
 @php
     $links = [
         'leistungen' => 'Leistungen',
-        'ablauf' => 'Ablauf und Preise',
+        'preise' => 'Preise',
         'ueber-mich' => 'Über mich',
         'faq' => 'FAQ',
     ];
 @endphp
 
-<header class="site-header">
-    <div class="wrap flex h-16 items-center justify-between gap-2">
+<header class="on-night site-header">
+    <div class="wrap flex h-16 items-center justify-between gap-2 md:h-[4.5rem]">
         <a href="/" class="flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5">
-            <span class="grid size-8 place-items-center rounded-md bg-brand text-white sm:size-9">
-                <x-logo class="size-4 sm:size-5" />
-            </span>
-            <span class="text-[1.0625rem] font-bold tracking-tight font-stretch-[90%] sm:text-lg">VelWebSolutions</span>
+            <x-logo class="size-6 text-tape sm:size-7" />
+            <span class="text-lg font-extrabold tracking-tight sm:text-xl">VelWebSolutions</span>
         </a>
 
-        <nav class="hidden items-center gap-7 lg:flex" aria-label="Hauptnavigation">
+        <nav class="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
             @foreach ($links as $path => $label)
                 <a href="/{{ $path }}" @if (request()->is($path)) aria-current="page" @endif class="nav-link">{{ $label }}</a>
             @endforeach
@@ -28,10 +26,10 @@
 
         <div class="flex items-center gap-2">
             {{-- Too narrow for the words below 23.5rem, and no room at all below 22.5rem: the menu has the link too. --}}
-            <a href="/kontakt" class="btn btn-primary btn-sm max-[22.49rem]:hidden">
+            <a href="/kontakt" class="btn btn-light btn-sm max-[22.49rem]:hidden">
                 <x-icon name="send" class="size-4 min-[23.5rem]:hidden" />
                 <span class="sr-only min-[23.5rem]:not-sr-only sm:hidden">Anfragen</span>
-                <span class="hidden sm:inline">Projekt anfragen</span>
+                <span class="hidden sm:inline">Erstgespräch anfragen</span>
             </a>
 
             <button type="button" popovertarget="mobile-menu" class="icon-btn lg:hidden" aria-label="Menü öffnen">
@@ -66,6 +64,6 @@
 
         <p class="py-4 text-sm text-soft">Antwort {{ config('company.response_time') }}.</p>
 
-        <a href="/kontakt" class="btn btn-primary w-full">Projekt anfragen</a>
+        <a href="/kontakt" class="btn btn-primary w-full">Erstgespräch anfragen</a>
     </nav>
 </div>

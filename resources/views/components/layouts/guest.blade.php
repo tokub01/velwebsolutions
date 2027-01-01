@@ -22,8 +22,8 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d131c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#111845" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#10163f" media="(prefers-color-scheme: dark)">
     @if ($robots)
         <meta name="robots" content="{{ $robots }}">
     @endif
@@ -38,8 +38,10 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preload" href="{{ Vite::asset('resources/fonts/archivo-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ Vite::asset('resources/fonts/schibsted-grotesk-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- Parts that only work with JavaScript (the tape measure) stay away without it. --}}
+    <noscript><style>.needs-js { display: none !important; }</style></noscript>
     @stack('head')
     {{-- Browsers that support it fetch the next page as soon as a visitor is about to open a link. --}}
     <script type="speculationrules">

@@ -4,6 +4,7 @@
     $services = [
         [
             'id' => 'erp',
+            'picture' => 'erp',
             'title' => 'ERP-Systeme',
             'subline' => 'Enterprise Resource Planning',
             'description' => 'Ich überführe Ihre gewachsenen, oft analogen Prozesse in eine digitale Architektur, die mitwächst.',
@@ -16,6 +17,7 @@
         ],
         [
             'id' => 'crm',
+            'picture' => 'crm',
             'title' => 'CRM-Systeme',
             'subline' => 'Customer Relationship Management',
             'description' => 'Keine reine Kundendatenbank, sondern ein Werkzeug für mehr Umsatz, mit automatisierten Abläufen und tiefen Integrationen.',
@@ -28,6 +30,7 @@
         ],
         [
             'id' => 'websites',
+            'picture' => 'web',
             'title' => 'Websites, Shops und Portale',
             'subline' => null,
             'description' => 'Maßgeschneidert mit Laravel entwickelt: schneller und mit weniger Angriffsfläche als ein überladenes Standard-CMS.',
@@ -37,13 +40,6 @@
                 'Datenschutz von Anfang an mitgeplant',
                 'Optimiert für Core Web Vitals und Suchmaschinen',
             ],
-        ],
-        [
-            'id' => 'support',
-            'title' => 'Wartung und Support',
-            'subline' => null,
-            'description' => 'Auch nach dem Launch bleibe ich Ihr Ansprechpartner. Eine Rückmeldung erhalten Sie '.$company['response_time'].', bei kritischen Fehlern reagiere ich umgehend.',
-            'points' => $company['support'],
         ],
     ];
 
@@ -85,86 +81,107 @@
         </p>
         <nav aria-label="Auf dieser Seite">
             <ul class="flex flex-wrap gap-2">
-                @foreach ([...array_column($services, 'title', 'id'), 'technik' => 'Technik'] as $id => $label)
+                @foreach ([...array_column($services, 'title', 'id'), 'support' => 'Wartung und Support', 'technik' => 'Technik'] as $id => $label)
                     <li><a href="#{{ $id }}" class="btn btn-secondary btn-sm">{{ $label }}</a></li>
                 @endforeach
             </ul>
         </nav>
     </x-page-intro>
 
-    <div class="wrap">
-        @foreach ($services as $service)
-            <section id="{{ $service['id'] }}" class="register border-b border-line py-12 md:py-16">
-                <div>
+    {{-- The three kinds of software, picture and text changing sides. --}}
+    @foreach ($services as $service)
+        <section id="{{ $service['id'] }}" @class(['border-y border-line bg-subtle' => $loop->even])>
+            <div class="wrap section grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+                {{-- The same stage as in the opening of the home page: software on the dark blue. --}}
+                <div @class(['w-full rounded-3xl bg-night p-5 sm:p-10', 'lg:order-2' => $loop->even])>
+                    <x-dynamic-component :component="'illustration.'.$service['picture']" class="mx-auto max-w-md" />
+                </div>
+                <div @class(['lg:order-1' => $loop->even])>
                     <h2 class="h-section">{{ $service['title'] }}</h2>
                     @if ($service['subline'])
                         <p class="mt-2 text-soft">{{ $service['subline'] }}</p>
                     @endif
-                </div>
-                <div>
-                    <p class="max-w-2xl text-lg">{{ $service['description'] }}</p>
-                    <ul class="checks mt-7 gap-x-8 sm:grid-cols-2">
+                    <p class="lead mt-4">{{ $service['description'] }}</p>
+                    <ul class="checks mt-7">
                         @foreach ($service['points'] as $point)
                             <li><x-icon name="check" /><span>{{ $point }}</span></li>
                         @endforeach
                     </ul>
                 </div>
-            </section>
-        @endforeach
-    </div>
+            </div>
+        </section>
+    @endforeach
 
-    <section class="border-b border-line bg-subtle">
+    <section id="support" class="on-night">
+        <div class="wrap section grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+                <h2 class="h-section">Wartung und Support</h2>
+                <p class="lead mt-4">
+                    Auch nach dem Launch bleibe ich Ihr Ansprechpartner. Eine Rückmeldung erhalten Sie
+                    {{ $company['response_time'] }}, bei kritischen Fehlern reagiere ich umgehend.
+                </p>
+            </div>
+            <ul class="border-t border-line">
+                @foreach ($company['support'] as $point)
+                    <li class="flex items-start gap-3 border-b border-line py-4">
+                        <x-icon name="check" class="mt-0.5 size-5 shrink-0 text-[#ffc736]" />
+                        <span>{{ $point }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+
+    <section class="wrap section">
+        <h2 class="h-section">Arbeitsweise</h2>
+        <dl class="mt-10 grid gap-x-16 border-t border-line md:grid-cols-2">
+            @foreach ($principles as $principle)
+                <div class="border-b border-line py-6">
+                    <dt class="h-item font-bold">{{ $principle['title'] }}</dt>
+                    <dd class="mt-2 text-soft">{{ $principle['text'] }}</dd>
+                </div>
+            @endforeach
+        </dl>
+    </section>
+
+    <section id="technik" class="border-t border-line bg-subtle">
         <div class="wrap section">
-            <h2 class="h-section">Arbeitsweise</h2>
-            <ul class="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-3 lg:gap-5">
-                @foreach ($principles as $principle)
-                    <li class="tile">
-                        <h3 class="h-item">{{ $principle['title'] }}</h3>
-                        <p class="mt-2 text-soft">{{ $principle['text'] }}</p>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-    </section>
-
-    <section id="technik" class="wrap section register">
-        <div>
             <h2 class="h-section">Technik</h2>
-            <p class="mt-4 text-soft">Bewährte, aktuelle Werkzeuge. WordPress-Seiten entwickle ich bewusst nicht.</p>
-        </div>
-        <div>
-            <ul class="grid gap-x-8 sm:grid-cols-2">
+            <p class="lead mt-4">Bewährte, aktuelle Werkzeuge. WordPress-Seiten entwickle ich bewusst nicht.</p>
+
+            <ul class="mt-10 border-t border-line-strong">
                 @foreach ($stack as $tech)
-                    <li class="border-t border-line py-5">
-                        <div class="flex items-baseline justify-between gap-4">
-                            <h3 class="h-item">{{ $tech['name'] }}</h3>
-                            <p class="text-sm text-soft">{{ $tech['area'] }}</p>
-                        </div>
-                        <p class="mt-2 text-soft">{{ $tech['text'] }}</p>
+                    <li class="grid gap-x-8 gap-y-1 border-b border-line-strong py-5 md:grid-cols-[14rem_8rem_1fr] md:items-baseline">
+                        <h3 class="h-item">{{ $tech['name'] }}</h3>
+                        <p class="text-sm font-bold text-accent-text">{{ $tech['area'] }}</p>
+                        <p class="text-soft">{{ $tech['text'] }}</p>
                     </li>
                 @endforeach
             </ul>
 
-            <h3 class="h-item mt-8">Weitere Werkzeuge</h3>
-            <ul class="mt-4 flex flex-wrap gap-2">
-                @foreach ($tools as $tool)
-                    <li class="rounded-md border border-line bg-subtle px-3 py-1.5 text-[0.9375rem] font-medium">{{ $tool }}</li>
-                @endforeach
-            </ul>
-
-            <h3 class="h-item mt-10">Grundsätze im Code</h3>
-            <dl class="mt-4 border-t border-line">
-                @foreach ($rules as $name => $text)
-                    <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[15rem_1fr] sm:gap-6">
-                        <dt class="font-semibold">{{ $name }}</dt>
-                        <dd class="text-soft">{{ $text }}</dd>
-                    </div>
-                @endforeach
-            </dl>
+            <div class="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+                <div>
+                    <h3 class="h-item">Weitere Werkzeuge</h3>
+                    <ul class="mt-4 flex flex-wrap gap-2">
+                        @foreach ($tools as $tool)
+                            <li class="rounded-lg border border-line-strong bg-surface px-3.5 py-2 text-[0.9375rem] font-bold">{{ $tool }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="h-item">Grundsätze im Code</h3>
+                    <dl class="mt-4 border-t border-line-strong">
+                        @foreach ($rules as $name => $text)
+                            <div class="grid gap-1 border-b border-line-strong py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                                <dt class="font-bold">{{ $name }}</dt>
+                                <dd class="text-soft">{{ $text }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </div>
+            </div>
         </div>
     </section>
 
-    <div class="border-t border-line">
-        <x-cta />
-    </div>
+    <x-cta />
 </x-layouts.guest>

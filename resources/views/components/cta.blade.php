@@ -3,13 +3,13 @@
 
     Usage: <x-cta heading="Sprechen wir über Ihr Vorhaben">Optional text</x-cta>
 --}}
-@props(['heading' => 'Sprechen wir über Ihr Vorhaben', 'button' => 'Projekt anfragen'])
+@props(['heading' => 'Erzählen Sie mir, wo es hakt', 'button' => 'Erstgespräch anfragen'])
 
-<section class="wrap section">
-    <div class="tile grid gap-8 bg-subtle lg:grid-cols-[1fr_auto] lg:items-center lg:gap-14 lg:p-12">
+<section class="bg-accent text-white">
+    <div class="wrap section grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
         <div>
             <h2 class="h-section">{{ $heading }}</h2>
-            <p class="mt-4 max-w-2xl text-soft">
+            <p class="mt-4 max-w-2xl text-lg">
                 @if ($slot->isNotEmpty())
                     {{ $slot }}
                 @else
@@ -18,8 +18,8 @@
             </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a href="/kontakt" class="btn btn-primary">{{ $button }}</a>
-            <a href="mailto:{{ config('company.email') }}" class="btn btn-secondary">E-Mail schreiben</a>
+            <a href="/kontakt" class="btn btn-light focus-visible:outline-white">{{ $button }}</a>
+            <a href="mailto:{{ config('company.email') }}" class="btn border-white/60 text-white hover:border-white focus-visible:outline-white">E-Mail schreiben</a>
         </div>
     </div>
 </section>

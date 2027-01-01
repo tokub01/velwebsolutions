@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Blade;
  */
 
 dataset('pages', [
-    'home' => ['/', 'VelWebSolutions | Digitale Lösungen für den Mittelstand', 'Individuelle Software für Handwerk, Handel und Mittelstand'],
+    'home' => ['/', 'VelWebSolutions | Digitale Lösungen für den Mittelstand', 'Software nach&nbsp;Maß für Ihren&nbsp;Betrieb'],
     'leistungen' => ['/leistungen', 'Leistungen | VelWebSolutions', 'ERP-Systeme'],
-    'ablauf' => ['/ablauf', 'Ablauf und Preise | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
+    'preise' => ['/preise', 'Preise und Ablauf | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
     'ueber-mich' => ['/ueber-mich', 'Über mich | VelWebSolutions', 'Geschäftskritische Systeme'],
     'faq' => ['/faq', 'FAQ | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
     'kontakt' => ['/kontakt', 'Kontakt | VelWebSolutions', 'Ihre Anfrage'],
@@ -40,7 +40,7 @@ it('lets the edge cache the pages', function (string $uri) {
         ->toContain('public')
         ->toContain('s-maxage=3600')
         ->toContain('max-age=300');
-})->with(['/', '/leistungen', '/ablauf', '/datenschutz']);
+})->with(['/', '/leistungen', '/preise', '/datenschutz']);
 
 // The contact page carries a fresh timestamp for the spam check, so no cache may serve an old copy.
 it('keeps the contact page out of every cache', function () {
@@ -88,9 +88,32 @@ it('keeps the Impressum free of outdated or unnecessary details', function () {
 });
 
 it('links no pages that do not exist', function () {
-    $this->get('/faq')->assertDontSee('/preise', false)->assertDontSee('/kostenrechner', false);
+    $this->get('/faq')->assertDontSee('/kostenrechner', false);
     $this->get('/')->assertDontSee('/leistungen/', false);
 });
+
+// Every internal link leads to a page that answers, and every "#anchor" to an element with that id.
+it('has no broken internal links or anchors', function (string $uri) {
+    preg_match_all('#href="(/[^"]*|\#[^"]+)"#', $this->get($uri)->getContent(), $links);
+    $pages = [];
+
+    foreach (array_unique($links[1]) as $link) {
+        [$path, $anchor] = array_pad(explode('#', $link, 2), 2, null);
+        $path = parse_url($path === '' ? $uri : $path, PHP_URL_PATH);
+
+        if (preg_match('#\.[a-z0-9]+$#', $path)) {
+            expect(public_path($path))->toBeFile();
+
+            continue;
+        }
+
+        $pages[$path] ??= $this->get($path)->assertOk()->getContent();
+
+        if ($anchor !== null) {
+            expect($pages[$path])->toContain('id="'.$anchor.'"');
+        }
+    }
+})->with(['/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/impressum', '/datenschutz']);
 
 it('falls back to the default description', function () {
     $description = 'Individuelle ERP- und CRM-Systeme, Websites und Portale für Handwerk, Handel und Mittelstand. Tobias Kubina, Krefeld.';
@@ -125,7 +148,7 @@ it('links every page from the desktop navigation, the mobile menu and the footer
     preg_match('#<nav aria-label="Mobile Navigation".*?</nav>#s', $html, $mobile);
     preg_match('#<footer.*?</footer>#s', $html, $footer);
 
-    foreach (['/leistungen', '/ablauf', '/ueber-mich', '/faq'] as $path) {
+    foreach (['/leistungen', '/preise', '/ueber-mich', '/faq'] as $path) {
         expect($desktop[0])->toContain('href="'.$path.'"');
         expect($mobile[0])->toContain('href="'.$path.'"');
         expect($footer[0])->toContain('href="'.$path.'"');
@@ -143,7 +166,7 @@ it('names the current page in exactly one breadcrumb', function (string $uri, st
 })->with([
     ['/leistungen', 'Leistungen'],
     ['/ueber-mich', 'Über mich'],
-    ['/ablauf', 'Ablauf und Preise'],
+    ['/preise', 'Preise'],
     ['/faq', 'FAQ'],
     ['/kontakt', 'Kontakt'],
     ['/impressum', 'Impressum'],
@@ -178,12 +201,12 @@ it('references only image and icon files that exist', function (string $uri) {
 
     expect($files)->not->toBeEmpty();
     $files->each(fn (string $path) => expect(public_path($path))->toBeFile());
-})->with(['/', '/ueber-mich', '/ablauf']);
+})->with(['/', '/ueber-mich', '/preise']);
 
 it('lists only existing, indexable pages in the sitemap', function () {
     preg_match_all('#<loc>https://velwebsolutions\.de([^<]*)</loc>#', file_get_contents(public_path('sitemap.xml')), $locations);
 
-    expect($locations[1])->toContain('/ablauf')->not->toContain('/technologien');
+    expect($locations[1])->toContain('/preise')->not->toContain('/ablauf')->not->toContain('/technologien');
 
     foreach ($locations[1] as $path) {
         $this->get($path)->assertOk()->assertDontSee('noindex', false);
@@ -212,7 +235,7 @@ it('sends the former technology page to the section on the services page', funct
 });
 
 // Prices, durations and steps appear on several pages; they all read config/company.php, so they cannot drift apart.
-it('shows the same prices, durations and steps in the FAQ and on the process page', function (string $uri) {
+it('shows the same prices, durations and steps in the FAQ and on the prices page', function (string $uri) {
     $response = $this->get($uri);
     $vat = 100 + config('company.vat_percent');
 
@@ -226,7 +249,7 @@ it('shows the same prices, durations and steps in the FAQ and on the process pag
     foreach (config('company.steps') as $step) {
         $response->assertSee($step['title']);
     }
-})->with(['/faq', '/ablauf']);
+})->with(['/faq', '/preise']);
 
 it('takes the repeated facts from one place', function () {
     config([
@@ -235,7 +258,7 @@ it('takes the repeated facts from one place', function () {
         'company.hosting' => 'Beispielsatz zum Hosting.',
     ]);
 
-    foreach (['/', '/leistungen', '/ablauf', '/ueber-mich', '/faq', '/kontakt'] as $uri) {
+    foreach (['/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt'] as $uri) {
         $this->get($uri)
             ->assertDontSee('innerhalb von 24 Stunden')
             ->assertDontSee('125 €', false)
@@ -243,6 +266,6 @@ it('takes the repeated facts from one place', function () {
             ->assertSee('innerhalb von zwei Werktagen');
     }
 
-    $this->get('/ablauf')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
+    $this->get('/preise')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
     $this->get('/faq')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
 });

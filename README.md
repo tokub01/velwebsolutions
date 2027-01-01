@@ -6,12 +6,14 @@ Website von VelWebSolutions (Tobias Kubina): Laravel 13 mit Blade, Tailwind CSS 
 
 - **Seiten:** `resources/views/pages/*.blade.php`, Routen in `routes/web.php` (reine `Route::view`-Routen;
   `/technologien` leitet dauerhaft auf `/leistungen#technik` weiter)
-- **Fakten:** Alles, was auf mehreren Seiten steht (Preise, Stundensatz, Ablauf, Support, Hosting, Antwortzeit,
-  Kontaktdaten), kommt aus `config/company.php`. Dort ändern, nicht in den einzelnen Seiten, damit FAQ,
-  Preistabelle und Footer dasselbe sagen.
+- **Fakten:** Alles, was auf mehreren Seiten steht (Stundensatz, Umsatzsteuer, Pakete, Ablauf, Support, Hosting,
+  Antwortzeit, Kontaktdaten), kommt aus `config/company.php`. Dort ändern, nicht in den einzelnen Seiten, damit
+  Preisrechner, Preisseite, FAQ und Footer dasselbe sagen. Beträge formatiert und versteuert nur `app/Pricing.php`,
+  die Fragen und Antworten stehen in `app/Faqs.php`.
 - **Layout:** `resources/views/components/layouts/guest.blade.php` mit Header und Footer als Blade-Komponenten
 - **Icons:** `<x-icon name="mail" />`, SVG-Pfade aus Lucide in `config/icons.php`; das Logo ist `<x-logo />`
-- **Interaktivität (Alpine.js):** `resources/js/contact-form.js` (Kontaktformular), `faq.js` (FAQ-Filter),
+- **Interaktivität (Alpine.js):** `resources/js/price-calculator.js` (Preisrechner mit Maßband),
+  `contact-form.js` (Kontaktformular, füllt den Betreff bei `?stunden=80` vor), `faq.js` (FAQ-Filter),
   `mobile-menu.js` (Ergänzungen zum Popover-Menü)
 - **Kontaktformular:** Das Formular schickt die Felder als JSON an `POST /kontakt` (`ContactController`), der sie per
   Laravel Mail an `MAIL_CONTACT_ADDRESS` weiterleitet. Spamschutz ohne Drittanbieter: Honeypot-Feld, verschlüsselter
@@ -22,10 +24,12 @@ gibt; die Website setzt deshalb keine eigenen Cookies und braucht kein Cookie-Ba
 
 ## Design
 
-Mobile first, hell und dunkel nach Geräteeinstellung. Farben, Schrift und Bausteine (`btn`, `tile`, `register`,
-`timeline`, `input` …) stehen in `resources/css/app.css`. Schrift ist Archivo (variabel, selbst gehostet).
-Bewegung kommt ohne Bibliothek aus: View Transitions, scrollgesteuerte Zeitleiste und natives Akkordeon; bei
-„Bewegung reduzieren“ entfallen die Animationen.
+Leitidee „Software nach Maß“: Dunkelblau für den Rahmen, Kobaltblau für alles Anklickbare und ein gelbes Maßband
+für alles, was gemessen wird (Stunden, Preis, Dauer). Mobile first, hell und dunkel nach Geräteeinstellung. Farben,
+Schrift und Bausteine (`wrap`, `on-night`, `btn`, `tape`, `invoice`, `weeks`, `input` …) stehen in
+`resources/css/app.css`. Schrift ist Schibsted Grotesk (variabel, selbst gehostet). Die Programmansichten auf Start-
+und Leistungsseite sind in HTML gezeichnete Beispiele mit erfundenen Daten. Bewegung kommt ohne Bibliothek aus:
+View Transitions und natives Akkordeon; bei „Bewegung reduzieren“ entfallen die Animationen.
 
 ## Lokale Entwicklung
 
@@ -65,4 +69,4 @@ vendor/bin/pint --test
 ## Lizenz
 
 Alle Rechte vorbehalten, sofern nicht anders angegeben. Die Icons stammen aus [Lucide](https://lucide.dev) (ISC-Lizenz),
-die Schrift [Archivo](https://github.com/Omnibus-Type/Archivo) steht unter der SIL Open Font License (`resources/fonts/OFL.txt`).
+die Schrift [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) steht unter der SIL Open Font License (`resources/fonts/OFL.txt`).

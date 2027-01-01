@@ -26,71 +26,62 @@
 >
     <x-page-intro crumb="Über mich" heading="Über mich">
         <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software.</p>
+        <p class="max-w-2xl">
+            Als studierter Informatiker betrachte ich Software als Ökosystem. Ob für Plattformen mit vielen Nutzern oder
+            komplexe ERP-Strukturen: Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Tätigkeit im
+            Enterprise-Umfeld konzipiere ich für den Mittelstand digitale Schaltzentralen.
+        </p>
+
+        <x-slot:aside>
+            <x-portrait sizes="(min-width: 1024px) 420px, calc(100vw - 40px)" priority class="mx-auto block aspect-square w-full max-w-md mask-[linear-gradient(to_right,transparent,#000_12%)] object-cover mix-blend-lighten" />
+        </x-slot:aside>
     </x-page-intro>
 
-    <section class="wrap section register">
-        <div>
-            <h2 class="h-section">Profil</h2>
-        </div>
-        <div class="grid gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:items-start md:gap-10">
-            <x-portrait sizes="(min-width: 768px) 320px, calc(100vw - 40px)" priority class="aspect-square w-full rounded-xl object-cover" />
-            <div>
-                <p class="text-lg">
-                    Als studierter Informatiker betrachte ich Software als Ökosystem. Ob für Plattformen mit vielen Nutzern
-                    oder komplexe ERP-Strukturen: Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Tätigkeit
-                    im Enterprise-Umfeld konzipiere ich für den Mittelstand digitale Schaltzentralen.
-                </p>
-                <dl class="mt-6 border-t border-line">
-                    @foreach ($facts as $term => $value)
-                        <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-3">
-                            <dt class="text-soft">{{ $term }}</dt>
-                            <dd class="font-semibold">{{ $value }}</dd>
-                        </div>
-                    @endforeach
-                </dl>
-            </div>
-        </div>
+    <section class="wrap section grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <h2 class="h-section">Auf einen Blick</h2>
+        <dl class="border-t border-line">
+            @foreach ($facts as $term => $value)
+                <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                    <dt class="text-soft">{{ $term }}</dt>
+                    <dd class="font-bold">{{ $value }}</dd>
+                </div>
+            @endforeach
+        </dl>
     </section>
 
     <section class="border-y border-line bg-subtle">
-        <div class="wrap section register">
-            <div>
-                <h2 class="h-section">Erfahrung</h2>
-            </div>
-            <ul class="grid gap-4 md:grid-cols-2 lg:gap-5">
+        <div class="wrap section">
+            <h2 class="h-section">Erfahrung</h2>
+            <div class="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
                 @foreach ($experience as $entry)
-                    <li class="tile">
+                    <div class="border-t-4 border-tape pt-5">
                         <h3 class="h-item">{{ $entry['title'] }}</h3>
                         <p class="mt-2 text-soft">{{ $entry['text'] }}</p>
-                    </li>
+                    </div>
                 @endforeach
-            </ul>
+            </div>
         </div>
     </section>
 
-    <section class="wrap section register">
+    <section class="wrap section grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <h2 class="h-section">Standards</h2>
         <div>
-            <h2 class="h-section">Standards</h2>
-        </div>
-        <div>
-            <ul class="rows">
+            <dl class="border-t border-line">
                 @foreach ($standards as $standard)
-                    <li>
-                        <h3 class="h-item">{{ $standard['title'] }}</h3>
-                        <p class="mt-2 max-w-2xl text-soft">{{ $standard['text'] }}</p>
-                    </li>
+                    <div class="border-b border-line py-6">
+                        <dt class="h-item font-bold">{{ $standard['title'] }}</dt>
+                        <dd class="mt-2 max-w-2xl text-soft">{{ $standard['text'] }}</dd>
+                    </div>
                 @endforeach
-            </ul>
-            <figure class="mt-10 border-l-2 border-l-accent pl-5">
-                <blockquote class="max-w-2xl text-xl leading-normal">
+            </dl>
+            <figure class="mt-12">
+                <blockquote class="max-w-2xl text-2xl leading-snug font-bold md:text-3xl">
                     <p>„Ich spreche Ihre Sprache, nicht die des Computers. Gemeinsam bauen wir Werkzeuge, die entlasten.“</p>
                 </blockquote>
-                <figcaption class="mt-3 text-soft">{{ $company['owner'] }}</figcaption>
+                <figcaption class="mt-4 text-soft">{{ $company['owner'] }}</figcaption>
             </figure>
         </div>
     </section>
 
-    <div class="border-t border-line">
-        <x-cta />
-    </div>
+    <x-cta />
 </x-layouts.guest>

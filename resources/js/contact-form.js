@@ -12,6 +12,15 @@ export function contactForm(config) {
         sent: false,
         toasts: [],
 
+        /** The price calculator links here with the chosen hours; they become the subject, which can still be changed. */
+        init() {
+            const hours = Number(new URLSearchParams(window.location.search).get('stunden'));
+
+            if (Number.isInteger(hours) && hours > 0 && hours <= 1000) {
+                this.form.title = `Anfrage über ${hours} Stunden`;
+            }
+        },
+
         async submit() {
             if (this.loading) {
                 return;

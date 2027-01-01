@@ -2,8 +2,12 @@
 
 /*
  * The facts about VelWebSolutions that appear on more than one page. Every page reads them from here, so the FAQ,
- * the price table, the footer and the contact form cannot say different things.
+ * the price calculator, the footer and the contact form cannot say different things.
  */
+
+// Net, in euros. A package costs its hours times this rate.
+$hourlyRate = 125;
+
 return [
 
     'name' => 'VelWebSolutions',
@@ -22,15 +26,16 @@ return [
 
     'response_time' => 'in der Regel innerhalb von 24 Stunden',
 
-    // Net amounts in euros; gross is net plus VAT.
+    // Prices are net; gross is net plus VAT.
     'vat_percent' => 19,
-    'hourly_rate' => 125,
+    'hourly_rate' => $hourlyRate,
     'unused_hours_months' => 6,
 
+    // 'weeks' is the same span as 'duration', for the drawing of the time scale.
     'packages' => [
-        ['name' => 'Landing Page', 'hours' => 40, 'price' => 5000, 'duration' => 'ca. 2–3 Wochen'],
-        ['name' => 'Business-Website', 'hours' => 80, 'price' => 10000, 'duration' => 'ca. 4–6 Wochen'],
-        ['name' => 'Shop, Portal oder Webanwendung', 'hours' => 120, 'price' => 15000, 'duration' => 'ab 8–12 Wochen'],
+        ['name' => 'Landing Page', 'hours' => 40, 'price' => 40 * $hourlyRate, 'duration' => 'ca. 2–3 Wochen', 'weeks' => [2, 3]],
+        ['name' => 'Business-Website', 'hours' => 80, 'price' => 80 * $hourlyRate, 'duration' => 'ca. 4–6 Wochen', 'weeks' => [4, 6]],
+        ['name' => 'Shop, Portal oder Webanwendung', 'hours' => 120, 'price' => 120 * $hourlyRate, 'duration' => 'ab 8–12 Wochen', 'weeks' => [8, 12]],
     ],
 
     'steps' => [

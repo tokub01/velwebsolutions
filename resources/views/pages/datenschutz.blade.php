@@ -19,7 +19,7 @@
     </x-page-intro>
 
     <div>
-        <div class="wrap section register">
+        <div class="wrap section grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
             <nav aria-label="Inhalt der Datenschutzerklärung" class="lg:sticky lg:top-24 lg:self-start">
                 <ul class="border-t border-line">
                     @foreach ($sections as $number => $title)
