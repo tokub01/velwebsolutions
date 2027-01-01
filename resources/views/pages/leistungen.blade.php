@@ -145,7 +145,7 @@
                 <h2 class="h-section">Wartung und Support für Ihre Software</h2>
                 <p class="lead mt-4">
                     Auch nach dem Launch bleibe ich Ihr Ansprechpartner. Eine Rückmeldung erhalten Sie
-                    {{ $company['response_time'] }}, bei kritischen Fehlern reagiere ich umgehend.
+                    {{ $company['response_time'] }}. {{ $company['critical_bugs'] }}
                 </p>
             </div>
             <ul class="border-t border-line">

@@ -29,6 +29,7 @@
         'min' => $min,
         'max' => $max,
         'step' => $step,
+        'hoursPerMonth' => $company['project_hours_per_month'],
         'packages' => array_map(fn (array $package) => [
             'name' => $package['name'],
             'hours' => $package['hours'],
@@ -111,7 +112,7 @@
                 Das entspricht dem Paket <strong class="text-ink" x-text="fit.name">{{ $fit['name'] }}</strong>, Dauer <span class="whitespace-nowrap" x-text="fit.duration">{{ $fit['duration'] }}</span>.
             </p>
             <p class="text-soft" x-show="fit.extra > 0" x-cloak>
-                Das ist das Paket <strong class="text-ink" x-text="fit.name"></strong> plus <span x-text="fit.extra"></span> weitere Stunden.
+                Das ist das Paket <strong class="text-ink" x-text="fit.name"></strong> plus <span x-text="fit.extra"></span> weitere Stunden, Dauer <span class="whitespace-nowrap">ab <span x-text="fit.months"></span> Monaten</span>.
             </p>
             @endif
 

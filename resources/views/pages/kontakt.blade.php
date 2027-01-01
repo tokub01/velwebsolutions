@@ -2,7 +2,7 @@
     $company = config('company');
 
     $notes = [
-        'Erstanfragen bitte über das Formular oder per E-Mail. Telefonisch bin ich für Bestandskunden da.',
+        'Erstanfragen bitte über das Formular oder per E-Mail. '.$company['phone_terms'],
         'Das Erstgespräch ist kostenlos.',
         $company['payment'],
         'Mein Angebot richtet sich ausschließlich an Unternehmen (§ 14 BGB).',

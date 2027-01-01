@@ -123,7 +123,7 @@ class Faqs
             'reaktion' => [
                 'category' => 'support',
                 'question' => 'Wie schnell erhalte ich Hilfe?',
-                'answer' => "Eine Rückmeldung erhalten Sie {$company['response_time']}. Bei kritischen Fehlern in einer laufenden Anwendung reagiere ich umgehend.",
+                'answer' => "Eine Rückmeldung erhalten Sie {$company['response_time']}. {$company['critical_bugs']}",
                 'links' => [],
             ],
             'reststunden' => [

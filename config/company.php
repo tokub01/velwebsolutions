@@ -32,13 +32,16 @@ return [
     // For existing clients only; first requests come in through the form or by e-mail.
     'phone' => '0176 32544620',
     'phone_link' => '+4917632544620',
+    'phone_terms' => 'Telefonisch bin ich für Bestandskunden nach Terminabsprache da.',
     'linkedin' => 'https://www.linkedin.com/in/tobias-kubina-9683a6199',
     'audience' => 'Handwerk, Handel und Mittelstand',
 
     // My own product; the site links to it.
     'mildcrowd' => ['url' => 'https://mildcrowd.com', 'join' => 'https://mildcrowd.com/#mitmachen'],
 
-    'response_time' => 'in der Regel innerhalb von 24 Stunden',
+    // What a client can count on; it has to fit into the project hours above.
+    'response_time' => 'in der Regel innerhalb von zwei Werktagen',
+    'critical_bugs' => 'Kritische Fehler in laufenden Anwendungen bearbeite ich vorrangig.',
 
     // Prices are net; gross is net plus VAT.
     'vat_percent' => 19,

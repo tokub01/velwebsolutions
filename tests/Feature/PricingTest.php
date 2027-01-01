@@ -101,3 +101,12 @@ it('gives every FAQ entry a known category', function () {
         expect(array_keys(Faqs::categories()))->toContain($entry['category']);
     }
 });
+
+it('says how many months a contingent takes at least', function (int $hours, int $months) {
+    expect(Pricing::fit($hours)['months'])->toBe($months);
+})->with([
+    'a little more than the smallest package' => [45, 2],
+    'the middle package' => [80, 3],
+    'the largest package' => [120, 4],
+    'the end of the tape' => [200, 7],
+]);
