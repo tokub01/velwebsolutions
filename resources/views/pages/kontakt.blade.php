@@ -39,7 +39,7 @@
                         </p>
                     </div>
 
-                    <div x-show="sent" x-cloak x-ref="success" tabindex="-1" role="status" class="mt-8 flex items-start gap-4 rounded-2xl bg-ok-soft p-6">
+                    <div hidden :hidden="!sent" x-ref="success" tabindex="-1" role="status" class="mt-8 flex items-start gap-4 rounded-2xl bg-ok-soft p-6">
                         <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ok text-surface">
                             <x-icon name="check" class="size-6" />
                         </span>
@@ -49,7 +49,7 @@
                         </div>
                     </div>
 
-                    <form x-show="!sent" @submit.prevent="submit" class="mt-8 grid gap-5">
+                    <form :hidden="sent" @submit.prevent="submit" class="mt-8 grid gap-5">
                         <input type="hidden" x-ref="startedAt" value="{{ Crypt::encryptString((string) now()->timestamp) }}">
                         {{-- Honeypot: hidden from people, bots fill it in. --}}
                         <div class="hidden" aria-hidden="true">

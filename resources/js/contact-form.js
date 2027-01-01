@@ -32,15 +32,24 @@ export function contactForm(config) {
                     this.sent = true;
                     this.form = { title: '', name: '', email: '', message: '', website: '' };
                     this.addToast(body.message, 'success');
-                    // The form disappears, so bring the confirmation into view and announce it.
-                    this.$nextTick(() => this.$refs.success.focus());
+                    // The form disappears, so bring the confirmation into view and announce it. The two are swapped with
+                    // `hidden`, not x-show: x-show changes the layout a frame later, after the focus would have run.
+                    this.$nextTick(() => {
+                        this.$refs.success.focus({ preventScroll: true });
+                        this.$refs.success.scrollIntoView({ block: 'nearest' });
+                    });
 
                     return;
                 }
 
                 if (response.status === 422) {
                     this.errors = body.errors ?? {};
-                    this.$nextTick(() => this.$root.querySelector('[aria-invalid="true"]')?.focus());
+                    // WebKit's own focus scrolling leaves the label under the sticky header, scrollIntoView does not.
+                    this.$nextTick(() => {
+                        const field = this.$root.querySelector('[aria-invalid="true"]');
+                        field?.focus({ preventScroll: true });
+                        field?.scrollIntoView({ block: 'nearest' });
+                    });
                     // Errors of the spam check belong to no visible field, so the toast has to name them.
                     const spam = this.errors.website ?? this.errors.started_at;
                     this.addToast(spam?.[0] ?? 'Bitte prüfen Sie die markierten Felder.');
