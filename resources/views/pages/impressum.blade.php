@@ -1,6 +1,6 @@
 <x-layouts.guest
     title="Impressum | VelWebSolutions"
-    description="Impressum von VelWebSolutions, Tobias Kubina, B.Sc. Informatik, Krefeld: Anbieterkennzeichnung nach § 5 DDG."
+    :description="'Impressum von '.config('company.legal_name').', Krefeld: Anbieterkennzeichnung nach § 5 DDG.'"
     robots="noindex, follow"
     :bar="false"
 >
@@ -13,7 +13,7 @@
             <section>
                 <h2>Diensteanbieter</h2>
                 <address>
-                    <p><strong class="text-xl">Tobias Kubina, B.Sc.</strong><br>VelWebSolutions<br>Informatiker (Bachelor of Science)</p>
+                    <p><strong class="text-xl">{{ config('company.legal_name') }}</strong><br>Informatiker (Bachelor of Science)</p>
                     <p>Gubener Str. 14<br>47829 Krefeld</p>
                     <p>Deutschland | Einzelunternehmen</p>
                 </address>

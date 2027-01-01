@@ -324,3 +324,13 @@ it('takes the repeated facts from one place', function () {
     $this->get('/preise')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
     $this->get('/faq')->assertSee("141\u{00A0}€", false)->assertSee('Beispielsatz zum Hosting.');
 });
+
+it('asks for payment in three parts, never for all of it in advance', function (string $uri) {
+    $this->get($uri)
+        ->assertSee('drei Abschlägen')
+        ->assertDontSee('Vorkasse');
+})->with(['/', '/preise', '/faq', '/kontakt']);
+
+it('names the business with its owner in footer, imprint, privacy policy and address', function (string $uri) {
+    $this->get($uri)->assertSee('Tobias Kubina - VelWebSolutions');
+})->with(['/', '/impressum', '/datenschutz', '/kontakt']);

@@ -4,7 +4,7 @@
     $notes = [
         'Erstanfragen bitte über das Formular oder per E-Mail. Telefonisch bin ich für Bestandskunden da.',
         'Das Erstgespräch ist kostenlos.',
-        'Ein Projekt startet nach 100 % Vorkasse.',
+        $company['payment'],
         'Mein Angebot richtet sich ausschließlich an Unternehmen (§ 14 BGB).',
         "Ich arbeite 100\u{00A0}% remote, für Betriebe in ganz Deutschland.",
     ];
@@ -44,7 +44,7 @@
                     </div>
                     <div>
                         <dt class="text-sm text-soft">Anschrift</dt>
-                        <dd>{{ $company['owner'] }}<br>{{ $company['street'] }}<br>{{ $company['zip'] }} {{ $company['town'] }}</dd>
+                        <dd>{{ $company['legal_name'] }}<br>{{ $company['street'] }}<br>{{ $company['zip'] }} {{ $company['town'] }}</dd>
                     </div>
                 </dl>
             </div>

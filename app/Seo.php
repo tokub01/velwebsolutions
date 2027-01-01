@@ -77,6 +77,7 @@ class Seo
             '@type' => 'ProfessionalService',
             '@id' => self::businessId(),
             'name' => $company['name'],
+            'legalName' => $company['legal_name'],
             'url' => self::url(),
             'image' => self::shareImage('/')['url'],
             'logo' => self::url('apple-touch-icon.png'),
