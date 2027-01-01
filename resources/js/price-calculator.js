@@ -3,6 +3,7 @@
  * so adding VAT never produces rounding crumbs. Rate, VAT and packages come from config/company.php.
  *
  * @param {{ rate: number, vat: number, hours: number, min: number, max: number, step: number,
+ *           hoursPerMonth: number,
  *           packages: Array<{ name: string, hours: number, duration: string }> }} config
  */
 export function priceCalculator(config) {
@@ -40,7 +41,12 @@ export function priceCalculator(config) {
         get fit() {
             const base = config.packages.filter((item) => item.hours <= this.hours).at(-1) ?? config.packages[0];
 
-            return { name: base.name, duration: base.duration, extra: Math.max(0, this.hours - base.hours) };
+            return {
+                name: base.name,
+                duration: base.duration,
+                extra: Math.max(0, this.hours - base.hours),
+                months: Math.ceil(this.hours / config.hoursPerMonth),
+            };
         },
 
         /** "5.000 €", or "1.187,50 €" when there are cents. */

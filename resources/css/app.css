@@ -733,7 +733,8 @@
         position: absolute;
         bottom: calc(100% + 0.375rem);
         left: 50%;
-        translate: -50% 0;
+        /* Leans the way the pointer stands, so the label never sticks out over an end of the tape. */
+        translate: calc(var(--position) * -1) 0;
         padding: 0.25rem 0.625rem;
         border-radius: 0.5rem;
         background: var(--accent);
