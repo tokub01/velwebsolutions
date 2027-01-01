@@ -5,7 +5,8 @@
         'Name' => $company['owner'],
         'Abschluss' => $company['degree'],
         'Position' => $company['role'],
-        'Standort' => $company['town'].', remote in ganz Deutschland',
+        'Standort' => $company['town'],
+        'Arbeitsweise' => "100\u{00A0}% remote, in ganz Deutschland",
         'Rechtsform' => 'Einzelunternehmen',
     ];
 
@@ -17,12 +18,13 @@
     $standards = [
         ['title' => 'Wartbarkeit', 'text' => 'Code muss auch in fünf Jahren noch verständlich sein. Ich setze konsequent auf Clean Code und dokumentierte Architekturen.'],
         ['title' => 'Performance', 'text' => 'Lange Ladezeiten kosten Geschäft. Meine Systeme sind auf Geschwindigkeit optimiert, von der Datenbankabfrage bis zur Oberfläche.'],
+        ['title' => 'KI als Werkzeug', 'text' => 'Ich arbeite unter anderem mit Claude. Was ausgeliefert wird, verantworte ich selbst.'],
     ];
 @endphp
 
 <x-layouts.guest
-    title="Über mich | VelWebSolutions"
-    :description="$company['owner'].', '.$company['degree'].' und '.$company['role'].' aus '.$company['town'].'.'"
+    title="Tobias Kubina, Softwareentwickler in Krefeld | VelWebSolutions"
+    :description="$company['owner'].', '.$company['degree'].' und '.$company['role'].' aus '.$company['town'].', 100 % remote: Bei mir sprechen Sie direkt mit dem Entwickler.'"
 >
     <x-page-intro crumb="Über mich" heading="Über mich">
         <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software.</p>

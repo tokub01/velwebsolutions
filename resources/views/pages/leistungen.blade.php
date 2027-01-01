@@ -5,6 +5,7 @@
         [
             'id' => 'erp',
             'picture' => 'erp',
+            'page' => ['/erp-software', 'Mehr zu ERP-Software'],
             'title' => 'ERP-Systeme',
             'subline' => 'Enterprise Resource Planning',
             'description' => 'Ich überführe Ihre gewachsenen, oft analogen Prozesse in eine digitale Architektur, die mitwächst.',
@@ -18,6 +19,7 @@
         [
             'id' => 'crm',
             'picture' => 'crm',
+            'page' => ['/crm-software', 'Mehr zum CRM-System'],
             'title' => 'CRM-Systeme',
             'subline' => 'Customer Relationship Management',
             'description' => 'Keine reine Kundendatenbank, sondern ein Werkzeug für mehr Umsatz, mit automatisierten Abläufen und tiefen Integrationen.',
@@ -31,6 +33,7 @@
         [
             'id' => 'websites',
             'picture' => 'web',
+            'page' => ['/website-erstellen-lassen', 'Website erstellen lassen'],
             'title' => 'Websites, Shops und Portale',
             'subline' => null,
             'description' => 'Maßgeschneidert mit Laravel entwickelt: schneller und mit weniger Angriffsfläche als ein überladenes Standard-CMS.',
@@ -71,8 +74,8 @@
 @endphp
 
 <x-layouts.guest
-    title="Leistungen | VelWebSolutions"
-    description="ERP- und CRM-Systeme, Websites, Shops und Portale, Wartung und Support. Entwickelt mit Laravel und Vue.js."
+    title="Leistungen: ERP, CRM, Websites und Support | VelWebSolutions"
+    description="ERP- und CRM-Systeme, Websites, Shops und Portale, Wartung und Support: mit Laravel und Vue.js in Krefeld entwickelt, 100 % remote in ganz Deutschland."
 >
     <x-page-intro crumb="Leistungen" heading="Leistungen">
         <p class="lead">
@@ -107,6 +110,7 @@
                             <li><x-icon name="check" /><span>{{ $point }}</span></li>
                         @endforeach
                     </ul>
+                    <p class="mt-6"><a href="{{ $service['page'][0] }}" class="more-link">{{ $service['page'][1] }}</a></p>
                 </div>
             </div>
         </section>

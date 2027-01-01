@@ -11,6 +11,8 @@ $hourlyRate = 125;
 return [
 
     'name' => 'VelWebSolutions',
+    // The one address search engines should index; the same pages also answer on other host names.
+    'url' => 'https://velwebsolutions.de',
     'owner' => 'Tobias Kubina',
     'degree' => 'B.Sc. Informatik',
     'role' => 'Senior Software Engineer',
@@ -47,6 +49,19 @@ return [
         ['title' => 'Launch und Dokumentation', 'text' => 'Die Anwendung geht online, Sie erhalten die Dokumentation und Zugriff auf das Repository.'],
         ['title' => 'Inkludierter Support-Zeitraum', 'text' => 'Fehlerbehebung, Hilfe beim Hosting und Sicherheitsupdates.'],
     ],
+
+    // What every package contains, shown with the packages.
+    'included' => [
+        'Design der Oberfläche',
+        'Entwicklung',
+        'Qualitätssicherung',
+        'Launch mit Dokumentation und Zugriff auf das Repository',
+        'Support-Zeitraum nach dem Launch',
+        'Alle Nutzungsrechte nach vollständiger Bezahlung',
+    ],
+
+    // What a visitor can ask about in the short enquiry form; the choice becomes the subject of the e-mail.
+    'topics' => ['ERP-System', 'CRM-System', 'Website oder Shop', 'Etwas anderes'],
 
     'support' => [
         'Fehlerbehebung (Bugfixes)',

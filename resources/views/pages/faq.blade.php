@@ -26,8 +26,8 @@
 @endphp
 
 <x-layouts.guest
-    title="FAQ | VelWebSolutions"
-    description="Antworten zu Preisen, Ablauf, Technik und Support von VelWebSolutions."
+    title="Häufige Fragen zu Preisen und Ablauf | VelWebSolutions"
+    description="Was heißt netto, wie lange dauert ein Projekt, wem gehört die Software? Antworten zu Preisen, Ablauf, Technik und Support."
 >
     @push('head')
         <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

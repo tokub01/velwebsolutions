@@ -3,9 +3,10 @@
     config/company.php. The tape measure needs JavaScript; without it the example calculation (80 hours) is still there.
 
     Usage: <x-price-calculator class="mt-10" />
-    A page that lists the packages and explains "netto" itself passes :presets="false" and :explain="false".
+    A page that lists the packages and explains "netto" itself passes :presets="false" and :explain="false"; in a
+    narrow column, "stacked" puts the parts below each other.
 --}}
-@props(['presets' => true, 'explain' => true])
+@props(['presets' => true, 'explain' => true, 'stacked' => false])
 
 @php
     use App\Pricing;
@@ -87,7 +88,7 @@
     </div>
 
     {{-- Invoice and next step side by side; with the explanation, the next step moves below the invoice. --}}
-    <div class="mt-10 grid gap-x-16 gap-y-4 lg:grid-cols-2">
+    <div @class(['mt-10 grid gap-x-16 gap-y-4', 'lg:grid-cols-2' => ! $stacked])>
         <dl class="invoice lg:col-start-1">
                 <div>
                     <dt><span x-text="hours">{{ $hours }}</span> Stunden × {{ Pricing::euro($rate) }}</dt>
@@ -103,7 +104,7 @@
                 </div>
         </dl>
 
-        <div @class(['lg:col-start-1' => $explain, 'lg:col-start-2 lg:row-start-1 lg:self-end' => ! $explain])>
+        <div @class(['lg:col-start-1' => $explain, 'lg:col-start-2 lg:row-start-1 lg:self-end' => ! $explain && ! $stacked])>
             <p class="text-soft" x-show="fit.extra === 0">
                 Das entspricht dem Paket <strong class="text-ink" x-text="fit.name">{{ $fit['name'] }}</strong>, Dauer <span class="whitespace-nowrap" x-text="fit.duration">{{ $fit['duration'] }}</span>.
             </p>

@@ -1,53 +1,40 @@
 @php
     use App\Faqs;
     use App\Pricing;
+    use App\Seo;
+    use App\ServicePages;
 
     $company = config('company');
 
     $teaser = array_intersect_key(Faqs::all(), array_flip(['netto', 'kontingent', 'reststunden', 'eigentum']));
 
-    $structuredData = [
-        '@context' => 'https://schema.org',
-        '@type' => 'ProfessionalService',
-        'name' => $company['name'],
-        'url' => url('/'),
-        'image' => asset('og-image.png'),
-        'email' => $company['email'],
-        'founder' => ['@type' => 'Person', 'name' => $company['owner']],
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => $company['street'],
-            'postalCode' => $company['zip'],
-            'addressLocality' => $company['town'],
-            'addressCountry' => 'DE',
-        ],
-        'areaServed' => 'DE',
-    ];
+    $pages = ServicePages::all();
 @endphp
 
-<x-layouts.guest title="VelWebSolutions | Digitale Lösungen für den Mittelstand">
-    @push('head')
-        <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
-    @endpush
+<x-layouts.guest title="ERP, CRM und Websites nach Maß aus Krefeld | VelWebSolutions" enquiry="#anfrage">
+    <x-structured-data :data="[Seo::business(), Seo::website()]" />
 
     <div class="on-night overflow-x-clip">
-        <div class="wrap grid gap-12 pt-8 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12">
+        <div class="wrap grid gap-12 pt-8 pb-14 md:pt-14 md:pb-20 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
                 <h1 class="h-display">Software nach&nbsp;Maß für Ihren&nbsp;Betrieb</h1>
                 <p class="lead mt-6">
                     ERP- und CRM-Systeme, Websites und Portale für {{ $company['audience'] }}. Zugeschnitten auf Ihre
-                    Abläufe, für <span class="whitespace-nowrap">{{ Pricing::euro($company['hourly_rate']) }} netto</span> pro Stunde.
+                    Abläufe, <span class="whitespace-nowrap">100&nbsp;% remote</span> und für
+                    <span class="whitespace-nowrap">{{ Pricing::euro($company['hourly_rate']) }} netto</span> pro Stunde.
                 </p>
-                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:*:whitespace-nowrap">
-                    <a href="/kontakt" class="btn btn-light">Erstgespräch anfragen</a>
-                    <a href="#preise" class="btn btn-secondary">Preis nachrechnen</a>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:*:whitespace-nowrap lg:max-w-sm lg:flex-col xl:max-w-none xl:flex-row" data-cta-cover>
+                    <a href="#anfrage" class="btn btn-light">Kostenloses Erstgespräch anfragen</a>
+                    <a href="#preise" class="btn btn-secondary">Preis berechnen</a>
                 </div>
-                <p class="mt-4 text-[0.9375rem] text-soft">Das Erstgespräch ist kostenlos. Antwort {{ $company['response_time'] }}.</p>
+                <p class="mt-4 max-w-xl text-[0.9375rem] text-soft">Angebot für Unternehmen, Preise zzgl. {{ $company['vat_percent'] }}&nbsp;% Umsatzsteuer. Antwort {{ $company['response_time'] }}.</p>
             </div>
 
             <x-app-preview />
         </div>
     </div>
+
+    <x-trust-band />
 
     <section id="preise" class="wrap section">
         <div class="max-w-3xl">
@@ -68,26 +55,20 @@
             <h2 class="h-section">Was ich baue</h2>
 
             <div class="mt-10 grid gap-x-8 gap-y-14 md:mt-14 lg:grid-cols-3">
-                <article class="flex flex-col">
-                    <x-illustration.erp />
-                    <h3 class="h-item mt-6">ERP-Systeme</h3>
-                    <p class="mt-2 grow text-soft">Ihre gewachsenen Abläufe in einem System, mit automatisierten Schritten, Rollen und Rechten.</p>
-                    <p class="mt-2"><a href="/leistungen#erp" class="more-link">Mehr zu ERP-Systemen</a></p>
-                </article>
-
-                <article class="flex flex-col">
-                    <x-illustration.crm />
-                    <h3 class="h-item mt-6">CRM-Systeme</h3>
-                    <p class="mt-2 grow text-soft">Anfragen, Angebote und Zahlungen an einem Ort, statt in Postfächern und Tabellen.</p>
-                    <p class="mt-2"><a href="/leistungen#crm" class="more-link">Mehr zu CRM-Systemen</a></p>
-                </article>
-
-                <article class="flex flex-col">
-                    <x-illustration.web />
-                    <h3 class="h-item mt-6">Websites, Shops und Portale</h3>
-                    <p class="mt-2 grow text-soft">Schnell, ohne WordPress und ohne monatliche Lizenzgebühren, mit Datenschutz von Anfang an.</p>
-                    <p class="mt-2"><a href="/leistungen#websites" class="more-link">Mehr zu Websites und Shops</a></p>
-                </article>
+                @foreach ([
+                    'erp' => ['ERP-Systeme', 'Angebote und Rechnungen entstehen noch von Hand?', 'Ihre gewachsenen Abläufe in einem System, mit automatisierten Schritten, Rollen und Rechten.', 'Mehr zu ERP-Software'],
+                    'crm' => ['CRM-Systeme', 'Anfragen bleiben in Postfächern liegen?', 'Anfragen, Angebote und Zahlungen an einem Ort, statt in Postfächern und Tabellen.', 'Mehr zum CRM-System'],
+                    'websites' => ['Websites, Shops und Portale', 'Die Website bringt keine Anfragen?', 'Schnell, ohne WordPress und ohne monatliche Lizenzgebühren, mit Datenschutz von Anfang an.', 'Website erstellen lassen'],
+                ] as $key => [$heading, $question, $text, $link])
+                    {{-- The link covers the whole card. --}}
+                    <article class="group relative flex flex-col">
+                        <x-dynamic-component :component="'illustration.'.$pages[$key]['picture']" class="transition-shadow group-hover:shadow-xl group-hover:shadow-black/10" />
+                        <h3 class="h-item mt-6">{{ $heading }}</h3>
+                        <p class="mt-2 font-bold">{{ $question }}</p>
+                        <p class="mt-1 grow text-soft">{{ $text }}</p>
+                        <p class="mt-2"><a href="{{ $pages[$key]['path'] }}" class="more-link after:absolute after:inset-0">{{ $link }}</a></p>
+                    </article>
+                @endforeach
             </div>
 
             <p class="mt-12 border-t border-line pt-6 text-soft">
@@ -142,5 +123,22 @@
         </div>
     </section>
 
-    <x-cta />
+    <section class="border-t border-line">
+        <div class="wrap section">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-8">
+                <h2 class="h-section">Ratgeber</h2>
+                <a href="/ratgeber" class="more-link">Alle Ratgeber</a>
+            </div>
+            <div class="mt-10 grid gap-6 md:grid-cols-2">
+                <x-guide-card href="/ratgeber/was-kostet-eine-website" title="Was kostet eine Website 2027?" motif="price" level="h3">
+                    Wovon der Preis abhängt und was laufend dazukommt.
+                </x-guide-card>
+                <x-guide-card href="/ratgeber/individualsoftware-oder-standardsoftware" title="Individualsoftware oder Standardsoftware?" motif="compare" level="h3">
+                    Wann ein fertiges Programm reicht und wann sich eine eigene Lösung lohnt.
+                </x-guide-card>
+            </div>
+        </div>
+    </section>
+
+    <x-enquiry />
 </x-layouts.guest>

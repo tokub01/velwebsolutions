@@ -2,9 +2,10 @@
     title="Impressum | VelWebSolutions"
     description="Impressum von VelWebSolutions, Tobias Kubina, B.Sc. Informatik, Krefeld: Anbieterkennzeichnung nach § 5 DDG."
     robots="noindex, follow"
+    :bar="false"
 >
     <x-page-intro crumb="Impressum" heading="Impressum">
-        <p class="lead">Anbieterkennzeichnung nach <span class="whitespace-nowrap">§ 5 DDG</span> – Stand Dezember 2026.</p>
+        <p class="lead">Anbieterkennzeichnung nach <span class="whitespace-nowrap">§ 5 DDG</span> – Stand Januar 2027.</p>
     </x-page-intro>
 
     <div class="wrap section">
@@ -45,14 +46,17 @@
             </section>
 
             <section>
-                <h2>Redaktionelle Leitung</h2>
-                <p><strong>Tobias Kubina, B.Sc.</strong><br>Inhaltlich verantwortlich gemäß <span class="whitespace-nowrap">§ 18 Abs. 2 MStV</span></p>
+                <h2>Verantwortlich für den Inhalt</h2>
+                <p>nach <span class="whitespace-nowrap">§ 18 Abs. 2 MStV</span></p>
+                <address>
+                    <p><strong>Tobias Kubina, B.Sc.</strong><br>Gubener Str. 14, 47829 Krefeld</p>
+                </address>
             </section>
 
             <section>
-                <h2>KI-Hinweis</h2>
+                <h2>Einsatz von KI</h2>
                 <p>
-                    Gemäß <strong><span class="whitespace-nowrap">Art. 50</span> der Verordnung (EU) 2024/1689 (AI Act)</strong>: Diese Plattform nutzt generative KI-Systeme (Claude AI, Gemini) zur Optimierung von Code-Strukturen und redaktioneller Erstellung. Als Informatiker (B.Sc.) gewährleiste ich die logische Integrität und volle Verantwortung für alle Resultate.
+                    Beim Entwickeln und beim Schreiben der Texte nutze ich KI-Werkzeuge, unter anderem Claude und Gemini. Die Inhalte dieser Website prüfe und verantworte ich selbst.
                 </p>
             </section>
 
@@ -66,7 +70,7 @@
             <section>
                 <h2>Urheberrecht</h2>
                 <p>
-                    Die durch den Seitenbetreiber erstellten Inhalte unterliegen dem deutschen Urheberrecht. Bildquellen: Eigene Aufnahmen, Unsplash License, KI-Assets. Externe Links wurden zum Zeitpunkt der Verlinkung auf Rechtsverstöße geprüft.
+                    Die durch den Seitenbetreiber erstellten Inhalte unterliegen dem deutschen Urheberrecht. Bildquellen: eigene Aufnahmen und Grafiken. Externe Links wurden zum Zeitpunkt der Verlinkung auf Rechtsverstöße geprüft.
                 </p>
             </section>
         </div>
