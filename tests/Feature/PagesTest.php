@@ -1,21 +1,30 @@
 <?php
 
+use App\Pricing;
 use Illuminate\Support\Facades\Blade;
 
 /*
  * Smoke tests for the static pages: every route renders inside the shared layout with its own
- * <title>, and the SEO meta (description, robots) matches what the former Nuxt site sent.
+ * <title>, and the SEO meta (description, robots) is right. What search engines read beyond that is in SeoTest.
  */
 
 dataset('pages', [
-    'home' => ['/', 'VelWebSolutions | Digitale Lösungen für den Mittelstand', 'Software nach&nbsp;Maß für Ihren&nbsp;Betrieb'],
-    'leistungen' => ['/leistungen', 'Leistungen | VelWebSolutions', 'ERP-Systeme'],
-    'preise' => ['/preise', 'Preise und Ablauf | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
-    'ueber-mich' => ['/ueber-mich', 'Über mich | VelWebSolutions', 'Geschäftskritische Systeme'],
-    'faq' => ['/faq', 'FAQ | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
-    'kontakt' => ['/kontakt', 'Kontakt | VelWebSolutions', 'Ihre Anfrage'],
+    'home' => ['/', 'Individuelle Software, Websites und Apps | VelWebSolutions', 'Software nach&nbsp;Maß für Handwerk und Mittelstand'],
+    'leistungen' => ['/leistungen', 'Softwareentwicklung, Websites und Apps | VelWebSolutions', 'ERP-Software nach Maß'],
+    'preise' => ['/preise', 'Preise für Software, Websites und Apps | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
+    'ueber-mich' => ['/ueber-mich', 'Tobias Kubina, Laravel-Entwickler | VelWebSolutions', 'Geschäftskritische Systeme'],
+    'faq' => ['/faq', 'Fragen zu Website- und Softwarekosten | VelWebSolutions', 'Gehört die Website nach dem Launch mir?'],
+    'kontakt' => ['/kontakt', 'Kostenloses Erstgespräch anfragen | VelWebSolutions', 'Ihre Anfrage'],
     'impressum' => ['/impressum', 'Impressum | VelWebSolutions', 'DE459259380'],
     'datenschutz' => ['/datenschutz', 'Datenschutz &amp; Compliance | VelWebSolutions', 'Drittanbieter & Hosting'],
+    'erp' => ['/erp-software', 'ERP-Software für Handwerk und kleine Unternehmen | VelWebSolutions', 'Was Ihr ERP-System übernehmen kann'],
+    'crm' => ['/crm-software', 'CRM-Software für Handwerker und Mittelstand | VelWebSolutions', 'Wenn Anfragen liegen bleiben'],
+    'websites' => ['/website-erstellen-lassen', 'Website erstellen lassen: Preise und Dauer | VelWebSolutions', 'Preise und Dauer'],
+    'app' => ['/app-entwickeln-lassen', 'App entwickeln lassen für iOS und Android | VelWebSolutions', 'Was Ihre App übernehmen kann'],
+    'krefeld' => ['/webdesign-krefeld', 'Webdesign und Softwareentwicklung in Krefeld | VelWebSolutions', 'Ihr Entwickler aus Krefeld statt Agentur'],
+    'ratgeber' => ['/ratgeber', 'Ratgeber zu Websites und Software | VelWebSolutions', 'Individualsoftware oder Standardsoftware?'],
+    'website-kosten' => ['/ratgeber/was-kostet-eine-website', 'Was kostet eine Website 2027? | VelWebSolutions', 'So vergleichen Sie Website-Angebote'],
+    'individualsoftware' => ['/ratgeber/individualsoftware-oder-standardsoftware', 'Individualsoftware vs. Standardsoftware | VelWebSolutions', 'Wann sich Individualsoftware lohnt'],
 ]);
 
 it('renders the page inside the shared layout', function (string $uri, string $title, string $content) {
@@ -29,7 +38,7 @@ it('renders the page inside the shared layout', function (string $uri, string $t
 // The site sets no cookies of its own (privacy policy, section 04), so it needs no cookie banner.
 it('does not set any cookies', function (string $uri) {
     expect($this->get($uri)->headers->getCookies())->toBeEmpty();
-})->with(['/', '/kontakt', '/datenschutz']);
+})->with(['/', '/kontakt', '/datenschutz', '/erp-software', '/ratgeber/was-kostet-eine-website']);
 
 // Pages are the same for every visitor, so the Laravel Cloud edge (Cloudflare) may serve them from its cache
 // instead of waking the hibernating app for every crawler hit.
@@ -40,7 +49,7 @@ it('lets the edge cache the pages', function (string $uri) {
         ->toContain('public')
         ->toContain('s-maxage=3600')
         ->toContain('max-age=300');
-})->with(['/', '/leistungen', '/preise', '/datenschutz']);
+})->with(['/', '/leistungen', '/preise', '/datenschutz', '/erp-software', '/crm-software', '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/ratgeber/was-kostet-eine-website']);
 
 // The contact page carries a fresh timestamp for the spam check, so no cache may serve an old copy.
 it('keeps the contact page out of every cache', function () {
@@ -113,10 +122,14 @@ it('has no broken internal links or anchors', function (string $uri) {
             expect($pages[$path])->toContain('id="'.$anchor.'"');
         }
     }
-})->with(['/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/impressum', '/datenschutz']);
+})->with([
+    '/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/impressum', '/datenschutz', '/erp-software',
+    '/crm-software', '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/ratgeber', '/ratgeber/was-kostet-eine-website',
+    '/ratgeber/individualsoftware-oder-standardsoftware',
+]);
 
 it('falls back to the default description', function () {
-    $description = 'Individuelle ERP- und CRM-Systeme, Websites und Portale für Handwerk, Handel und Mittelstand. Tobias Kubina, Krefeld.';
+    $description = 'Individuelle Software für Handwerk, Handel und Mittelstand: ERP, CRM, Websites, Shops und Apps. 100 % remote aus Krefeld, '.Pricing::euro(125).' netto pro Stunde.';
 
     $this->get('/')
         ->assertSee('<meta name="description" content="'.$description.'">', false)
@@ -125,8 +138,8 @@ it('falls back to the default description', function () {
 
 it('uses page specific descriptions and titles for search results and link previews', function () {
     $this->get('/faq')
-        ->assertSee('<meta name="description" content="Antworten zu Preisen, Ablauf, Technik und Support von VelWebSolutions.">', false)
-        ->assertSee('<meta property="og:title" content="FAQ | VelWebSolutions">', false);
+        ->assertSee('<meta name="description" content="Was kostet eine Website oder Software, wie lange dauert ein Projekt, wem gehört der Code? Antworten zu Preisen, Ablauf, Technik und Support.">', false)
+        ->assertSee('<meta property="og:title" content="Fragen zu Website- und Softwarekosten | VelWebSolutions">', false);
 });
 
 it('keeps legal pages out of the search index', function (string $uri) {
@@ -142,20 +155,30 @@ it('marks the active main navigation link', function () {
     $this->get('/')->assertDontSee('aria-current="page"', false);
 });
 
-it('links every page from the desktop navigation, the mobile menu and the footer', function () {
+it('links every page from the header, the mobile menu and the footer', function () {
     $html = $this->get('/')->getContent();
     preg_match('#<nav[^>]*aria-label="Hauptnavigation".*?</nav>#s', $html, $desktop);
+    preg_match('#<nav aria-label="Leistungen".*?</nav>#s', $html, $solutions);
     preg_match('#<nav aria-label="Mobile Navigation".*?</nav>#s', $html, $mobile);
     preg_match('#<footer.*?</footer>#s', $html, $footer);
 
-    foreach (['/leistungen', '/preise', '/ueber-mich', '/faq'] as $path) {
-        expect($desktop[0])->toContain('href="'.$path.'"');
-        expect($mobile[0])->toContain('href="'.$path.'"');
-        expect($footer[0])->toContain('href="'.$path.'"');
+    $solutionPaths = ['/erp-software', '/crm-software', '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/leistungen'];
+    $navigationPaths = ['/preise', '/ratgeber', '/ueber-mich', '/faq'];
+
+    foreach ($solutionPaths as $path) {
+        expect($solutions[0])->toContain('href="'.$path.'"')
+            ->and($mobile[0])->toContain('href="'.$path.'"')
+            ->and($footer[0])->toContain('href="'.$path.'"');
     }
 
-    expect($footer[0])->toContain('href="/kontakt"')->toContain('href="/impressum"')->toContain('href="/datenschutz"');
-    expect($html)->toContain('popovertarget="mobile-menu"')->toContain('id="mobile-menu" popover');
+    foreach ($navigationPaths as $path) {
+        expect($desktop[0])->toContain('href="'.$path.'"')->and($mobile[0])->toContain('href="'.$path.'"');
+    }
+
+    expect($desktop[0])->toContain('popovertarget="solutions-menu"')
+        ->and($footer[0])->toContain('href="/kontakt"')->toContain('href="/impressum"')->toContain('href="/datenschutz"')
+        ->and($html)->toContain('id="solutions-menu" popover')
+        ->toContain('popovertarget="mobile-menu"')->toContain('id="mobile-menu" popover');
 });
 
 it('names the current page in exactly one breadcrumb', function (string $uri, string $crumb) {
@@ -171,7 +194,29 @@ it('names the current page in exactly one breadcrumb', function (string $uri, st
     ['/kontakt', 'Kontakt'],
     ['/impressum', 'Impressum'],
     ['/datenschutz', 'Datenschutz'],
+    ['/erp-software', 'ERP-Software'],
+    ['/crm-software', 'CRM-Software'],
+    ['/website-erstellen-lassen', 'Website erstellen lassen'],
+    ['/app-entwickeln-lassen', 'App entwickeln lassen'],
+    ['/webdesign-krefeld', 'Webdesign Krefeld'],
+    ['/ratgeber', 'Ratgeber'],
+    ['/ratgeber/was-kostet-eine-website', 'Website-Kosten'],
+    ['/ratgeber/individualsoftware-oder-standardsoftware', 'Individualsoftware'],
 ]);
+
+it('shows Mildcrowd as the own project, with the way into its test', function (string $uri) {
+    $this->get($uri)
+        ->assertSee('href="'.config('company.mildcrowd.join').'"', false)
+        ->assertSee('Beispielansicht mit erfundenen Beiträgen.');
+})->with(['/', '/ueber-mich', '/app-entwickeln-lassen']);
+
+// The packages are website packages, so the app page must not match an app budget with one of them.
+it('calculates an app budget without naming a website package', function () {
+    $this->get('/app-entwickeln-lassen')
+        ->assertSee('id="rechner"', false)
+        ->assertDontSee('Das entspricht dem Paket');
+    $this->get('/preise')->assertSee('Das entspricht dem Paket');
+});
 
 it('renders every answer as a native exclusive accordion', function () {
     $html = $this->get('/faq')->getContent();

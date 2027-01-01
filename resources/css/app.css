@@ -212,7 +212,7 @@
 
         /* Two columns from here on: the headline follows the width of its column. */
         @media (min-width: 64rem) {
-            font-size: clamp(3rem, -0.2rem + 5vw, 4.25rem);
+            font-size: clamp(3rem, 0.5rem + 3.75vw, 3.5rem);
         }
     }
 
@@ -222,6 +222,11 @@
         letter-spacing: -0.03em;
         line-height: 1.06;
         hyphens: manual;
+    }
+
+    /* Beside a large picture the headline has half the width. */
+    .h-page.h-page-showcase {
+        font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem);
     }
 
     .h-section {
@@ -427,6 +432,88 @@
             &::after {
                 opacity: 1;
             }
+        }
+    }
+
+    .solutions-toggle {
+        gap: 0.25rem;
+
+        &[data-current] {
+            color: var(--text);
+            font-weight: 700;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
+
+    .site-header:has(~ .solutions-menu:popover-open) .solutions-toggle {
+        color: var(--text);
+
+        > svg {
+            rotate: 180deg;
+        }
+    }
+
+    /* All solutions, full width below the header (large screens). */
+    .solutions-menu {
+        position: fixed;
+        inset: calc(4.5rem + 1px + env(safe-area-inset-top)) 0 auto 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 5rem);
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        border: 0;
+        border-bottom: 1px solid var(--line-strong);
+        background: var(--canvas);
+        color: var(--text);
+        box-shadow: 0 32px 48px -32px rgb(5 8 26 / 0.45);
+
+        @media (width < 64rem) {
+            display: none !important;
+        }
+    }
+
+    .solution-link {
+        display: block;
+        height: 100%;
+        padding: 1rem;
+        border: 1.5px solid transparent;
+        border-radius: 0.75rem;
+
+        &:hover {
+            background: var(--subtle);
+        }
+
+        &[aria-current='page'] {
+            border-color: var(--line-strong);
+            background: var(--subtle);
+        }
+    }
+
+    /* Browsers without the Popover API get the link to the overview instead of the panel. */
+    @supports not selector(:popover-open) {
+        .solutions-menu {
+            display: none;
+        }
+    }
+
+    .menu-tile {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        min-height: 3.375rem;
+        padding: 0.5rem 0.875rem;
+        border-radius: 0.75rem;
+        background: var(--subtle);
+        font-weight: 700;
+        line-height: 1.25;
+
+        &[aria-current='page'] {
+            color: var(--accent-text);
         }
     }
 
@@ -851,6 +938,278 @@
         }
     }
 
+    /* The tape measure as a drawing on a guide card. */
+    .motif-tape {
+        position: relative;
+        height: 3rem;
+        border-radius: 0.375rem;
+        background:
+            repeating-linear-gradient(90deg, #7a5a00 0 2px, transparent 2px 2.5rem) 0.75rem 0 / 100% 55% no-repeat,
+            repeating-linear-gradient(90deg, #a67c00 0 1px, transparent 1px 0.5rem) 0.75rem 0 / 100% 30% no-repeat,
+            #ffc736;
+
+        /* The marker where a project's hours end. */
+        span {
+            position: absolute;
+            inset: -0.5rem auto -0.5rem 62%;
+            width: 3px;
+            border-radius: 2px;
+            background: #2f47e8;
+        }
+    }
+
+    /* The photo as a round portrait: the picture is square, so it is enlarged and moved to show the face. */
+    .avatar {
+        display: block;
+        flex-shrink: 0;
+        width: 4.5rem;
+        height: 4.5rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #05060c;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-6%, 24%) scale(1.6);
+        }
+    }
+
+    /* One choice out of a few, as pills that are easy to tap (the subject in the short enquiry form). */
+    .choice {
+        position: relative;
+        display: inline-flex;
+
+        > input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        > span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding-inline: 1rem;
+            border: 1.5px solid var(--line-strong);
+            border-radius: 999px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+        }
+
+        > input:checked + span {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: inset 0 0 0 1px var(--accent);
+        }
+
+        > input:focus-visible + span {
+            outline: 3px solid var(--accent-text);
+            outline-offset: 2px;
+        }
+
+        > input[aria-invalid='true'] + span {
+            border-color: var(--danger);
+        }
+    }
+
+    /* Sliders of the calculator for work by hand: a thick track and a thumb that a finger can grab. */
+    .slider {
+        width: 100%;
+        height: 2.75rem;
+        margin: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        cursor: pointer;
+
+        &::-webkit-slider-runnable-track {
+            height: 0.625rem;
+            border-radius: 999px;
+            background: #ffe9ad;
+        }
+
+        &::-moz-range-track {
+            height: 0.625rem;
+            border-radius: 999px;
+            background: #ffe9ad;
+        }
+
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 1.75rem;
+            height: 1.75rem;
+            margin-top: -0.5625rem;
+            border: 4px solid #fff;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 4px 12px rgb(10 14 50 / 0.35);
+        }
+
+        &::-moz-range-thumb {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 4px solid #fff;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 4px 12px rgb(10 14 50 / 0.35);
+        }
+    }
+
+    /* On phones: the enquiry button in reach of the thumb; cta-bar.js shows and hides it. */
+    .cta-bar {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 30;
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.75rem max(1.25rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+        border-top: 1px solid var(--line);
+        background: var(--canvas);
+        box-shadow: 0 -12px 24px -18px rgb(5 8 26 / 0.5);
+        visibility: hidden;
+        translate: 0 100%;
+        transition:
+            translate 0.25s ease-out,
+            visibility 0.25s;
+
+        &[data-show] {
+            visibility: visible;
+            translate: 0 0;
+        }
+    }
+
+    /* Guides: a comfortable column of text. */
+    .article {
+        max-width: 44rem;
+
+        h2 {
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.022em;
+        }
+
+        h3 {
+            margin-top: 1.75rem;
+            margin-bottom: 0.375rem;
+            font-size: 1.1875rem;
+        }
+
+        p + p,
+        p + ul,
+        p + ol,
+        ul + p,
+        ol + p,
+        table + p {
+            margin-top: 1rem;
+        }
+
+        ul:not([class]),
+        ol:not([class]) {
+            margin-top: 0.75rem;
+            padding-left: 1.25rem;
+
+            li + li {
+                margin-top: 0.625rem;
+            }
+        }
+
+        ul:not([class]) {
+            list-style: disc;
+        }
+
+        ol:not([class]) {
+            list-style: decimal;
+        }
+
+        li::marker {
+            color: var(--accent-text);
+            font-weight: 700;
+        }
+
+        > :first-child {
+            margin-top: 0;
+        }
+    }
+
+    /* The short answer at the top of a guide. */
+    .answer {
+        padding: 1.25rem 1.5rem;
+        border-top: 4px solid #ffc736;
+        border-radius: 0 0 0.75rem 0.75rem;
+        background: var(--subtle);
+        font-size: 1.125rem;
+    }
+
+    /* Tables of prices and comparisons; on phones every row becomes a small card. */
+    .price-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+
+        th,
+        td {
+            padding: 0.75rem 0.75rem 0.75rem 0;
+            border-bottom: 1px solid var(--line-strong);
+            vertical-align: top;
+        }
+
+        thead th {
+            font-size: 0.9375rem;
+            color: var(--soft);
+        }
+
+        @media (width < 40rem) {
+            display: block;
+
+            thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
+
+            tbody,
+            tr,
+            th,
+            td {
+                display: block;
+            }
+
+            tr {
+                padding-block: 0.875rem;
+                border-bottom: 1px solid var(--line-strong);
+            }
+
+            th,
+            td {
+                padding: 0;
+                border: 0;
+            }
+
+            td {
+                margin-top: 0.5rem;
+
+                &::before {
+                    content: attr(data-label);
+                    display: block;
+                    font-size: 0.875rem;
+                    font-weight: 700;
+                    color: var(--soft);
+                }
+            }
+        }
+    }
+
     /* Long legal texts */
     .legal {
         max-width: 46rem;
@@ -946,6 +1305,7 @@
     .site-header,
     footer,
     .mobile-menu,
+    .cta-bar,
     .no-print {
         display: none !important;
     }
@@ -970,6 +1330,41 @@
         line-height: 1.5;
     }
 
+    /* The example screen of Mildcrowd, my own product, keeps that app's colours. */
+    .mild {
+        --mild-card: #ffffff;
+        --mild-soft: #545a78;
+        --mild-current: #5560e0;
+
+        background: #f4f5fa;
+        color: #171a2e;
+        line-height: 1.5;
+    }
+
+    .mild-card {
+        background: var(--mild-card);
+        box-shadow: 0 1px 2px rgb(23 26 46 / 0.12);
+    }
+
+    .mild-soft {
+        color: var(--mild-soft);
+    }
+
+    .mild-current {
+        background: var(--mild-current);
+        color: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .mild {
+            --mild-card: #1f2340;
+            --mild-soft: #aeb3d2;
+
+            background: #14162a;
+            color: #eef0fb;
+        }
+    }
+
     .mock-soft {
         color: var(--mock-soft);
     }
@@ -985,6 +1380,11 @@
 
     .mock-field {
         color: var(--mock-soft);
+    }
+
+    .mock-card {
+        background: var(--mock-bg);
+        box-shadow: 0 1px 2px rgb(14 19 51 / 0.14);
     }
 
     .mock-current {

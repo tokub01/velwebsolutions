@@ -13,6 +13,7 @@
     title="Datenschutz & Compliance | VelWebSolutions"
     description="DSGVO Dokumentation der Web-Infrastruktur: Laravel, Laravel Cloud, Cloudflare und Resend."
     robots="noindex, follow"
+    :bar="false"
 >
     <x-page-intro crumb="Datenschutz" heading="Datenschutz">
         <p class="lead">Umfassende Dokumentation der Datenverarbeitungsprozesse und Infrastruktur-Logik.</p>
@@ -52,7 +53,7 @@
                         Diese Website wurde mit dem PHP-Framework <strong>Laravel</strong> entwickelt. Die Seiten werden serverseitig erzeugt, interaktive Elemente (Navigation, FAQ, Kontaktformular) laufen im Browser mit <strong>Alpine.js</strong> und etwas eigenem JavaScript. Das Design-System basiert auf <strong>Tailwind CSS</strong>. Die Website setzt keine eigenen Cookies und bindet keine Skripte von Drittanbietern ein; welche Cookies unser Netzwerkdienstleister setzt, steht in <a href="#abschnitt-04">Abschnitt 04</a>.
                     </p>
                     <p>
-                        Im Sinne der maximalen Transparenz („Open Source“) ist die Code-Basis dieser Website öffentlich einsehbar. Dies unterstreicht den Anspruch an eine saubere Architektur und die Einhaltung technischer Standards.
+                        Im Sinne der Transparenz ist der Quellcode dieser Website öffentlich auf GitHub einsehbar.
                     </p>
                     <a href="https://github.com/tokub01/velwebsolutions" target="_blank" rel="noopener" class="btn btn-secondary mt-5">
                         <x-icon name="github" class="size-5" /> View Source on GitHub
@@ -122,7 +123,7 @@
                     <h2><span class="text-soft">06</span> Stand</h2>
 
                     <h3>06.1 Änderungen</h3>
-                    <p>Diese Datenschutzerklärung hat den Stand Dezember 2026. Wir passen sie an, bevor wir Daten für einen neuen Zweck verarbeiten oder einen neuen Dienstleister einsetzen.</p>
+                    <p>Diese Datenschutzerklärung hat den Stand Januar 2027. Wir passen sie an, bevor wir Daten für einen neuen Zweck verarbeiten oder einen neuen Dienstleister einsetzen.</p>
                 </section>
             </div>
         </div>

@@ -11,6 +11,8 @@ $hourlyRate = 125;
 return [
 
     'name' => 'VelWebSolutions',
+    // The one address search engines should index; the same pages also answer on other host names.
+    'url' => 'https://velwebsolutions.de',
     'owner' => 'Tobias Kubina',
     'degree' => 'B.Sc. Informatik',
     'role' => 'Senior Software Engineer',
@@ -23,6 +25,9 @@ return [
     'phone_link' => '+4917632544620',
     'linkedin' => 'https://www.linkedin.com/in/tobias-kubina-9683a6199',
     'audience' => 'Handwerk, Handel und Mittelstand',
+
+    // My own product; the site links to it.
+    'mildcrowd' => ['url' => 'https://mildcrowd.com', 'join' => 'https://mildcrowd.com/#mitmachen'],
 
     'response_time' => 'in der Regel innerhalb von 24 Stunden',
 
@@ -42,11 +47,24 @@ return [
         ['title' => 'Erstgespräch und Bedarfsanalyse', 'text' => 'Kostenlos: Wir klären Ziele und Umfang.'],
         ['title' => 'Verbindliches Angebot und Zeitplan', 'text' => 'Mit passendem Stundenkontingent und allen Kosten. Das Projekt startet nach 100 % Vorkasse.'],
         ['title' => 'Design (UI/UX)', 'text' => 'Ich entwerfe Oberfläche und Bedienung.'],
-        ['title' => 'Entwicklung', 'text' => 'Umsetzung mit Laravel und Vue.js.'],
+        ['title' => 'Entwicklung', 'text' => 'Umsetzung mit Laravel.'],
         ['title' => 'Qualitätssicherung', 'text' => 'Testen und Fehler beheben.'],
         ['title' => 'Launch und Dokumentation', 'text' => 'Die Anwendung geht online, Sie erhalten die Dokumentation und Zugriff auf das Repository.'],
         ['title' => 'Inkludierter Support-Zeitraum', 'text' => 'Fehlerbehebung, Hilfe beim Hosting und Sicherheitsupdates.'],
     ],
+
+    // What every package contains, shown with the packages.
+    'included' => [
+        'Design der Oberfläche',
+        'Entwicklung',
+        'Qualitätssicherung',
+        'Launch mit Dokumentation und Zugriff auf das Repository',
+        'Support-Zeitraum nach dem Launch',
+        'Alle Nutzungsrechte nach vollständiger Bezahlung',
+    ],
+
+    // What a visitor can ask about in the short enquiry form; the choice becomes the subject of the e-mail.
+    'topics' => ['ERP-System', 'CRM-System', 'Website oder Shop', 'App für iOS und Android', 'Etwas anderes'],
 
     'support' => [
         'Fehlerbehebung (Bugfixes)',

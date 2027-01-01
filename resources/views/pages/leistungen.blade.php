@@ -5,7 +5,9 @@
         [
             'id' => 'erp',
             'picture' => 'erp',
-            'title' => 'ERP-Systeme',
+            'page' => ['/erp-software', 'Mehr zu ERP-Software'],
+            'title' => 'ERP-Software',
+            'heading' => 'ERP-Software nach Maß',
             'subline' => 'Enterprise Resource Planning',
             'description' => 'Ich überführe Ihre gewachsenen, oft analogen Prozesse in eine digitale Architektur, die mitwächst.',
             'points' => [
@@ -18,7 +20,9 @@
         [
             'id' => 'crm',
             'picture' => 'crm',
-            'title' => 'CRM-Systeme',
+            'page' => ['/crm-software', 'Mehr zur CRM-Software'],
+            'title' => 'CRM-Software',
+            'heading' => 'CRM-Software nach Maß',
             'subline' => 'Customer Relationship Management',
             'description' => 'Keine reine Kundendatenbank, sondern ein Werkzeug für mehr Umsatz, mit automatisierten Abläufen und tiefen Integrationen.',
             'points' => [
@@ -31,7 +35,9 @@
         [
             'id' => 'websites',
             'picture' => 'web',
+            'page' => ['/website-erstellen-lassen', 'Website erstellen lassen'],
             'title' => 'Websites, Shops und Portale',
+            'heading' => 'Websites, Shops und Portale',
             'subline' => null,
             'description' => 'Maßgeschneidert mit Laravel entwickelt: schneller und mit weniger Angriffsfläche als ein überladenes Standard-CMS.',
             'points' => [
@@ -39,6 +45,21 @@
                 'Shops und Kundenportale',
                 'Datenschutz von Anfang an mitgeplant',
                 'Optimiert für Core Web Vitals und Suchmaschinen',
+            ],
+        ],
+        [
+            'id' => 'apps',
+            'picture' => 'app',
+            'page' => ['/app-entwickeln-lassen', 'App entwickeln lassen'],
+            'title' => 'Apps für iOS und Android',
+            'heading' => 'Apps für iOS und Android',
+            'subline' => null,
+            'description' => 'Native Apps für Ihr Team oder Ihre Kunden, dazu die Oberfläche am PC, mit Backend in Laravel und verbunden mit Ihrer Software.',
+            'points' => [
+                'iPhone mit Swift, Android mit Kotlin, dazu der PC',
+                'Fotos, Unterschriften und Benachrichtigungen',
+                'Anbindung an ERP, CRM und Schnittstellen',
+                'Auf Wunsch Veröffentlichung im App Store und bei Google Play',
             ],
         ],
     ];
@@ -49,19 +70,23 @@
         ['title' => 'Skalierbarkeit', 'text' => 'Die Architektur hält Lastspitzen stand und lässt sich modular erweitern, ohne das Fundament zu sprengen.'],
         ['title' => 'Direkte Zusammenarbeit', 'text' => 'Kein Outsourcing. Software „Made in Krefeld“, von der Person, mit der Sie sprechen.'],
         ['title' => 'Praxiserfahrung', 'text' => 'Mitarbeit an Projekten mit großen Nutzerzahlen in produktiven Umgebungen mit hoher Last.'],
-        ['title' => 'Full Stack', 'text' => 'Backend mit PHP und Laravel, Oberflächen mit Vue.js: alles aus einer Hand.'],
+        ['title' => 'Full Stack', 'text' => 'Web und Server mit Laravel, Apps in Swift und Kotlin: alles aus einer Hand.'],
     ];
 
     $stack = [
         ['name' => 'Laravel', 'area' => 'Backend', 'text' => 'Das Rückgrat für komplexe Logik: skalierbar, sicher und mit Fokus auf Clean Architecture.'],
-        ['name' => 'Vue.js', 'area' => 'Frontend', 'text' => 'Reaktive Oberflächen mit der Composition API, bei Bedarf mit Nuxt.'],
+        ['name' => 'Vue.js', 'area' => 'Frontend', 'text' => 'Reaktive Oberflächen mit der Composition API, mit Inertia.js direkt in Laravel eingebunden.'],
+        ['name' => 'Swift', 'area' => 'iPhone', 'text' => 'Native Apps für iOS mit SwiftUI.'],
+        ['name' => 'Kotlin', 'area' => 'Android', 'text' => 'Native Apps für Android mit Jetpack Compose.'],
         ['name' => 'Tailwind CSS', 'area' => 'Design', 'text' => 'Responsive Layouts und schlanke Stylesheets für schnelle Ladezeiten.'],
         ['name' => 'PostgreSQL', 'area' => 'Datenbank', 'text' => 'Datenintegrität und Performance für anspruchsvolle Anwendungen.'],
         ['name' => 'Docker', 'area' => 'Betrieb', 'text' => 'Identische Umgebungen von der Entwicklung bis in die Cloud.'],
         ['name' => 'GitHub Actions', 'area' => 'Qualität', 'text' => 'Automatisierte Tests und Quality Gates vor jedem Release.'],
     ];
 
-    $tools = ['Redis', 'Vite', 'Inertia.js', 'Alpine.js', 'AWS', 'Postman'];
+    $tools = ['Livewire', 'Redis', 'Vite', 'Inertia.js', 'Alpine.js', 'AWS', 'Postman'];
+
+    $heading = "Software\u{00AD}entwicklung, Websites und Apps";
 
     $rules = [
         'Single Responsibility' => 'Jede Komponente hat genau eine Aufgabe.',
@@ -71,13 +96,13 @@
 @endphp
 
 <x-layouts.guest
-    title="Leistungen | VelWebSolutions"
-    description="ERP- und CRM-Systeme, Websites, Shops und Portale, Wartung und Support. Entwickelt mit Laravel und Vue.js."
+    title="Softwareentwicklung, Websites und Apps | VelWebSolutions"
+    description="ERP, CRM, Websites, Shops und Apps für iOS und Android, dazu Wartung: Web und Server mit Laravel, 100 % remote aus Krefeld für ganz Deutschland."
 >
-    <x-page-intro crumb="Leistungen" heading="Leistungen">
+    <x-page-intro crumb="Leistungen" :heading="$heading">
         <p class="lead">
-            Maßgeschneiderte ERP- und CRM-Systeme, Websites und Portale für Unternehmen, die über Standardlösungen
-            hinausgewachsen sind.
+            Softwareentwicklung für Unternehmen, die über Standardlösungen hinausgewachsen sind: ERP- und CRM-Systeme,
+            Websites, Portale und Apps nach Maß.
         </p>
         <nav aria-label="Auf dieser Seite">
             <ul class="flex flex-wrap gap-2">
@@ -97,7 +122,7 @@
                     <x-dynamic-component :component="'illustration.'.$service['picture']" class="mx-auto max-w-md" />
                 </div>
                 <div @class(['lg:order-1' => $loop->even])>
-                    <h2 class="h-section">{{ $service['title'] }}</h2>
+                    <h2 class="h-section">{{ $service['heading'] }}</h2>
                     @if ($service['subline'])
                         <p class="mt-2 text-soft">{{ $service['subline'] }}</p>
                     @endif
@@ -107,6 +132,7 @@
                             <li><x-icon name="check" /><span>{{ $point }}</span></li>
                         @endforeach
                     </ul>
+                    <p class="mt-6"><a href="{{ $service['page'][0] }}" class="more-link">{{ $service['page'][1] }}</a></p>
                 </div>
             </div>
         </section>
@@ -115,7 +141,7 @@
     <section id="support" class="on-night">
         <div class="wrap section grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-                <h2 class="h-section">Wartung und Support</h2>
+                <h2 class="h-section">Wartung und Support für Ihre Software</h2>
                 <p class="lead mt-4">
                     Auch nach dem Launch bleibe ich Ihr Ansprechpartner. Eine Rückmeldung erhalten Sie
                     {{ $company['response_time'] }}, bei kritischen Fehlern reagiere ich umgehend.
@@ -133,7 +159,7 @@
     </section>
 
     <section class="wrap section">
-        <h2 class="h-section">Arbeitsweise</h2>
+        <h2 class="h-section">So entwickle ich Ihre Software</h2>
         <dl class="mt-10 grid gap-x-16 border-t border-line md:grid-cols-2">
             @foreach ($principles as $principle)
                 <div class="border-b border-line py-6">
@@ -146,8 +172,8 @@
 
     <section id="technik" class="border-t border-line bg-subtle">
         <div class="wrap section">
-            <h2 class="h-section">Technik</h2>
-            <p class="lead mt-4">Bewährte, aktuelle Werkzeuge. WordPress-Seiten entwickle ich bewusst nicht.</p>
+            <h2 class="h-section">Technik: Laravel, Swift und Kotlin</h2>
+            <p class="lead mt-4">Web und Server baue ich ausschließlich mit Laravel und den Werkzeugen aus seinem Umfeld, Apps nativ mit Swift und Kotlin. WordPress-Seiten entwickle ich bewusst nicht.</p>
 
             <ul class="mt-10 border-t border-line-strong">
                 @foreach ($stack as $tech)

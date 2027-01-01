@@ -1,5 +1,5 @@
 {{-- Illustration: a business website that takes enquiries. --}}
-<div {{ $attributes->merge(['class' => 'mock mock-line h-60 overflow-hidden rounded-2xl border']) }} aria-hidden="true">
+<div data-nosnippet {{ $attributes->merge(['class' => 'mock mock-line h-60 overflow-hidden rounded-2xl border']) }} aria-hidden="true">
     <div class="mock-side mock-line flex items-center gap-1.5 border-b px-4 py-2.5">
         <span class="size-2.5 rounded-full bg-[#c5cae0]"></span><span class="size-2.5 rounded-full bg-[#c5cae0]"></span><span class="size-2.5 rounded-full bg-[#c5cae0]"></span>
         <span class="mock-soft ml-3 text-xs">ihr-betrieb.de</span>

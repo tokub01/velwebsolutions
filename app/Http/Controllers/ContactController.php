@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ContactFormRequest;
 use App\Mail\ContactMessage;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
@@ -14,6 +15,13 @@ use Throwable;
  */
 class ContactController extends Controller
 {
+    /** A fresh timestamp for the spam check, for forms on pages that may come from the edge cache. */
+    public function token(): JsonResponse
+    {
+        return response()->json(['started_at' => Crypt::encryptString((string) now()->timestamp)])
+            ->header('X-Robots-Tag', 'noindex');
+    }
+
     public function store(ContactFormRequest $request): JsonResponse
     {
         try {

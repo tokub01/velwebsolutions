@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\Crypt;
  * Contact form, validated on the server instead of the former EmailJS + reCAPTCHA setup in the browser.
  *
  * Spam protection needs no third party and no cookie: a honeypot field that people never see, and an encrypted
- * timestamp from the moment the page was rendered – bots that post faster than a person can type fail. The route
- * additionally limits how often one IP address may send.
+ * timestamp from the moment the page was rendered, or, on cached pages, from the moment the visitor started on the
+ * form – bots that post faster than a person can type fail. The route additionally limits how often one IP address
+ * may send.
  *
  * Tests: php vendor/bin/pest tests/Feature/ContactTest.php
  */

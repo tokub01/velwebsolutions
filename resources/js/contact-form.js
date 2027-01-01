@@ -2,23 +2,53 @@
  * Contact form: posts the fields as JSON to our own server (ContactController), which mails them to our mailbox.
  * No third-party script and no cookie; spam protection (honeypot, encrypted timestamp, rate limit) runs on the server.
  *
- * @param {{ action: string }} config
+ * @param {{ action: string, tokenUrl: string, subject: string, prefill: boolean }} config
  */
 export function contactForm(config) {
+    // The server refuses what arrives within three seconds of the timestamp.
+    const minimumWait = 3500;
+
     return {
-        form: { title: '', name: '', email: '', message: '', website: '' },
+        form: { title: config.subject, name: '', email: '', message: '', website: '' },
         errors: {},
         loading: false,
         sent: false,
         toasts: [],
+        preparing: null,
+        fetchedAt: 0,
 
         /** The price calculator links here with the chosen hours; they become the subject, which can still be changed. */
         init() {
             const hours = Number(new URLSearchParams(window.location.search).get('stunden'));
 
-            if (Number.isInteger(hours) && hours > 0 && hours <= 1000) {
+            if (config.prefill && Number.isInteger(hours) && hours > 0 && hours <= 1000) {
                 this.form.title = `Anfrage über ${hours} Stunden`;
             }
+        },
+
+        /**
+         * Pages from the edge cache carry no timestamp for the spam check, so it is fetched when the visitor starts on
+         * the form. A page that is never cached already has one.
+         */
+        prepare() {
+            if (this.$refs.startedAt.value) {
+                return Promise.resolve();
+            }
+
+            this.preparing ??= fetch(config.tokenUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+                .then((response) => (response.ok ? response.json() : {}))
+                .then((body) => {
+                    if (body.started_at) {
+                        this.$refs.startedAt.value = body.started_at;
+                        this.fetchedAt = Date.now();
+                    }
+                })
+                .catch(() => {})
+                .finally(() => {
+                    this.preparing = null;
+                });
+
+            return this.preparing;
         },
 
         async submit() {
@@ -30,6 +60,15 @@ export function contactForm(config) {
             this.errors = {};
 
             try {
+                await this.prepare();
+
+                // Someone with autofill can be faster than the spam check allows, so wait out the rest.
+                const wait = this.fetchedAt + minimumWait - Date.now();
+
+                if (wait > 0) {
+                    await new Promise((resolve) => setTimeout(resolve, wait));
+                }
+
                 const response = await fetch(config.action, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -39,7 +78,7 @@ export function contactForm(config) {
 
                 if (response.ok) {
                     this.sent = true;
-                    this.form = { title: '', name: '', email: '', message: '', website: '' };
+                    this.form = { title: config.subject, name: '', email: '', message: '', website: '' };
                     this.addToast(body.message, 'success');
                     // The form disappears, so bring the confirmation into view and announce it. The two are swapped with
                     // `hidden`, not x-show: x-show changes the layout a frame later, after the focus would have run.
@@ -53,6 +92,12 @@ export function contactForm(config) {
 
                 if (response.status === 422) {
                     this.errors = body.errors ?? {};
+
+                    // A refused timestamp is not used again; the next try fetches a new one.
+                    if (this.errors.started_at) {
+                        this.$refs.startedAt.value = '';
+                    }
+
                     // WebKit's own focus scrolling leaves the label under the sticky header, scrollIntoView does not.
                     this.$nextTick(() => {
                         const field = this.$root.querySelector('[aria-invalid="true"]');

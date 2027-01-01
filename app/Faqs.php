@@ -57,7 +57,7 @@ class Faqs
             'kosten' => [
                 'category' => 'preise',
                 'question' => 'Welche Kosten fallen für eine professionelle Website an?',
-                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP- und CRM-Systeme kalkuliere ich individuell nach dem kostenlosen Erstgespräch.",
+                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP-Systeme, CRM-Systeme und Apps kalkuliere ich individuell nach dem kostenlosen Erstgespräch.",
                 'links' => ['/kontakt' => 'Angebot anfragen'],
             ],
             'versteckte-kosten' => [
@@ -78,11 +78,29 @@ class Faqs
                 'answer' => "Das hängt vom Umfang ab:\n{$durationList}",
                 'links' => [],
             ],
+            'remote' => [
+                'category' => 'prozess',
+                'question' => 'Arbeiten Sie vor Ort oder remote?',
+                'answer' => "100\u{00A0}% remote. Wir stimmen uns online ab, Termine vor Ort sind nicht nötig. Mein Sitz ist in {$company['town']}, ich arbeite für Betriebe in ganz Deutschland.",
+                'links' => ['/kontakt' => 'Erstgespräch anfragen'],
+            ],
             'technologien' => [
                 'category' => 'technik',
                 'question' => 'Welche Technologien setzen Sie ein?',
-                'answer' => 'Im Kern Laravel (PHP) im Backend und Vue.js, bei Bedarf mit Nuxt, im Frontend. Dazu kommen PostgreSQL, Tailwind CSS, Docker und GitHub Actions. WordPress-Seiten entwickle ich bewusst nicht.',
+                'answer' => 'Web und Server baue ich ausschließlich mit Laravel (PHP) und Werkzeugen aus seinem Umfeld wie Livewire, Vue.js, Inertia.js und Alpine.js, dazu PostgreSQL, Tailwind CSS, Docker und GitHub Actions. Apps für iOS und Android entstehen nativ in Swift und Kotlin. WordPress-Seiten entwickle ich bewusst nicht.',
                 'links' => ['/leistungen#technik' => 'Technik ansehen'],
+            ],
+            'apps' => [
+                'category' => 'technik',
+                'question' => 'Entwickeln Sie auch Apps?',
+                'answer' => 'Ja, nativ für iOS und Android, dazu die Oberfläche am PC. Konten, Daten und Schnittstellen laufen in einem Backend mit Laravel. Ein eigenes Beispiel ist Mildcrowd, mein soziales Netzwerk, für das ich gerade Tester suche.',
+                'links' => ['/app-entwickeln-lassen' => 'App entwickeln lassen'],
+            ],
+            'ki' => [
+                'category' => 'technik',
+                'question' => 'Arbeiten Sie mit KI?',
+                'answer' => 'Ja. Beim Entwickeln und beim Schreiben nutze ich KI-Werkzeuge, unter anderem Claude. Die Verantwortung für das Ergebnis liegt bei mir.',
+                'links' => [],
             ],
             'dsgvo' => [
                 'category' => 'technik',
@@ -93,7 +111,7 @@ class Faqs
             'wordpress' => [
                 'category' => 'technik',
                 'question' => 'Warum setzen Sie keine Standard-CMS wie WordPress ein?',
-                'answer' => 'Standard-Systeme sind oft überladen, langsam und wartungsintensiv. Maßgeschneiderte Laravel-Lösungen bieten genau die Funktionen, die Sie brauchen, sind deutlich performanter (Core Web Vitals) und bieten Angreifern weniger Angriffsfläche.',
+                'answer' => 'Standard-Systeme bringen oft vieles mit, was Sie nicht brauchen, und ihre Erweiterungen müssen laufend gepflegt werden. Eine maßgeschneiderte Laravel-Lösung enthält nur die Funktionen, die Sie brauchen. Das hält sie schlank und verringert die Angriffsfläche.',
                 'links' => [],
             ],
             'support' => [
