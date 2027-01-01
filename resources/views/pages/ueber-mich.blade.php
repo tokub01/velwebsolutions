@@ -35,9 +35,9 @@
             Enterprise-Umfeld konzipiere ich für den Mittelstand digitale Schaltzentralen.
         </p>
         <p class="max-w-2xl">
-            Was ich für Betriebe baue: <a href="/erp-software" class="link">ERP-Software</a>,
-            <a href="/crm-software" class="link">CRM-Software</a>, <a href="/website-erstellen-lassen" class="link">Websites</a> und
-            <a href="/app-entwickeln-lassen" class="link">Apps für iOS und Android</a>.
+            Was ich für Betriebe baue: <a href="/website-erstellen-lassen" class="link">Websites</a> und Webanwendungen, dazu
+            <a href="/erp-software" class="link">ERP-Software</a>, <a href="/crm-software" class="link">CRM-Software</a> und
+            <a href="/app-entwickeln-lassen" class="link">Apps für iOS und Android</a>, die Schritt für Schritt wachsen.
         </p>
 
         <x-slot:aside>

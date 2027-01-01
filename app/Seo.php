@@ -14,7 +14,7 @@ class Seo
      * the middle square, very small, so that square holds just the mark or portrait and a short label.
      */
     private const SHARE_IMAGES = [
-        '/' => ['og-image', 'Software nach Maß für Handwerk und Mittelstand. ERP, CRM, Websites und Apps.'],
+        '/' => ['og-image', 'Websites und Software für Handwerk und Mittelstand.'],
         '/erp-software' => ['og-erp', 'ERP-Software nach Maß. Angebote, Aufträge und Rechnungen in einem System.'],
         '/crm-software' => ['og-crm', 'CRM-Software nach Maß. Anfragen, Angebote und Zahlungen an einem Ort.'],
         '/website-erstellen-lassen' => ['og-website', 'Website erstellen lassen. Nach Maß, ohne WordPress.'],
@@ -91,7 +91,7 @@ class Seo
                 'addressCountry' => 'DE',
             ],
             'areaServed' => [$company['town'], 'Deutschland'],
-            'knowsAbout' => ['ERP-Software', 'CRM-Software', 'Webdesign', 'Websites', 'App-Entwicklung für iOS und Android', 'Individualsoftware', 'Laravel', 'Swift', 'Kotlin'],
+            'knowsAbout' => ['Websites', 'Webdesign', 'Webanwendungen', 'ERP-Software', 'CRM-Software', 'App-Entwicklung für iOS und Android', 'Individualsoftware', 'Laravel', 'Swift', 'Kotlin'],
             'sameAs' => [$company['linkedin']],
         ];
     }

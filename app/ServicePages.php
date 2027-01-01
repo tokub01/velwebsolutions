@@ -15,7 +15,8 @@ class ServicePages
      *     lead: string, picture: string, icon: string, teaser: string, topic: string, problemsHeading: string,
      *     problems: array<string, string>, partsHeading: string, parts: array<string, string>,
      *     standardHeading: string, standard: list<string>, custom: list<string>, faqs: array<string, string>,
-     *     compareHeading: string, faqHeading: string, savings: bool, calculator: bool, packages: bool
+     *     compareHeading: string, faqHeading: string, savings: bool, calculator: bool, packages: bool,
+     *     stages: array{lead: string, steps: array<string, string>}|null
      * }>
      */
     public static function all(): array
@@ -30,9 +31,61 @@ class ServicePages
             $company['packages'],
         ));
 
-        $individualPrice = "ERP- und CRM-Systeme kalkuliere ich individuell nach dem kostenlosen Erstgespräch. Die Stunde kostet {$rate} netto ({$gross} brutto). Vor dem Start erhalten Sie ein verbindliches Angebot mit Stundenkontingent und Zeitplan.";
+        $individualPrice = "ERP- und CRM-Systeme kalkuliere ich individuell nach dem kostenlosen Erstgespräch. Die Stunde kostet {$rate} netto ({$gross} brutto). Vor dem Start erhalten Sie ein verbindliches Angebot mit Stundenkontingent und Zeitplan. Umgesetzt wird Schritt für Schritt, Baustein für Baustein.";
 
         return [
+            'websites' => [
+                'path' => '/website-erstellen-lassen',
+                'label' => 'Website erstellen lassen',
+                'icon' => 'laptop',
+                'teaser' => 'Websites, Shops und Kundenportale ohne WordPress',
+                'title' => 'Website erstellen lassen: Preise und Dauer | VelWebSolutions',
+                'description' => "Website erstellen lassen ab {$lowest} netto: nach Maß mit Laravel, ohne WordPress, ohne monatliche Lizenzgebühren. Erstgespräch kostenlos.",
+                'crumb' => 'Website erstellen lassen',
+                'heading' => 'Website erstellen lassen für Handwerk und Mittelstand',
+                'lead' => 'Schnelle Websites und Shops, ohne WordPress und ohne monatliche Lizenzgebühren. Sie sprechen direkt mit dem Entwickler und erhalten vor dem Start ein verbindliches Angebot.',
+                'picture' => 'web',
+                'topic' => 'Website oder Shop',
+                'problemsHeading' => 'Wenn die Website nichts einbringt',
+                'problems' => [
+                    'Am Handy mühsam' => 'Wer unterwegs sucht und erst zoomen muss, ist schnell wieder weg.',
+                    'Kein klarer nächster Schritt' => 'Besucher lesen, finden aber keinen einfachen Weg zur Anfrage.',
+                    'Veraltet und unsicher' => 'Updates bleiben liegen, und irgendwann traut sich niemand mehr heran.',
+                ],
+                'partsHeading' => 'Websites, Shops und Portale, die ich baue',
+                'parts' => [
+                    'Landing Pages' => 'Eine Seite für ein Angebot, mit einem klaren Ziel: die Anfrage.',
+                    'Business-Websites' => 'Leistungen, Über uns und Kontakt, schnell und auch am Handy gut lesbar.',
+                    'Shops' => 'Verkaufen, ohne monatliche Lizenzgebühren für meine Software zu zahlen.',
+                    'Kundenportale' => 'Ihre Kunden sehen Aufträge, Dokumente und Termine selbst.',
+                ],
+                'stages' => null,
+                'compareHeading' => 'Baukasten oder Website nach Maß?',
+                'faqHeading' => 'Fragen zu Ihrer neuen Website',
+                'standardHeading' => 'Ein Baukasten reicht, wenn',
+                'standard' => [
+                    'Sie nur eine digitale Visitenkarte brauchen.',
+                    'Sie Zeit haben, die Seite selbst zu bauen und zu pflegen.',
+                    'Eine monatliche Gebühr für Sie in Ordnung ist.',
+                ],
+                'custom' => [
+                    'Die Website Anfragen oder Verkäufe bringen soll.',
+                    'Sie etwas brauchen, das kein Baukasten passend anbietet, etwa ein Kundenportal.',
+                    'Code und Inhalte Ihnen gehören sollen.',
+                ],
+                'faqs' => [
+                    'Was kostet es, eine Website erstellen zu lassen?' => "Die Pakete bei mir:\n{$packageLines}\n\nJede weitere Stunde kostet {$rate} netto.",
+                    'Welche laufenden Kosten gibt es?' => "Für meine Software zahlen Sie keine monatlichen Lizenzgebühren. {$company['hosting']} Dazu kommt die Gebühr für Ihre Domain.",
+                    'Freelancer oder Agentur?' => 'Bei mir sprechen Sie direkt mit dem Entwickler, ohne Umweg über eine Projektleitung und ohne Agentur-Overhead.',
+                    'Werde ich damit bei Google gefunden?' => 'Die technischen Grundlagen gehören dazu: schnelle Ladezeiten, saubere Struktur, passende Titel und Beschreibungen. Eine bestimmte Platzierung kann niemand garantieren.',
+                    'Wer ändert später die Inhalte?' => 'Kleinere inhaltliche Anpassungen übernehme ich über vorhandene Stundenkontingente.',
+                    'Arbeiten Sie mit KI?' => Faqs::all()['ki']['answer'],
+                ],
+                'savings' => false,
+                'calculator' => false,
+                'packages' => true,
+            ],
+
             'erp' => [
                 'path' => '/erp-software',
                 'label' => 'ERP-Software',
@@ -59,6 +112,14 @@ class ServicePages
                     'Zeiten und Einsätze' => 'Wer wann woran gearbeitet hat, wird direkt am Auftrag erfasst.',
                     'Rollen und Rechte' => 'Jede Person sieht und ändert nur, was zu ihrer Aufgabe gehört.',
                     'Schnittstellen' => 'Programme, die eine Schnittstelle (API) anbieten, lassen sich anbinden.',
+                ],
+                'stages' => [
+                    'lead' => 'Ein ERP-System entsteht bei mir in Bausteinen. Jeder Baustein hat ein eigenes Angebot mit Preis und Termin und ist danach nutzbar.',
+                    'steps' => [
+                        'Erster Baustein' => 'Der Bereich, der heute am meisten Zeit kostet, etwa Angebote und Rechnungen.',
+                        'Im Alltag nutzen' => 'Sie arbeiten damit, und wir sehen, was als Nächstes den größten Nutzen bringt.',
+                        'Erweitern' => 'Der nächste Baustein setzt darauf auf, zum Beispiel Material und Lager.',
+                    ],
                 ],
                 'compareHeading' => 'ERP-Software kaufen oder nach Maß?',
                 'faqHeading' => 'Fragen zur ERP-Software',
@@ -111,6 +172,14 @@ class ServicePages
                     'Rollen und Rechte' => 'Jede Person sieht und ändert nur, was zu ihrer Aufgabe gehört.',
                     'Schnittstellen' => 'Programme, die eine Schnittstelle (API) anbieten, lassen sich anbinden.',
                 ],
+                'stages' => [
+                    'lead' => 'Auch ein CRM entsteht in Bausteinen, jeder mit eigenem Angebot, Preis und Termin.',
+                    'steps' => [
+                        'Erster Baustein' => 'Alle Anfragen an einem Ort, sichtbar, bis sie erledigt sind.',
+                        'Im Alltag nutzen' => 'Sie arbeiten damit, und wir sehen, was als Nächstes den größten Nutzen bringt.',
+                        'Erweitern' => 'Der nächste Baustein setzt darauf auf, zum Beispiel Angebote als PDF oder Auswertungen.',
+                    ],
+                ],
                 'compareHeading' => 'CRM-Software kaufen oder nach Maß?',
                 'faqHeading' => 'Fragen zur CRM-Software',
                 'standardHeading' => 'Ein fertiges CRM reicht, wenn',
@@ -133,57 +202,6 @@ class ServicePages
                 'savings' => true,
                 'calculator' => false,
                 'packages' => false,
-            ],
-
-            'websites' => [
-                'path' => '/website-erstellen-lassen',
-                'label' => 'Website erstellen lassen',
-                'icon' => 'laptop',
-                'teaser' => 'Websites, Shops und Kundenportale ohne WordPress',
-                'title' => 'Website erstellen lassen: Preise und Dauer | VelWebSolutions',
-                'description' => "Website erstellen lassen ab {$lowest} netto: nach Maß mit Laravel, ohne WordPress, ohne monatliche Lizenzgebühren. Erstgespräch kostenlos.",
-                'crumb' => 'Website erstellen lassen',
-                'heading' => 'Website erstellen lassen für Handwerk und Mittelstand',
-                'lead' => 'Schnelle Websites und Shops, ohne WordPress und ohne monatliche Lizenzgebühren. Sie sprechen direkt mit dem Entwickler und erhalten vor dem Start ein verbindliches Angebot.',
-                'picture' => 'web',
-                'topic' => 'Website oder Shop',
-                'problemsHeading' => 'Wenn die Website nichts einbringt',
-                'problems' => [
-                    'Am Handy mühsam' => 'Wer unterwegs sucht und erst zoomen muss, ist schnell wieder weg.',
-                    'Kein klarer nächster Schritt' => 'Besucher lesen, finden aber keinen einfachen Weg zur Anfrage.',
-                    'Veraltet und unsicher' => 'Updates bleiben liegen, und irgendwann traut sich niemand mehr heran.',
-                ],
-                'partsHeading' => 'Websites, Shops und Portale, die ich baue',
-                'parts' => [
-                    'Landing Pages' => 'Eine Seite für ein Angebot, mit einem klaren Ziel: die Anfrage.',
-                    'Business-Websites' => 'Leistungen, Über uns und Kontakt, schnell und auch am Handy gut lesbar.',
-                    'Shops' => 'Verkaufen, ohne monatliche Lizenzgebühren für meine Software zu zahlen.',
-                    'Kundenportale' => 'Ihre Kunden sehen Aufträge, Dokumente und Termine selbst.',
-                ],
-                'compareHeading' => 'Baukasten oder Website nach Maß?',
-                'faqHeading' => 'Fragen zu Ihrer neuen Website',
-                'standardHeading' => 'Ein Baukasten reicht, wenn',
-                'standard' => [
-                    'Sie nur eine digitale Visitenkarte brauchen.',
-                    'Sie Zeit haben, die Seite selbst zu bauen und zu pflegen.',
-                    'Eine monatliche Gebühr für Sie in Ordnung ist.',
-                ],
-                'custom' => [
-                    'Die Website Anfragen oder Verkäufe bringen soll.',
-                    'Sie etwas brauchen, das kein Baukasten passend anbietet, etwa ein Kundenportal.',
-                    'Code und Inhalte Ihnen gehören sollen.',
-                ],
-                'faqs' => [
-                    'Was kostet es, eine Website erstellen zu lassen?' => "Die Pakete bei mir:\n{$packageLines}\n\nJede weitere Stunde kostet {$rate} netto.",
-                    'Welche laufenden Kosten gibt es?' => "Für meine Software zahlen Sie keine monatlichen Lizenzgebühren. {$company['hosting']} Dazu kommt die Gebühr für Ihre Domain.",
-                    'Freelancer oder Agentur?' => 'Bei mir sprechen Sie direkt mit dem Entwickler, ohne Umweg über eine Projektleitung und ohne Agentur-Overhead.',
-                    'Werde ich damit bei Google gefunden?' => 'Die technischen Grundlagen gehören dazu: schnelle Ladezeiten, saubere Struktur, passende Titel und Beschreibungen. Eine bestimmte Platzierung kann niemand garantieren.',
-                    'Wer ändert später die Inhalte?' => 'Kleinere inhaltliche Anpassungen übernehme ich über vorhandene Stundenkontingente.',
-                    'Arbeiten Sie mit KI?' => Faqs::all()['ki']['answer'],
-                ],
-                'savings' => false,
-                'calculator' => false,
-                'packages' => true,
             ],
 
             'app' => [
@@ -212,6 +230,14 @@ class ServicePages
                     'Kundenbereich' => 'Ihre Kunden sehen Termine, Dokumente und den Stand selbst.',
                     'Rollen und Rechte' => 'Jede Person sieht und ändert nur, was zu ihrer Aufgabe gehört.',
                     'Schnittstellen' => 'Über das Backend spricht die App mit ERP, CRM und anderen Programmen, die eine API anbieten.',
+                ],
+                'stages' => [
+                    'lead' => 'Eine App beginnt mit wenigen Funktionen, die sitzen. Jede Erweiterung hat ein eigenes Angebot mit Preis und Termin.',
+                    'steps' => [
+                        'Erste Version' => 'Was Ihr Team jeden Tag braucht, etwa Aufträge ansehen und Zeiten erfassen.',
+                        'Im Alltag nutzen' => 'Sie arbeiten damit, und wir sehen, was als Nächstes den größten Nutzen bringt.',
+                        'Erweitern' => 'Danach kommt hinzu, was fehlt, zum Beispiel Fotos, Unterschriften oder ein Kundenbereich.',
+                    ],
                 ],
                 'compareHeading' => 'Fertige App kaufen oder nach Maß?',
                 'faqHeading' => 'Fragen zur App-Entwicklung',

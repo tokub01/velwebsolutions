@@ -57,6 +57,26 @@
         </div>
     </section>
 
+    @if ($page['stages'])
+        <section class="wrap section grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+            <h2 class="h-section">Schritt für Schritt statt Großprojekt</h2>
+            <div>
+                <p class="lead">{{ $page['stages']['lead'] }}</p>
+                <ol class="mt-8 border-t border-line">
+                    @foreach ($page['stages']['steps'] as $title => $text)
+                        <li class="flex gap-4 border-b border-line py-5">
+                            <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-soft font-bold text-accent-text" aria-hidden="true">{{ $loop->iteration }}</span>
+                            <div>
+                                <h3 class="h-item">{{ $title }}</h3>
+                                <p class="mt-1 text-soft">{{ $text }}</p>
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+    @endif
+
     @if ($key === 'app')
         <x-mildcrowd heading="Eine App von mir: Mildcrowd" :tinted="false" />
     @endif
@@ -98,6 +118,10 @@
                     </li>
                 @endforeach
             </ul>
+            <div class="mt-10 max-w-2xl border-t-4 border-tape pt-5">
+                <h3 class="h-item">So plane ich Termine</h3>
+                <p class="mt-2 text-soft">{{ $company['pace'] }}</p>
+            </div>
             <h3 class="h-item mt-12">In jedem Paket</h3>
             <ul class="checks mt-5 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($company['included'] as $point)

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Blade;
  */
 
 dataset('pages', [
-    'home' => ['/', 'Software, Websites und Apps entwickeln lassen | VelWebSolutions', 'Software nach&nbsp;Maß für Handwerk und Mittelstand'],
+    'home' => ['/', 'Websites und Software entwickeln lassen | VelWebSolutions', 'Websites und Software für Handwerk und Mittelstand'],
     'leistungen' => ['/leistungen', 'Softwareentwicklung, Websites und Apps | VelWebSolutions', 'ERP-Software nach Maß'],
     'preise' => ['/preise', 'Preise für Software, Websites und Apps | VelWebSolutions', 'Shop, Portal oder Webanwendung'],
     'ueber-mich' => ['/ueber-mich', 'Tobias Kubina, Laravel-Entwickler | VelWebSolutions', 'Geschäftskritische Systeme'],
@@ -129,7 +129,7 @@ it('has no broken internal links or anchors', function (string $uri) {
 ]);
 
 it('falls back to the default description', function () {
-    $description = 'Individuelle Software für Handwerk, Handel und Mittelstand: ERP, CRM, Websites, Shops und Apps. 100 % remote aus Krefeld, '.Pricing::euro(125).' netto pro Stunde.';
+    $description = 'Websites, Shops und Webanwendungen für Handwerk, Handel und Mittelstand, dazu ERP, CRM und Apps. 100 % remote aus Krefeld, '.Pricing::euro(125).' netto pro Stunde.';
 
     $this->get('/')
         ->assertSee('<meta name="description" content="'.$description.'">', false)
@@ -334,3 +334,17 @@ it('asks for payment in three parts, never for all of it in advance', function (
 it('names the business with its owner in footer, imprint, privacy policy and address', function (string $uri) {
     $this->get($uri)->assertSee('Tobias Kubina - VelWebSolutions');
 })->with(['/', '/impressum', '/datenschutz', '/kontakt']);
+
+it('explains how the durations are calculated wherever they are listed', function (string $uri) {
+    $this->get($uri)->assertSee("bis zu 32\u{00A0}Stunden", false);
+})->with(['/', '/preise', '/faq', '/website-erstellen-lassen', '/ratgeber/was-kostet-eine-website']);
+
+it('leads with websites on the start page', function () {
+    $html = $this->get('/')->getContent();
+
+    expect(strpos($html, 'Die Website bringt keine Anfragen?'))->toBeLessThan(strpos($html, 'Mehr zu ERP-Software'));
+});
+
+it('shows how ERP, CRM and apps grow step by step', function (string $uri) {
+    $this->get($uri)->assertSee('Schritt für Schritt statt Großprojekt');
+})->with(['/erp-software', '/crm-software', '/app-entwickeln-lassen']);

@@ -3,6 +3,21 @@
 
     $services = [
         [
+            'id' => 'websites',
+            'picture' => 'web',
+            'page' => ['/website-erstellen-lassen', 'Website erstellen lassen'],
+            'title' => 'Websites, Shops und Portale',
+            'heading' => 'Websites, Shops und Portale',
+            'subline' => null,
+            'description' => 'Maßgeschneidert mit Laravel entwickelt: schneller und mit weniger Angriffsfläche als ein überladenes Standard-CMS.',
+            'points' => [
+                'Landing Pages und Business-Websites',
+                'Shops und Kundenportale',
+                'Datenschutz von Anfang an mitgeplant',
+                'Optimiert für Core Web Vitals und Suchmaschinen',
+            ],
+        ],
+        [
             'id' => 'erp',
             'picture' => 'erp',
             'page' => ['/erp-software', 'Mehr zu ERP-Software'],
@@ -30,21 +45,6 @@
                 'Payment und Billing anbinden, zum Beispiel Stripe',
                 'Dokumente automatisch erstellen (PDF, DocuSign)',
                 'Auswertungen und Prognosen (Predictive Analytics)',
-            ],
-        ],
-        [
-            'id' => 'websites',
-            'picture' => 'web',
-            'page' => ['/website-erstellen-lassen', 'Website erstellen lassen'],
-            'title' => 'Websites, Shops und Portale',
-            'heading' => 'Websites, Shops und Portale',
-            'subline' => null,
-            'description' => 'Maßgeschneidert mit Laravel entwickelt: schneller und mit weniger Angriffsfläche als ein überladenes Standard-CMS.',
-            'points' => [
-                'Landing Pages und Business-Websites',
-                'Shops und Kundenportale',
-                'Datenschutz von Anfang an mitgeplant',
-                'Optimiert für Core Web Vitals und Suchmaschinen',
             ],
         ],
         [
@@ -86,7 +86,7 @@
 
     $tools = ['Livewire', 'Redis', 'Vite', 'Inertia.js', 'Alpine.js', 'AWS', 'Postman'];
 
-    $heading = "Software\u{00AD}entwicklung, Websites und Apps";
+    $heading = "Websites, Software\u{00AD}entwicklung und Apps";
 
     $rules = [
         'Single Responsibility' => 'Jede Komponente hat genau eine Aufgabe.',
@@ -97,12 +97,12 @@
 
 <x-layouts.guest
     title="Softwareentwicklung, Websites und Apps | VelWebSolutions"
-    description="ERP, CRM, Websites, Shops und Apps für iOS und Android, dazu Wartung: Web und Server mit Laravel, 100 % remote aus Krefeld für ganz Deutschland."
+    description="Websites, Shops und Webanwendungen, dazu ERP, CRM und Apps für iOS und Android: mit Laravel, 100 % remote aus Krefeld für ganz Deutschland."
 >
     <x-page-intro crumb="Leistungen" :heading="$heading">
         <p class="lead">
-            Softwareentwicklung für Unternehmen, die über Standardlösungen hinausgewachsen sind: ERP- und CRM-Systeme,
-            Websites, Portale und Apps nach Maß.
+            Websites, Shops, Portale und Webanwendungen nach Maß. ERP, CRM und Apps entstehen Schritt für Schritt, in
+            Bausteinen mit eigenem Angebot und Termin.
         </p>
         <p>Was das kostet, steht auf der <a href="/preise" class="link">Seite mit Preisen und Ablauf</a>.</p>
         <nav aria-label="Auf dieser Seite">

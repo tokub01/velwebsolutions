@@ -36,8 +36,34 @@ it('names the largest package that fits into a contingent and the hours on top',
 
 it('prices a package as its hours times the hourly rate', function () {
     foreach (config('company.packages') as $package) {
-        expect($package['price'])->toBe($package['hours'] * config('company.hourly_rate'))
-            ->and($package['duration'])->toContain($package['weeks'][0].'–'.$package['weeks'][1]);
+        expect($package['price'])->toBe($package['hours'] * config('company.hourly_rate'));
+    }
+});
+
+// The label names the span in weeks or months; the time scale next to it has to draw the same span.
+it('draws each duration as its label names it', function () {
+    foreach (config('company.packages') as $package) {
+        [$from, $to] = $package['weeks'];
+
+        if (preg_match('/(\d+)–(\d+) Wochen/u', $package['duration'], $weeks)) {
+            expect([$from, $to])->toBe([(int) $weeks[1], (int) $weeks[2]]);
+
+            continue;
+        }
+
+        expect(preg_match('/(\d+) Monat/u', $package['duration'], $months))->toBe(1);
+        $named = (int) round($months[1] * 52 / 12);
+
+        expect($from)->toBeLessThanOrEqual($named)->toBeGreaterThanOrEqual($named - 1)
+            ->and($to)->toBeGreaterThanOrEqual($named);
+    }
+});
+
+it('never promises a package faster than the monthly project hours allow', function () {
+    foreach (config('company.packages') as $package) {
+        $weeksNeeded = $package['hours'] / config('company.project_hours_per_month') * 52 / 12;
+
+        expect($package['weeks'][0])->toBeGreaterThanOrEqual((int) ceil($weeksNeeded), $package['name']);
     }
 });
 

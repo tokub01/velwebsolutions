@@ -91,8 +91,8 @@
             <p class="lead mt-4">
                 Drei Größen als Ausgangspunkt für <a href="/website-erstellen-lassen" class="link">eine neue Website</a>.
                 <a href="/erp-software" class="link">ERP-Software</a>, <a href="/crm-software" class="link">CRM-Software</a> und
-                <a href="/app-entwickeln-lassen" class="link">Apps</a> kalkuliere ich individuell. Den genauen Preis nennt das
-                verbindliche Angebot.
+                <a href="/app-entwickeln-lassen" class="link">Apps</a> entstehen Schritt für Schritt und werden individuell kalkuliert.
+                Den genauen Preis nennt das verbindliche Angebot.
             </p>
 
             <ul class="mt-10 border-t border-line-strong">
@@ -116,7 +116,12 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-4 text-sm text-soft">Die Skala zeigt zwölf Wochen, ein Feld je Woche. Schraffiert ist die Spanne.</p>
+            <p class="mt-4 text-sm text-soft">Die Skala zeigt ein halbes Jahr, ein Feld je Woche. Schraffiert ist die Spanne.</p>
+
+            <div class="mt-10 max-w-2xl border-t-4 border-tape pt-5">
+                <h3 class="h-item">So plane ich Termine</h3>
+                <p class="mt-2 text-soft">{{ $company['pace'] }}</p>
+            </div>
 
             <h3 class="h-item mt-12">In jedem Paket</h3>
             <ul class="checks mt-5 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -124,7 +129,7 @@
                     <li><x-icon name="check" /><span>{{ $point }}</span></li>
                 @endforeach
             </ul>
-            <p class="mt-8 max-w-2xl text-soft">ERP-Systeme, CRM-Systeme und Apps kalkuliere ich individuell nach dem kostenlosen Erstgespräch.</p>
+            <p class="mt-8 max-w-2xl text-soft">ERP-Systeme, CRM-Systeme und Apps setze ich in Bausteinen um, jeden mit eigenem Angebot. Das Erstgespräch dazu ist kostenlos.</p>
             <p class="mt-2"><a href="/ratgeber/was-kostet-eine-website" class="more-link">Was kostet eine Website? Der Ratgeber dazu</a></p>
         </div>
     </section>
