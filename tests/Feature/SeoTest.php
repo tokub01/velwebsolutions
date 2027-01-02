@@ -1,5 +1,7 @@
 <?php
 
+use App\Seo;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -116,6 +118,14 @@ it('gives every indexable page one canonical address on the canonical domain', f
         ->assertSee('<meta name="robots" content="max-image-preview:large">', false)
         ->assertDontSee('noindex', false);
 })->with(fn () => indexablePages());
+
+it('gives the spelling with a trailing slash the canonical address without it', function () {
+    // The test client trims slashes off its requests, so this one is built by hand.
+    app()->instance('request', Request::create('/preise/'));
+
+    expect(Seo::currentUrl())->toBe(config('company.url').'/preise')
+        ->and(Seo::shareImage()['url'])->toContain('/og-preise.png');
+});
 
 it('gives legal pages no canonical address', function (string $uri) {
     $this->get($uri)->assertDontSee('rel="canonical"', false);

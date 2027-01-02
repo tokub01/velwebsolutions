@@ -33,7 +33,7 @@ class Seo
      */
     public static function shareImage(?string $path = null): array
     {
-        [$file, $text] = self::SHARE_IMAGES[$path ?? request()->getPathInfo()] ?? self::SHARE_IMAGES['/'];
+        [$file, $text] = self::SHARE_IMAGES[$path ?? self::currentPath()] ?? self::SHARE_IMAGES['/'];
 
         return [
             'url' => self::url($file.'.png?v='.self::SHARE_VERSION),
@@ -50,7 +50,13 @@ class Seo
     /** The address of the current page, without its query string. */
     public static function currentUrl(): string
     {
-        return self::url(request()->getPathInfo());
+        return self::url(self::currentPath());
+    }
+
+    /** The current path in its one spelling: "/preise/" and "/preise" are the same page. */
+    private static function currentPath(): string
+    {
+        return '/'.trim(request()->getPathInfo(), '/');
     }
 
     public static function businessId(): string
