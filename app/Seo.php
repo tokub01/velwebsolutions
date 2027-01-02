@@ -14,24 +14,19 @@ class Seo
      * the middle square, very small, so that square holds just the mark or portrait and a short label.
      */
     private const SHARE_IMAGES = [
-        '/' => ['og-image', 'Websites und Software für Handwerk und Mittelstand.'],
-        '/erp-software' => ['og-erp', 'ERP-Software nach Maß. Angebote, Aufträge und Rechnungen in einem System.'],
-        '/crm-software' => ['og-crm', 'CRM-Software nach Maß. Anfragen, Angebote und Zahlungen an einem Ort.'],
-        '/website-erstellen-lassen' => ['og-website', 'Website erstellen lassen. Nach Maß, ohne WordPress.'],
-        '/app-entwickeln-lassen' => ['og-app', 'App entwickeln lassen für iOS und Android. Native Apps, Backend mit Laravel.'],
-        '/webdesign-krefeld' => ['og-krefeld', 'Webdesign und Softwareentwicklung in Krefeld. Direkt mit dem Entwickler.'],
-        '/leistungen' => ['og-leistungen', 'Softwareentwicklung, Websites und Apps. Alles aus einer Hand.'],
-        '/preise' => ['og-preise', 'Preise für Software, Websites und Apps. Pakete und Stundenkontingente.'],
+        '/' => ['og-image', 'Websites für Handwerk und Mittelstand zum Festpreis.'],
+        '/website-erstellen-lassen' => ['og-website', 'Website erstellen lassen zum Festpreis.'],
+        '/website-pflege' => ['og-pflege', 'Website-Pflege für 79 € im Monat.'],
+        '/webdesign-krefeld' => ['og-krefeld', 'Webdesign in Krefeld zum Festpreis.'],
+        '/preise' => ['og-preise', 'Website-Pakete und Preise, bezahlt in drei Abschlägen.'],
         '/ueber-mich' => ['og-ueber-mich', 'Tobias Kubina, Laravel-Entwickler aus Krefeld.'],
-        '/faq' => ['og-faq', 'Häufige Fragen zu Website und Software: Preise, Ablauf, Technik und Support.'],
-        '/kontakt' => ['og-kontakt', 'Kostenloses Erstgespräch. Erzählen Sie mir, wo es hakt.'],
-        '/ratgeber' => ['og-ratgeber', 'Ratgeber zu Websites und Software.'],
+        '/faq' => ['og-faq', 'Häufige Fragen zu Ihrer Website: Preise, Ablauf, Technik und Pflege.'],
+        '/kontakt' => ['og-kontakt', 'Kostenloses Erstgespräch für Ihre Website.'],
         '/ratgeber/was-kostet-eine-website' => ['og-website-kosten', 'Was kostet eine Website 2027?'],
-        '/ratgeber/individualsoftware-oder-standardsoftware' => ['og-individualsoftware', 'Individualsoftware oder Standardsoftware? Unterschiede und Kosten.'],
     ];
 
     /** Counted up when the pictures change, so that platforms which cached an older one fetch it again. */
-    private const SHARE_VERSION = 5;
+    private const SHARE_VERSION = 6;
 
     /**
      * @return array{url: string, alt: string}
@@ -91,7 +86,7 @@ class Seo
                 'addressCountry' => 'DE',
             ],
             'areaServed' => [$company['town'], 'Deutschland'],
-            'knowsAbout' => ['Websites', 'Webdesign', 'Webanwendungen', 'ERP-Software', 'CRM-Software', 'App-Entwicklung für iOS und Android', 'Individualsoftware', 'Laravel', 'Swift', 'Kotlin'],
+            'knowsAbout' => ['Websites', 'Webdesign', 'Website-Pflege', 'Laravel'],
             'sameAs' => [$company['linkedin']],
         ];
     }

@@ -9,26 +9,27 @@ use Illuminate\Support\Facades\Route;
 // the edge cache is purged on every deploy.
 Route::middleware('cache.headers:public;max_age=300;s_maxage=3600;etag')->group(function () {
     Route::view('/', 'pages.home')->name('home');
-    Route::view('/leistungen', 'pages.leistungen')->name('leistungen');
     Route::view('/preise', 'pages.preise')->name('preise');
     Route::view('/ueber-mich', 'pages.ueber-mich')->name('ueber-mich');
     Route::view('/faq', 'pages.faq')->name('faq');
     Route::view('/impressum', 'pages.impressum')->name('impressum');
 
-    // One page per kind of software, one for the town and the guides: what people look for in a search engine.
-    Route::view('/erp-software', 'pages.service', ['key' => 'erp'])->name('erp');
-    Route::view('/crm-software', 'pages.service', ['key' => 'crm'])->name('crm');
-    Route::view('/website-erstellen-lassen', 'pages.service', ['key' => 'websites'])->name('websites');
-    Route::view('/app-entwickeln-lassen', 'pages.service', ['key' => 'app'])->name('app-entwicklung');
+    // The offer, the care for it, the town and the guide: what people look for in a search engine.
+    Route::view('/website-erstellen-lassen', 'pages.website')->name('websites');
+    Route::view('/website-pflege', 'pages.website-pflege')->name('pflege');
     Route::view('/webdesign-krefeld', 'pages.webdesign-krefeld')->name('krefeld');
-    Route::view('/ratgeber', 'pages.ratgeber.index')->name('ratgeber');
     Route::view('/ratgeber/was-kostet-eine-website', 'pages.ratgeber.website-kosten')->name('ratgeber.website-kosten');
-    Route::view('/ratgeber/individualsoftware-oder-standardsoftware', 'pages.ratgeber.individualsoftware')->name('ratgeber.individualsoftware');
     Route::view('/datenschutz', 'pages.datenschutz')->name('datenschutz');
 });
 
-// The former technology page is a section of the services page now; old links keep working.
-Route::permanentRedirect('/technologien', '/leistungen#technik');
+// Pages of the former, wider offer; old links and search results lead to the website pages.
+Route::permanentRedirect('/leistungen', '/website-erstellen-lassen');
+Route::permanentRedirect('/erp-software', '/website-erstellen-lassen');
+Route::permanentRedirect('/crm-software', '/website-erstellen-lassen');
+Route::permanentRedirect('/app-entwickeln-lassen', '/website-erstellen-lassen');
+Route::permanentRedirect('/technologien', '/website-erstellen-lassen#technik');
+Route::permanentRedirect('/ratgeber', '/ratgeber/was-kostet-eine-website');
+Route::permanentRedirect('/ratgeber/individualsoftware-oder-standardsoftware', '/ratgeber/was-kostet-eine-website');
 
 // The contact page carries a fresh encrypted timestamp for the spam check, so it must not come from the edge cache.
 Route::view('/kontakt', 'pages.kontakt')->middleware('cache.headers:no_store')->name('kontakt');

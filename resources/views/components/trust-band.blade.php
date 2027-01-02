@@ -6,9 +6,9 @@
     $company = config('company');
 
     $points = [
-        ['icon' => 'file-text', 'title' => 'Verbindliches Angebot', 'text' => 'Stundenkontingent und Preis stehen vor dem Start fest.'],
+        ['icon' => 'file-text', 'title' => 'Festpreis', 'text' => 'Paket, Preis und Zeitplan stehen vor dem Start fest.'],
+        ['icon' => 'clock', 'title' => 'Zahlung in drei Schritten', 'text' => implode(', ', array_map(fn (array $part) => $part['percent']."\u{00A0}% ".$part['when'], $company['instalments'])).'.'],
         ['icon' => 'user', 'title' => 'Direkt mit dem Entwickler', 'text' => 'Ohne Agentur und ohne Weiterreichen.'],
-        ['icon' => 'laptop', 'title' => "100\u{00A0}% remote", 'text' => 'In ganz Deutschland, ohne Anfahrtskosten.'],
         ['icon' => 'shield-check', 'title' => 'Nutzungsrechte bei Ihnen', 'text' => 'Nach vollständiger Bezahlung, ohne Lizenzgebühren für meine Software.'],
     ];
 @endphp

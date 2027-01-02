@@ -14,7 +14,7 @@
         'Kein Algorithmus, der Sie festhalten will',
         'Im Browser am PC, als App für iPhone und Android',
         'Chats mit Ende-zu-Ende-Verschlüsselung',
-        'Selbst entwickelt: mit Laravel, Swift und Kotlin',
+        'Komplett selbst entwickelt, vom Server bis zur Oberfläche',
     ];
 @endphp
 

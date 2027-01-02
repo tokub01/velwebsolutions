@@ -5,7 +5,7 @@
     tap instead. "fresh" is for pages that are never cached: they carry the timestamp of the spam check themselves,
     all others fetch it when the visitor starts filling in the form.
 
-    Usage: <x-enquiry-form :topics="config('company.topics')" topic="ERP-System" />
+    Usage: <x-enquiry-form :topics="config('company.topics')" topic="Website-Pflege" />
 --}}
 @props(['topics' => null, 'topic' => null, 'fresh' => false])
 
@@ -16,6 +16,12 @@
         'tokenUrl' => route('kontakt.token', absolute: false),
         'subject' => $topic ? 'Anfrage: '.$topic : '',
         'prefill' => $topics === null,
+        // What the package buttons and the package finder may name in the address (?paket=…&pflege=1).
+        'packages' => [
+            ...array_column($company['packages'], 'name', 'key'),
+            'individuell' => 'Website mit mehr als '.last($company['packages'])['pages'].' Seiten',
+        ],
+        'care' => $company['care']['name'],
     ];
     $message = $topics === null ? 'Beschreiben Sie Ihr Vorhaben' : 'Was möchten Sie verbessern? Ein paar Sätze reichen.';
     $button = $topics === null ? 'Anfrage absenden' : 'Kostenloses Erstgespräch anfragen';

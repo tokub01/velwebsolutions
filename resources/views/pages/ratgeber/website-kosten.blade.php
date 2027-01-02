@@ -4,16 +4,18 @@
 
     $company = config('company');
     $packages = $company['packages'];
+    $care = $company['care'];
     $rate = Pricing::euro($company['hourly_rate']);
+    $carePrice = Pricing::euro($care['price']);
 
     $heading = 'Was kostet eine Website 2027?';
     $title = $heading.' | VelWebSolutions';
-    $description = 'Was kostet eine Website 2027? Wovon der Preis abhängt, welche laufenden Kosten dazukommen und was sie bei mir kostet. Mit Preisrechner.';
+    $description = 'Was kostet eine Website 2027? Wovon der Preis abhängt, welche laufenden Kosten dazukommen und was sie bei mir als Festpreis kostet.';
     $published = '2027-01-01';
 
     $faqs = [
-        'Was kostet eine Website im Monat oder im Jahr?' => "Bei mir fällt für die Software keine monatliche Lizenzgebühr an. Laufend zahlen Sie Hosting und Domain direkt an die Anbieter; die Höhe hängt vom gewählten Tarif ab. Änderungen und Pflege laufen über Stunden zu {$rate} netto.",
-        'Bekomme ich einen verbindlichen Preis?' => "Sie erhalten vor dem Start ein verbindliches Angebot mit Stundenkontingent und allen Kosten. Kommen später neue Wünsche dazu, kostet jede weitere Stunde {$rate} netto.",
+        'Was kostet eine Website im Monat oder im Jahr?' => "Bei mir fällt für die Software keine monatliche Lizenzgebühr an. Laufend zahlen Sie Hosting und Domain direkt an die Anbieter; die Höhe hängt vom gewählten Tarif ab. Wer die Pflege abgeben möchte, nimmt die {$care['name']} für {$carePrice} netto im Monat.",
+        'Bekomme ich einen verbindlichen Preis?' => "Ja, jedes Paket hat einen Festpreis, den das verbindliche Angebot nennt. Was darüber hinausgeht, biete ich vorher an, für {$rate} netto je Stunde. {$company['payment']}",
         'Kann ich die Website mit einem Baukasten oder mit KI selbst erstellen?' => 'Für eine einfache Seite ja. Soll die Website Anfragen bringen, mit anderen Programmen zusammenarbeiten oder über Jahre verlässlich laufen, ist ein Entwickler meist die bessere Wahl.',
     ];
 
@@ -26,7 +28,7 @@
 <x-layouts.guest :title="$title" :description="$description" type="article" enquiry="#anfrage">
     <x-structured-data :data="$structuredData" />
 
-    <x-page-intro crumb="Website-Kosten" :parent="['Ratgeber' => '/ratgeber']" :heading="$heading">
+    <x-page-intro crumb="Website-Kosten" :heading="$heading">
         <p class="lead">Wovon der Preis abhängt, was laufend dazukommt und was eine Website bei mir kostet.</p>
         <p class="text-sm text-soft">Von {{ $company['owner'] }}, Stand <time datetime="{{ $published }}">Januar 2027</time></p>
     </x-page-intro>
@@ -36,6 +38,7 @@
         'kosten' => 'Einmalige und laufende Kosten',
         'wege' => 'Baukasten, Freelancer oder Agentur?',
         'preise' => 'Was eine Website bei mir kostet',
+        'zahlung' => 'Wann Sie was bezahlen',
         'vergleichen' => 'So vergleichen Sie Website-Angebote',
         'fragen' => 'Häufige Fragen',
     ]">
@@ -43,9 +46,10 @@
             <div class="answer">
                 <p class="font-bold">Kurz beantwortet</p>
                 <p class="mt-2">
-                    Bei {{ $company['name'] }} beginnt eine Landing Page bei {{ Pricing::euro($packages[0]['price']) }} netto,
-                    eine Business-Website bei {{ Pricing::euro($packages[1]['price']) }} netto und ein Shop, Portal oder eine
-                    Webanwendung bei {{ Pricing::euro($packages[2]['price']) }} netto. Laufend kommen Hosting und Domain dazu.
+                    Bei {{ $company['name'] }} kostet ein {{ $packages[0]['name'] }} {{ Pricing::euro($packages[0]['price']) }} netto,
+                    eine {{ $packages[1]['name'] }} {{ Pricing::euro($packages[1]['price']) }} netto und eine {{ $packages[2]['name'] }}
+                    {{ Pricing::euro($packages[2]['price']) }} netto, jeweils als Festpreis. Bezahlt wird {{ $company['payment_short'] }}.
+                    Laufend kommen Hosting und Domain dazu.
                 </p>
             </div>
 
@@ -79,16 +83,16 @@
 
             <h2 id="preise">Was eine Website bei mir kostet</h2>
             <table class="price-table">
-                <caption class="sr-only">Pakete mit Stunden, Preisen und Dauer</caption>
+                <caption class="sr-only">Pakete mit Umfang, Preisen und Dauer</caption>
                 <thead>
-                    <tr><th scope="col">Paket</th><th scope="col">ab, netto</th><th scope="col">ab, brutto</th><th scope="col">Dauer</th></tr>
+                    <tr><th scope="col">Paket</th><th scope="col">netto</th><th scope="col">brutto</th><th scope="col">Dauer</th></tr>
                 </thead>
                 <tbody>
                     @foreach ($packages as $package)
                         <tr>
-                            <th scope="row">{{ $package['name'] }}<span class="block text-sm font-normal text-soft">{{ $package['hours'] }} Stunden</span></th>
-                            <td data-label="ab, netto">{{ Pricing::euro($package['price']) }}</td>
-                            <td data-label="ab, brutto">{{ Pricing::euro(Pricing::gross($package['price'])) }}</td>
+                            <th scope="row">{{ $package['name'] }}<span class="block text-sm font-normal text-soft">{{ $package['pages'] === 1 ? '1 Seite' : 'bis '.$package['pages'].' Seiten' }}</span></th>
+                            <td data-label="netto">{{ Pricing::euro($package['price']) }}</td>
+                            <td data-label="brutto">{{ Pricing::euro(Pricing::gross($package['price'])) }}</td>
                             <td data-label="Dauer">{{ $package['duration'] }}</td>
                         </tr>
                     @endforeach
@@ -97,11 +101,15 @@
             <p>{{ config('company.pace_short') }}</p>
             <p>Netto heißt ohne Umsatzsteuer. Mein Angebot richtet sich ausschließlich an Unternehmen; wer vorsteuerabzugsberechtigt ist, holt sich die Steuer zurück.</p>
             <p>Was Sie bekommen und wie ich arbeite, steht unter <a href="/website-erstellen-lassen">Website erstellen lassen</a>.</p>
+
+            <h2 id="zahlung">Wann Sie was bezahlen</h2>
+            <p>{{ $company['payment'] }} So sieht das je Paket aus:</p>
         </div>
+        <x-payment-table class="mt-6" />
 
         <div class="mt-12">
-            <h3 class="h-item">Eigene Größe nachrechnen</h3>
-            <x-price-calculator class="mt-4" :presets="false" :explain="false" stacked />
+            <h3 class="h-item">Welches Paket passt?</h3>
+            <x-package-finder class="mt-4" stacked />
         </div>
 
         <div class="article mt-12">
@@ -110,8 +118,8 @@
             <ol>
                 <li><strong>Was ist enthalten?</strong> Bei mir: Design, Entwicklung, Qualitätssicherung, Launch mit Dokumentation und ein Support-Zeitraum.</li>
                 <li><strong>Wem gehören Code und Inhalte?</strong> {{ $company['ownership'] }}</li>
-                <li><strong>Was zahlen Sie laufend und an wen?</strong> Hosting und Domain an die Anbieter, keine Lizenzgebühren für meine Software.</li>
-                <li><strong>Was passiert mit nicht verbrauchten Stunden?</strong> Sie bleiben weitere {{ $company['unused_hours_months'] }} Monate gültig.</li>
+                <li><strong>Was zahlen Sie laufend und an wen?</strong> Hosting und Domain an die Anbieter, keine Lizenzgebühren für meine Software, die Pflege nur auf Wunsch.</li>
+                <li><strong>Wann ist welcher Betrag fällig?</strong> {{ $company['payment'] }}</li>
                 <li><strong>Wer ist nach dem Start erreichbar?</strong> Ich selbst, mit Antwort {{ $company['response_time'] }}.</li>
             </ol>
 
@@ -120,5 +128,5 @@
         <x-faq-list :faqs="$faqs" class="mt-4" />
     </x-guide>
 
-    <x-enquiry topic="Website oder Shop" heading="Was soll Ihre Website leisten?" />
+    <x-enquiry />
 </x-layouts.guest>

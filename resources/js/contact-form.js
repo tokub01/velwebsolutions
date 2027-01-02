@@ -2,7 +2,8 @@
  * Contact form: posts the fields as JSON to our own server (ContactController), which mails them to our mailbox.
  * No third-party script and no cookie; spam protection (honeypot, encrypted timestamp, rate limit) runs on the server.
  *
- * @param {{ action: string, tokenUrl: string, subject: string, prefill: boolean }} config
+ * @param {{ action: string, tokenUrl: string, subject: string, prefill: boolean,
+ *           packages: Record<string, string>, care: string }} config
  */
 export function contactForm(config) {
     // The server refuses what arrives within three seconds of the timestamp.
@@ -17,12 +18,13 @@ export function contactForm(config) {
         preparing: null,
         fetchedAt: 0,
 
-        /** The price calculator links here with the chosen hours; they become the subject, which can still be changed. */
+        /** The package buttons link here with the choice; it becomes the subject, which can still be changed. */
         init() {
-            const hours = Number(new URLSearchParams(window.location.search).get('stunden'));
+            const query = new URLSearchParams(window.location.search);
+            const chosen = query.get('paket');
 
-            if (config.prefill && Number.isInteger(hours) && hours > 0 && hours <= 1000) {
-                this.form.title = `Anfrage über ${hours} Stunden`;
+            if (config.prefill && Object.hasOwn(config.packages, chosen)) {
+                this.form.title = `Anfrage: ${config.packages[chosen]}${query.get('pflege') === '1' ? ` mit ${config.care}` : ''}`;
             }
         },
 

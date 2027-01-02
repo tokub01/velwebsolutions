@@ -12,10 +12,10 @@ class Faqs
     public static function categories(): array
     {
         return [
-            'preise' => 'Preise und Kosten',
+            'preise' => 'Preise und Pakete',
             'prozess' => 'Ablauf und Dauer',
             'technik' => 'Technik',
-            'support' => 'Wartung und Support',
+            'support' => 'Pflege und Support',
             'allgemein' => 'Allgemein',
         ];
     }
@@ -26,44 +26,69 @@ class Faqs
     public static function all(): array
     {
         $company = config('company');
+        $packages = $company['packages'];
+        $care = $company['care'];
         $rate = Pricing::euro($company['hourly_rate']);
-        $months = $company['unused_hours_months'];
+        $vat = $company['vat_percent'];
+        $carePrice = Pricing::euro($care['price']);
         $bullets = fn (array $lines) => implode("\n", array_map(fn (string $line) => '• '.$line, $lines));
 
         $priceList = $bullets(array_map(
-            fn (array $package) => $package['name'].' ('.$package['hours'].' Stunden): ab '.Pricing::euro($package['price']).' netto ('.Pricing::euro(Pricing::gross($package['price'])).' brutto)',
-            $company['packages'],
+            fn (array $package) => $package['name'].': '.Pricing::euro($package['price']).' netto ('.Pricing::euro(Pricing::gross($package['price'])).' brutto)',
+            $packages,
         ));
-        $durationList = $bullets(array_map(fn (array $package) => $package['name'].': '.$package['duration'], $company['packages']));
+        $durationList = $bullets(array_map(fn (array $package) => $package['name'].': '.$package['duration'], $packages));
         $stepList = implode("\n", array_map(
             fn (int $index, array $step) => ($index + 1).'. '.$step['title'],
             array_keys($company['steps']),
             $company['steps'],
         ));
 
+        $example = collect($packages)->firstWhere('featured', true);
+        $exampleNet = Pricing::euro($example['price']);
+        $exampleGross = Pricing::euro(Pricing::gross($example['price']));
+        $instalmentList = $bullets(array_map(
+            fn (array $package) => $package['name'].': '
+                .implode(' + ', array_map(fn (array $part) => Pricing::euro($part['amount']), Pricing::instalments($package['price'])))
+                .' = '.Pricing::euro($package['price']),
+            $packages,
+        ));
+
         return [
             'netto' => [
                 'category' => 'preise',
-                'question' => "Was bedeutet {$rate} netto?",
-                'answer' => "Netto ist der Preis ohne Umsatzsteuer. Auf der Rechnung kommen {$company['vat_percent']}\u{00A0}% dazu: Eine Stunde kostet {$rate} netto oder ".Pricing::euro(Pricing::gross($company['hourly_rate']))." brutto.\n\nIst Ihr Betrieb vorsteuerabzugsberechtigt, ziehen Sie die Umsatzsteuer als Vorsteuer wieder ab; dann kostet Sie die Stunde {$rate}. Kleinunternehmer können das nicht und zahlen den Bruttobetrag.",
-                'links' => ['/preise#rechner' => 'Selbst nachrechnen'],
+                'question' => 'Was bedeutet „netto“?',
+                'answer' => "Netto ist der Preis ohne Umsatzsteuer. Auf der Rechnung kommen {$vat}\u{00A0}% dazu: Aus {$exampleNet} netto für die {$example['name']} werden {$exampleGross} brutto.\n\nIst Ihr Betrieb vorsteuerabzugsberechtigt, ziehen Sie die Umsatzsteuer als Vorsteuer wieder ab; dann kostet Sie die Website {$exampleNet}. Kleinunternehmer können das nicht und zahlen den Bruttobetrag.",
+                'links' => ['/preise#netto' => 'Netto erklärt'],
             ],
-            'kontingent' => [
+            'festpreis' => [
                 'category' => 'preise',
-                'question' => 'Wie funktioniert das Abrechnungsmodell mit Stundenkontingenten?',
-                'answer' => "Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Danach erhalten Sie ein verbindliches Angebot mit passendem Stundenkontingent. {$company['payment']} Nicht verbrauchte Stunden bleiben weitere {$months} Monate gültig, und bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig. Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB); alle Preise verstehen sich netto zuzüglich {$company['vat_percent']}\u{00A0}% Umsatzsteuer.",
-                'links' => ['/preise' => 'Alle Preise ansehen', '/kontakt' => 'Erstgespräch anfragen'],
+                'question' => 'Ist der Paketpreis ein Festpreis?',
+                'answer' => "Ja. Im kostenlosen Erstgespräch klären wir Ziele und Umfang. Danach erhalten Sie ein verbindliches Angebot mit Paket, Festpreis und Zeitplan. {$company['payment']} Mein Angebot richtet sich ausschließlich an Unternehmen (§\u{00A0}14\u{00A0}BGB); alle Preise verstehen sich netto zuzüglich {$vat}\u{00A0}% Umsatzsteuer.",
+                'links' => ['/preise' => 'Alle Pakete ansehen', '/kontakt' => 'Erstgespräch anfragen'],
+            ],
+            'zahlung' => [
+                'category' => 'preise',
+                'question' => 'Wann und wie bezahle ich?',
+                'answer' => "{$company['payment']} Durchgerechnet, netto:\n{$instalmentList}\n\nAuf jeden Abschlag kommen {$vat}\u{00A0}% Umsatzsteuer. Den Starttermin nennt das verbindliche Angebot, mit dem ersten Abschlag ist er für Sie reserviert. Die {$care['name']} läuft getrennt davon und kostet {$carePrice} netto im Monat.",
+                'links' => ['/preise#zahlung' => 'Zahlung im Detail'],
             ],
             'kosten' => [
                 'category' => 'preise',
-                'question' => 'Welche Kosten fallen für eine professionelle Website an?',
-                'answer' => "Die Kosten richten sich nach dem Umfang:\n{$priceList}\n\nZusätzliche Stunden kosten {$rate} netto. ERP-Systeme, CRM-Systeme und Apps entstehen Schritt für Schritt; ich kalkuliere sie individuell nach dem kostenlosen Erstgespräch.",
+                'question' => 'Was kostet eine Website?',
+                'answer' => "Es gibt drei Pakete:\n{$priceList}\n\nBezahlt wird {$company['payment_short']}. Mehr als ".last($packages)['pages']." Seiten oder besondere Funktionen biete ich nach dem kostenlosen Erstgespräch an, die Stunde zu {$rate} netto.",
                 'links' => ['/kontakt' => 'Angebot anfragen'],
+            ],
+            'zusatzleistungen' => [
+                'category' => 'preise',
+                'question' => 'Was ist, wenn ich mehr brauche, als das Paket enthält?',
+                'answer' => "Weitere Seiten oder besondere Funktionen biete ich Ihnen vorher an, für {$rate} netto je Stunde. Ohne Ihre Zusage entstehen keine Mehrkosten.",
+                'links' => [],
             ],
             'versteckte-kosten' => [
                 'category' => 'preise',
                 'question' => 'Gibt es versteckte Kosten?',
-                'answer' => "Nein. Das Angebot weist alle Kosten aus, einschließlich {$company['vat_percent']}\u{00A0}% Umsatzsteuer. Für meine Software zahlen Sie keine monatlichen Lizenzgebühren. {$company['hosting']}",
+                'answer' => "Nein. Das Angebot weist alle Kosten aus, einschließlich {$vat}\u{00A0}% Umsatzsteuer. Für meine Software zahlen Sie keine monatlichen Lizenzgebühren. {$company['hosting']} Die {$care['name']} ist freiwillig.",
                 'links' => [],
             ],
             'ablauf' => [
@@ -74,8 +99,14 @@ class Faqs
             ],
             'dauer' => [
                 'category' => 'prozess',
-                'question' => 'Wie lange dauert die Entwicklung?',
-                'answer' => "Das hängt vom Umfang ab:\n{$durationList}\n\n{$company['pace']}",
+                'question' => 'Wie lange dauert es bis zur fertigen Website?',
+                'answer' => "Das hängt vom Paket ab:\n{$durationList}\n\n{$company['pace']}",
+                'links' => [],
+            ],
+            'inhalte' => [
+                'category' => 'prozess',
+                'question' => 'Was muss ich selbst liefern?',
+                'answer' => "{$company['supplies']} Impressum und Datenschutzerklärung stellen Sie bereit, ich binde sie ein. Im Paket Firmenwebsite Plus überarbeite ich Ihre Texte für Suchmaschinen.",
                 'links' => [],
             ],
             'remote' => [
@@ -86,15 +117,9 @@ class Faqs
             ],
             'technologien' => [
                 'category' => 'technik',
-                'question' => 'Welche Technologien setzen Sie ein?',
-                'answer' => 'Web und Server baue ich ausschließlich mit Laravel (PHP) und Werkzeugen aus seinem Umfeld wie Livewire, Vue.js, Inertia.js und Alpine.js, dazu PostgreSQL, Tailwind CSS, Docker und GitHub Actions. Apps für iOS und Android entstehen nativ in Swift und Kotlin. WordPress-Seiten entwickle ich bewusst nicht.',
-                'links' => ['/leistungen#technik' => 'Technik ansehen'],
-            ],
-            'apps' => [
-                'category' => 'technik',
-                'question' => 'Entwickeln Sie auch Apps?',
-                'answer' => 'Ja, nativ für iOS und Android, dazu die Oberfläche am PC. Konten, Daten und Schnittstellen laufen in einem Backend mit Laravel. Ein eigenes Beispiel ist Mildcrowd, mein soziales Netzwerk, für das ich gerade Tester suche.',
-                'links' => ['/app-entwickeln-lassen' => 'App entwickeln lassen'],
+                'question' => 'Welche Technik setzen Sie ein?',
+                'answer' => 'Web und Server baue ich ausschließlich mit Laravel (PHP), dazu Alpine.js, Livewire und Tailwind CSS. WordPress-Seiten entwickle ich bewusst nicht.',
+                'links' => ['/website-erstellen-lassen#technik' => 'Technik ansehen'],
             ],
             'ki' => [
                 'category' => 'technik',
@@ -105,7 +130,7 @@ class Faqs
             'dsgvo' => [
                 'category' => 'technik',
                 'question' => 'Ist die Website DSGVO-konform?',
-                'answer' => 'Datenschutz plane ich bei jedem Projekt von Anfang an mit: Schriften liefert Ihre Website selbst aus, Dienste von Drittanbietern laden erst nach Einwilligung, und Datenschutzerklärung und Cookie-Hinweis passen zur tatsächlichen Technik. Die rechtliche Prüfung Ihrer Texte ersetzt das nicht – dafür ist eine Anwältin oder ein Anwalt zuständig.',
+                'answer' => 'Datenschutz plane ich bei jeder Website von Anfang an mit: Schriften liefert Ihre Website selbst aus, und Dienste von Drittanbietern laden erst nach Einwilligung. Welche Dienste Ihre Website nutzt, sage ich Ihnen, damit Ihre Datenschutzerklärung dazu passt. Die rechtliche Prüfung Ihrer Texte ersetzt das nicht – dafür ist eine Anwältin oder ein Anwalt zuständig.',
                 'links' => [],
             ],
             'wordpress' => [
@@ -116,9 +141,15 @@ class Faqs
             ],
             'support' => [
                 'category' => 'support',
-                'question' => 'Was umfasst der Support?',
-                'answer' => "Der Support umfasst:\n".$bullets($company['support']),
-                'links' => ['/leistungen#support' => 'Wartung und Support'],
+                'question' => 'Was passiert nach dem Launch?',
+                'answer' => "Zu jedem Paket gehört ein Support-Zeitraum:\n".$bullets($company['support'])."\n\nDanach können Sie die {$care['name']} für {$carePrice} netto im Monat dazunehmen.",
+                'links' => ['/website-pflege' => 'Zur Website-Pflege'],
+            ],
+            'pflege' => [
+                'category' => 'support',
+                'question' => 'Was enthält die Website-Pflege?',
+                'answer' => "Für {$carePrice} netto im Monat:\n".$bullets($care['points'])."\n\n{$care['terms']}",
+                'links' => ['/website-pflege' => 'Zur Website-Pflege'],
             ],
             'reaktion' => [
                 'category' => 'support',
@@ -126,16 +157,10 @@ class Faqs
                 'answer' => "Eine Rückmeldung erhalten Sie {$company['response_time']}. {$company['critical_bugs']}",
                 'links' => [],
             ],
-            'reststunden' => [
-                'category' => 'preise',
-                'question' => 'Was passiert mit Stunden, die ich nicht verbrauche?',
-                'answer' => "Nicht verbrauchte Stunden bleiben weitere {$months} Monate gültig. Bevor das Kontingent aufgebraucht ist, informiere ich Sie rechtzeitig.",
-                'links' => [],
-            ],
             'zusammenarbeit' => [
                 'category' => 'allgemein',
                 'question' => 'Warum sollte ich mit Ihnen zusammenarbeiten?',
-                'answer' => 'Sie sprechen direkt mit dem Entwickler. Als Informatiker (B.Sc.) liefere ich sauberen Code statt reiner Template-Anpassung und kalkuliere transparent, ohne Agentur-Overhead.',
+                'answer' => 'Sie sprechen direkt mit dem Entwickler. Ich bin Informatiker (B.Sc.), nenne Ihnen den Preis vor dem Start und arbeite ohne Agentur-Overhead.',
                 'links' => ['/ueber-mich' => 'Mehr über mich'],
             ],
             'eigentum' => [

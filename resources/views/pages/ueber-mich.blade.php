@@ -5,7 +5,7 @@
         'Name' => $company['owner'],
         'Abschluss' => $company['degree'],
         'Position' => $company['role'],
-        'Schwerpunkt' => 'Laravel für Web und Server, native Apps für iOS und Android',
+        'Schwerpunkt' => 'Websites mit Laravel',
         'Standort' => $company['town'],
         'Arbeitsweise' => "100\u{00A0}% remote, in ganz Deutschland",
         'Projektarbeit' => "bis zu {$company['project_hours_per_month']}\u{00A0}Stunden im Monat",
@@ -26,19 +26,17 @@
 
 <x-layouts.guest
     title="Tobias Kubina, Laravel-Entwickler | VelWebSolutions"
-    :description="$company['owner'].', '.$company['degree'].' aus '.$company['town'].': Laravel und native Apps, 100 % remote. Bei mir sprechen Sie direkt mit dem Entwickler.'"
+    :description="$company['owner'].', '.$company['degree'].' aus '.$company['town'].': Websites mit Laravel zum Festpreis, 100 % remote. Bei mir sprechen Sie direkt mit dem Entwickler.'"
 >
     <x-page-intro crumb="Über mich" heading="Über Tobias Kubina">
-        <p class="lead">Ich übersetze komplexe Geschäftslogik in schnelle, wartbare und skalierbare Software: Web und Server ausschließlich mit Laravel, Apps nativ.</p>
+        <p class="lead">Ich baue Websites, die schnell laden, verständlich sind und über Jahre wartbar bleiben, ausschließlich mit Laravel.</p>
         <p class="max-w-2xl">
-            Als studierter Informatiker betrachte ich Software als Ökosystem. Ob für Plattformen mit vielen Nutzern oder
-            komplexe ERP-Strukturen: Belastbarkeit und Wartbarkeit sind mein Standard. Neben meiner Tätigkeit im
-            Enterprise-Umfeld konzipiere ich für den Mittelstand digitale Schaltzentralen.
+            Ich bin studierter Informatiker. Neben meiner Tätigkeit im Enterprise-Umfeld baue ich Websites für
+            {{ $company['audience'] }}, mit derselben Sorgfalt wie große Systeme.
         </p>
         <p class="max-w-2xl">
-            Was ich für Betriebe baue: <a href="/website-erstellen-lassen" class="link">Websites</a> und Webanwendungen, dazu
-            <a href="/erp-software" class="link">ERP-Software</a>, <a href="/crm-software" class="link">CRM-Software</a> und
-            <a href="/app-entwickeln-lassen" class="link">Apps für iOS und Android</a>, die Schritt für Schritt wachsen.
+            Was ich anbiete: <a href="/website-erstellen-lassen" class="link">Websites zum Festpreis</a> und danach auf
+            Wunsch die <a href="/website-pflege" class="link">Website-Pflege</a>.
         </p>
 
         <x-slot:aside>

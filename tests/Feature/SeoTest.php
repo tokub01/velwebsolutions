@@ -13,9 +13,8 @@ use Illuminate\Support\Facades\Route;
 function indexablePages(): array
 {
     return [
-        '/', '/leistungen', '/preise', '/ueber-mich', '/faq', '/kontakt', '/erp-software', '/crm-software',
-        '/website-erstellen-lassen', '/app-entwickeln-lassen', '/webdesign-krefeld', '/ratgeber', '/ratgeber/was-kostet-eine-website',
-        '/ratgeber/individualsoftware-oder-standardsoftware',
+        '/', '/website-erstellen-lassen', '/website-pflege', '/preise', '/webdesign-krefeld', '/ueber-mich', '/faq',
+        '/kontakt', '/ratgeber/was-kostet-eine-website',
     ];
 }
 
@@ -67,8 +66,10 @@ it('lists every indexable page in the sitemap, and nothing else', function () {
 
     $pages = collect(Route::getRoutes()->getRoutesByMethod()['GET'])
         ->filter(fn ($route) => in_array('web', $route->gatherMiddleware(), true) && ! str_contains($route->uri(), '{'))
+        // Redirects of former pages are not pages of their own.
+        ->reject(fn ($route) => str_contains($route->getActionName(), 'RedirectController'))
         ->map(fn ($route) => '/'.ltrim($route->uri(), '/'))
-        ->reject(fn (string $path) => in_array($path, ['/kontakt/token', '/technologien', '/impressum', '/datenschutz', '/up'], true))
+        ->reject(fn (string $path) => in_array($path, ['/kontakt/token', '/impressum', '/datenschutz', '/up'], true))
         ->values()
         ->all();
 
@@ -147,9 +148,8 @@ it('describes the business, the services and the guides in structured data', fun
     expect(array_column($nodes, '@type'))->toContain(...$types);
 })->with([
     ['/', ['ProfessionalService', 'WebSite']],
-    ['/erp-software', ['Service', 'ProfessionalService', 'BreadcrumbList']],
-    ['/website-erstellen-lassen', ['Service', 'BreadcrumbList']],
-    ['/app-entwickeln-lassen', ['Service', 'BreadcrumbList']],
+    ['/website-erstellen-lassen', ['Service', 'ProfessionalService', 'BreadcrumbList']],
+    ['/website-pflege', ['Service', 'BreadcrumbList']],
     ['/webdesign-krefeld', ['ProfessionalService', 'BreadcrumbList']],
     ['/ratgeber/was-kostet-eine-website', ['Article', 'BreadcrumbList']],
     ['/faq', ['FAQPage', 'BreadcrumbList']],
@@ -161,21 +161,22 @@ it('never offers the phone number to search engines, which is for existing clien
     expect($json)->not->toContain('telephone')->not->toContain(config('company.phone_link'));
 });
 
-it('puts an enquiry form with its subject preselected on each landing page', function (string $uri, string $topic) {
+it('puts an enquiry form with the packages to pick from on each landing page', function (string $uri) {
     $html = $this->get($uri)->getContent();
 
     expect($html)->toContain('id="anfrage"')->toContain('href="#anfrage"')
-        ->toMatch('#value="Anfrage: '.preg_quote($topic, '#').'"[^>]*checked#')
         // Cached pages carry no timestamp; the script fetches one when the visitor starts on the form.
         ->toContain('x-ref="startedAt" value=""');
-})->with([
-    ['/erp-software', 'ERP-System'],
-    ['/crm-software', 'CRM-System'],
-    ['/website-erstellen-lassen', 'Website oder Shop'],
-    ['/app-entwickeln-lassen', 'App für iOS und Android'],
-    ['/ratgeber/was-kostet-eine-website', 'Website oder Shop'],
-    ['/ratgeber/individualsoftware-oder-standardsoftware', 'Etwas anderes'],
-]);
+
+    foreach (config('company.topics') as $topic) {
+        expect($html)->toContain('value="Anfrage: '.$topic.'"');
+    }
+})->with(['/', '/website-erstellen-lassen', '/website-pflege', '/webdesign-krefeld', '/ratgeber/was-kostet-eine-website']);
+
+it('preselects the care on its own page and nothing elsewhere', function () {
+    expect($this->get('/website-pflege')->getContent())->toMatch('#value="Anfrage: Website-Pflege"[^>]*checked#')
+        ->and($this->get('/website-erstellen-lassen')->getContent())->not->toMatch('#value="Anfrage: [^"]+"[^>]*checked#');
+});
 
 it('hands out a fresh timestamp that the form accepts after a moment', function () {
     Mail::fake();
@@ -189,7 +190,7 @@ it('hands out a fresh timestamp that the form accepts after a moment', function 
     $token = $response->json('started_at');
     expect((int) Crypt::decryptString($token))->toBe(now()->timestamp);
 
-    $message = ['title' => 'Anfrage: ERP-System', 'name' => 'Erika Muster', 'email' => 'erika@example.tld', 'message' => 'Hallo', 'website' => '', 'started_at' => $token];
+    $message = ['title' => 'Anfrage: Firmenwebsite', 'name' => 'Erika Muster', 'email' => 'erika@example.tld', 'message' => 'Hallo', 'website' => '', 'started_at' => $token];
 
     $this->postJson('/kontakt', $message)->assertJsonValidationErrors('started_at');
     $this->travel(5)->seconds();
@@ -216,12 +217,13 @@ it('gives every indexable page its own share picture with a text alternative', f
     expect(array_unique($pictures))->toBe($pictures);
 });
 
-// The preise picture shows the hourly rate as pixels, so it has to be rendered again when the rate changes.
-it('keeps the rate that the price picture shows', function () {
-    expect(config('company.hourly_rate'))->toBe(125);
+// Some share pictures show prices as pixels, so they have to be rendered again when a price changes.
+it('keeps the prices that the share pictures show', function () {
+    expect(array_column(config('company.packages'), 'price'))->toBe([1500, 3000, 5000])
+        ->and(config('company.care.price'))->toBe(79);
 });
 
 it('marks the guides as articles', function () {
     $this->get('/ratgeber/was-kostet-eine-website')->assertSee('<meta property="og:type" content="article">', false);
-    $this->get('/leistungen')->assertSee('<meta property="og:type" content="website">', false);
+    $this->get('/preise')->assertSee('<meta property="og:type" content="website">', false);
 });
