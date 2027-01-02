@@ -1,17 +1,17 @@
 {{--
     The enquiry section at the end of a page: the short form, and what happens after it is sent.
 
-    Usage: <x-enquiry topic="ERP-System" heading="Sprechen wir über Ihr Vorhaben" />
+    Usage: <x-enquiry topic="Website-Pflege" heading="Website-Pflege anfragen" />
 --}}
-@props(['topic' => null, 'heading' => 'Erzählen Sie mir, wo es hakt'])
+@props(['topic' => null, 'heading' => 'Was soll Ihre Website leisten?'])
 
 @php
     $company = config('company');
 
     $steps = [
         'Ich melde mich' => ucfirst($company['response_time']).'.',
-        'Kostenloses Erstgespräch' => 'Online, ohne Anfahrt. Wir klären Ziele und Umfang.',
-        'Verbindliches Angebot' => 'Mit Zeitplan, Stundenkontingent und allen Kosten.',
+        'Kostenloses Erstgespräch' => 'Online, ohne Anfahrt. Wir klären Ziele, Umfang und Paket.',
+        'Verbindliches Angebot' => 'Mit Festpreis und Zeitplan. Bezahlt wird '.$company['payment_short'].'.',
     ];
 @endphp
 

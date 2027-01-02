@@ -28,20 +28,32 @@ class Pricing
     }
 
     /**
-     * What a contingent of the given size consists of: the largest package that fits into it, plus the hours on top.
+     * What the instalments of a price come to, in the order they fall due. The last one takes what rounding leaves, so
+     * they always add up to the price.
      *
-     * @return array{name: string, extra: int, duration: string, months: int}
+     * @return list<array{percent: int, label: string, when: string, amount: float}>
      */
-    public static function fit(int $hours): array
+    public static function instalments(int|float $price): array
     {
-        $packages = config('company.packages');
-        $base = collect($packages)->last(fn (array $package) => $package['hours'] <= $hours) ?? $packages[0];
+        $parts = config('company.instalments');
+        $paid = 0.0;
 
-        return [
-            'name' => $base['name'],
-            'extra' => max(0, $hours - $base['hours']),
-            'duration' => $base['duration'],
-            'months' => (int) ceil($hours / config('company.project_hours_per_month')),
-        ];
+        foreach ($parts as $index => $part) {
+            $amount = $index === array_key_last($parts) ? round($price - $paid, 2) : round($price * $part['percent'] / 100, 2);
+            $parts[$index]['amount'] = $amount;
+            $paid += $amount;
+        }
+
+        return $parts;
+    }
+
+    /**
+     * The smallest package with room for that many pages, or null when even the largest one has not.
+     *
+     * @return array{key: string, name: string, price: int, pages: int, duration: string}|null
+     */
+    public static function packageFor(int $pages): ?array
+    {
+        return collect(config('company.packages'))->first(fn (array $package) => $package['pages'] >= $pages);
     }
 }

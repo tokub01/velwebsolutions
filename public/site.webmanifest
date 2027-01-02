@@ -1,7 +1,7 @@
 {
     "name": "Tobias Kubina - VelWebSolutions",
     "short_name": "VelWebSolutions",
-    "description": "Individuelle ERP- und CRM-Systeme, Websites und Apps für Handwerk, Handel und Mittelstand.",
+    "description": "Websites zum Festpreis für Handwerk, Handel und Mittelstand.",
     "lang": "de",
     "icons": [
         { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },

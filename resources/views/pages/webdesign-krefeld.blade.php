@@ -1,22 +1,24 @@
 @php
     use App\Pricing;
     use App\Seo;
-    use App\ServicePages;
 
     $company = config('company');
-    $heading = "Webdesign und Software\u{00AD}entwicklung in {$company['town']}";
-    $pages = ServicePages::all();
-    $rate = Pricing::euro($company['hourly_rate']);
+    $heading = "Webdesign in {$company['town']} zum Festpreis";
+    $cheapest = Pricing::euro($company['packages'][0]['price']);
 
-    $title = 'Webdesign und Softwareentwicklung in Krefeld | VelWebSolutions';
-    $description = 'Webdesign und Softwareentwicklung aus Krefeld, 100 % remote: Websites, Shops, Apps, ERP und CRM. Sie sprechen direkt mit dem Entwickler.';
+    $title = $heading.' | VelWebSolutions';
+    $description = "Webdesign aus {$company['town']}: Websites zum Festpreis ab {$cheapest} netto, 100 % remote. Bezahlt in drei Abschlägen, direkt mit dem Entwickler.";
+
+    $priceList = implode(', ', array_map(
+        fn (array $package) => $package['name'].' '.Pricing::euro($package['price']),
+        $company['packages'],
+    ));
 
     $faqs = [
         'Sitzen Sie in Krefeld?' => "Ja, {$company['name']} hat den Sitz in der {$company['street']}, {$company['zip']} {$company['town']}. Ich arbeite 100\u{00A0}% remote: Wir stimmen uns online ab, ein Termin vor Ort ist nicht nötig.",
-        'Was kostet Webdesign bei Ihnen?' => "Eine Stunde kostet {$rate} netto. Eine Landing Page beginnt bei ".Pricing::euro($company['packages'][0]['price']).' netto, eine Business-Website bei '.Pricing::euro($company['packages'][1]['price']).' netto.',
+        'Was kostet Webdesign bei Ihnen?' => "Es gibt drei Pakete zum Festpreis, netto: {$priceList}. Bezahlt wird {$company['payment_short']}.",
         'Wie erreiche ich Sie?' => "Über das Formular oder per E-Mail; eine Antwort erhalten Sie {$company['response_time']}. {$company['phone_terms']}",
     ];
-
 @endphp
 
 <x-layouts.guest :title="$title" :description="$description" enquiry="#anfrage">
@@ -24,35 +26,29 @@
 
     <x-page-intro crumb="Webdesign Krefeld" :heading="$heading">
         <p class="lead">
-            Ich bin {{ $company['owner'] }}, Informatiker aus {{ $company['town'] }}. Websites, Shops, ERP und CRM entwickle ich
-            ausschließlich mit Laravel, dazu Apps für iOS und Android, für Betriebe am Niederrhein und in ganz Deutschland, <span class="whitespace-nowrap">100&nbsp;% remote</span>.
+            Ich bin {{ $company['owner'] }}, Informatiker aus {{ $company['town'] }}. Ich entwickle Websites mit Laravel
+            für Betriebe am Niederrhein und in ganz Deutschland, <span class="whitespace-nowrap">100&nbsp;% remote</span>.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-cta-cover>
             <a href="#anfrage" class="btn btn-light">Kostenloses Erstgespräch anfragen</a>
-            <a href="/preise" class="btn btn-secondary">Preise ansehen</a>
+            <a href="#preise" class="btn btn-secondary">Pakete ansehen</a>
         </div>
     </x-page-intro>
 
-    <section class="wrap section">
-        <h2 class="h-section">Was ich für Betriebe in {{ $company['town'] }} baue</h2>
-        <div class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 xl:grid-cols-4">
-            @foreach (['websites', 'erp', 'crm', 'app'] as $key)
-                <article class="group relative flex flex-col">
-                    <x-dynamic-component :component="'illustration.'.$pages[$key]['picture']" class="transition-shadow group-hover:shadow-xl group-hover:shadow-black/10" />
-                    <h3 class="h-item mt-6">{{ ['websites' => 'Websites, Shops und Portale', 'app' => 'Apps für iOS und Android'][$key] ?? $pages[$key]['label'] }}</h3>
-                    <p class="mt-2 grow text-soft">{{ $pages[$key]['lead'] }}</p>
-                    <p class="mt-2"><a href="{{ $pages[$key]['path'] }}" class="more-link after:absolute after:inset-0">Mehr zu {{ ['websites' => 'Websites', 'app' => 'Apps'][$key] ?? $pages[$key]['label'] }}</a></p>
-                </article>
-            @endforeach
-        </div>
+    <section id="preise" class="wrap section">
+        <h2 class="h-section">Website-Pakete für Betriebe in {{ $company['town'] }}</h2>
+        <p class="lead mt-4">Festpreis, klarer Umfang und Zeitplan. {{ $company['payment'] }}</p>
+        <x-packages class="mt-12" />
+        <p class="mt-4 text-sm text-soft">{{ $company['pace_short'] }}</p>
+        <p class="mt-6"><a href="/website-erstellen-lassen" class="more-link">Website erstellen lassen: Vergleich und Technik</a></p>
     </section>
 
     <section class="on-night">
         <div class="wrap grid gap-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
             <div class="lg:order-2 lg:self-center lg:pb-24">
-                <h2 class="h-section">Ihr Entwickler aus {{ $company['town'] }} statt Agentur</h2>
+                <h2 class="h-section">Ihr Webdesigner aus {{ $company['town'] }} statt Agentur</h2>
                 <p class="lead mt-4">
-                    Sie sprechen mit der Person, die Ihre Software baut. Von der ersten Frage bis zum Support nach dem
+                    Sie sprechen mit der Person, die Ihre Website baut. Von der ersten Frage bis zum Support nach dem
                     Launch.
                 </p>
                 <ul class="checks mt-7">

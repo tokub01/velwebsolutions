@@ -15,8 +15,8 @@
 ])
 
 @php
-    $description ??= 'Websites, Shops und Webanwendungen für '.config('company.audience').', dazu ERP, CRM und Apps. 100 % remote aus '
-        .config('company.town').', '.\App\Pricing::euro(config('company.hourly_rate')).' netto pro Stunde.';
+    $description ??= 'Websites für '.config('company.audience').' zum Festpreis ab '.\App\Pricing::euro(config('company.packages')[0]['price'])
+        .' netto. Mit Laravel entwickelt, 100 % remote aus '.config('company.town').'.';
 
     $shareImage = \App\Seo::shareImage();
 @endphp

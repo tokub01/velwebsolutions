@@ -435,88 +435,6 @@
         }
     }
 
-    .solutions-toggle {
-        gap: 0.25rem;
-
-        &[data-current] {
-            color: var(--text);
-            font-weight: 700;
-
-            &::after {
-                opacity: 1;
-            }
-        }
-    }
-
-    .site-header:has(~ .solutions-menu:popover-open) .solutions-toggle {
-        color: var(--text);
-
-        > svg {
-            rotate: 180deg;
-        }
-    }
-
-    /* All solutions, full width below the header (large screens). */
-    .solutions-menu {
-        position: fixed;
-        inset: calc(4.5rem + 1px + env(safe-area-inset-top)) 0 auto 0;
-        width: 100%;
-        max-width: 100%;
-        max-height: calc(100dvh - 5rem);
-        margin: 0;
-        padding: 0;
-        overflow-y: auto;
-        border: 0;
-        border-bottom: 1px solid var(--line-strong);
-        background: var(--canvas);
-        color: var(--text);
-        box-shadow: 0 32px 48px -32px rgb(5 8 26 / 0.45);
-
-        @media (width < 64rem) {
-            display: none !important;
-        }
-    }
-
-    .solution-link {
-        display: block;
-        height: 100%;
-        padding: 1rem;
-        border: 1.5px solid transparent;
-        border-radius: 0.75rem;
-
-        &:hover {
-            background: var(--subtle);
-        }
-
-        &[aria-current='page'] {
-            border-color: var(--line-strong);
-            background: var(--subtle);
-        }
-    }
-
-    /* Browsers without the Popover API get the link to the overview instead of the panel. */
-    @supports not selector(:popover-open) {
-        .solutions-menu {
-            display: none;
-        }
-    }
-
-    .menu-tile {
-        display: flex;
-        align-items: center;
-        height: 100%;
-        min-height: 3.375rem;
-        padding: 0.5rem 0.875rem;
-        border-radius: 0.75rem;
-        background: var(--subtle);
-        font-weight: 700;
-        line-height: 1.25;
-
-        &[aria-current='page'] {
-            color: var(--accent-text);
-        }
-    }
-
     /*
      * Mobile menu: a bottom sheet built on the Popover API, reachable with the thumb. The popover covers the whole
      * screen and dims it itself, so a tap beside the sheet stays inside the menu and never reaches the page behind.
@@ -628,8 +546,8 @@
     }
 
     /*
-     * The tape measure of the price calculator, 0 to 200 hours. The component draws the ticks, an invisible range
-     * input on top does the work (mouse, touch and keyboard), and the pointer shows its value.
+     * The tape measure of the package finder, in pages. The component draws the ticks, an invisible range input on top
+     * does the work (mouse, touch and keyboard), and the pointer shows its value.
      */
     .tape {
         position: relative;
@@ -662,10 +580,7 @@
             left: var(--at);
             translate: -50% 0;
 
-            &:first-child {
-                translate: 0.375rem 0;
-            }
-
+            /* The last number stands at the end of the tape and must not stick out over it. */
             &:last-child {
                 translate: calc(-100% - 0.375rem) 0;
             }
@@ -747,45 +662,6 @@
     .tape input[type='range']:focus-visible ~ .tape-pointer::after {
         outline: 3px solid var(--accent-text);
         outline-offset: 3px;
-    }
-
-    /* The buttons that set the calculator to a package; on phones they are a list, from tablets on three columns. */
-    .preset {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-content: center;
-        align-items: center;
-        gap: 0.125rem 1rem;
-        width: 100%;
-        min-height: 4rem;
-        padding: 0.75rem 1rem;
-        border: 1.5px solid var(--line-strong);
-        border-radius: 0.75rem;
-        background: var(--surface);
-        line-height: 1.35;
-        text-align: left;
-        touch-action: manipulation;
-        transition:
-            border-color 0.15s,
-            background-color 0.15s;
-
-        &:hover {
-            border-color: var(--text);
-        }
-
-        &[aria-pressed='true'] {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-            box-shadow: inset 0 0 0 1px var(--accent);
-        }
-
-        /* Three columns: name and hours at the top, the prices on one line at the bottom. */
-        @media (min-width: 48rem) {
-            grid-template-columns: minmax(0, 1fr);
-            grid-template-rows: auto auto 1fr;
-            align-content: stretch;
-            align-items: start;
-        }
     }
 
     /* The three lines of an invoice: net, tax, total. */
@@ -939,26 +815,6 @@
         }
     }
 
-    /* The tape measure as a drawing on a guide card. */
-    .motif-tape {
-        position: relative;
-        height: 3rem;
-        border-radius: 0.375rem;
-        background:
-            repeating-linear-gradient(90deg, #7a5a00 0 2px, transparent 2px 2.5rem) 0.75rem 0 / 100% 55% no-repeat,
-            repeating-linear-gradient(90deg, #a67c00 0 1px, transparent 1px 0.5rem) 0.75rem 0 / 100% 30% no-repeat,
-            #ffc736;
-
-        /* The marker where a project's hours end. */
-        span {
-            position: absolute;
-            inset: -0.5rem auto -0.5rem 62%;
-            width: 3px;
-            border-radius: 2px;
-            background: #2f47e8;
-        }
-    }
-
     /* The photo as a round portrait: the picture is square, so it is enlarged and moved to show the face. */
     .avatar {
         display: block;
@@ -1016,50 +872,6 @@
 
         > input[aria-invalid='true'] + span {
             border-color: var(--danger);
-        }
-    }
-
-    /* Sliders of the calculator for work by hand: a thick track and a thumb that a finger can grab. */
-    .slider {
-        width: 100%;
-        height: 2.75rem;
-        margin: 0;
-        background: transparent;
-        -webkit-appearance: none;
-        appearance: none;
-        cursor: pointer;
-
-        &::-webkit-slider-runnable-track {
-            height: 0.625rem;
-            border-radius: 999px;
-            background: #ffe9ad;
-        }
-
-        &::-moz-range-track {
-            height: 0.625rem;
-            border-radius: 999px;
-            background: #ffe9ad;
-        }
-
-        &::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 1.75rem;
-            height: 1.75rem;
-            margin-top: -0.5625rem;
-            border: 4px solid #fff;
-            border-radius: 999px;
-            background: var(--accent);
-            box-shadow: 0 4px 12px rgb(10 14 50 / 0.35);
-        }
-
-        &::-moz-range-thumb {
-            width: 1.25rem;
-            height: 1.25rem;
-            border: 4px solid #fff;
-            border-radius: 999px;
-            background: var(--accent);
-            box-shadow: 0 4px 12px rgb(10 14 50 / 0.35);
         }
     }
 
@@ -1211,6 +1023,31 @@
         }
     }
 
+    /* A table with several amounts per row: on phones they stand in two columns instead of one long list. */
+    .price-table-split {
+        @media (width < 40rem) {
+            tr {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                column-gap: 1rem;
+            }
+
+            th {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    /* The three instalments as pieces of the tape measure, each as wide as its share. */
+    .payment-part {
+        display: block;
+        padding: 0.625rem 0.75rem;
+        border-radius: 0.375rem;
+        background: #ffc736;
+        color: #211a05;
+        font-weight: 800;
+    }
+
     /* Long legal texts */
     .legal {
         max-width: 46rem;
@@ -1313,8 +1150,8 @@
 }
 
 /*
- * The illustrations (opening and services): little pieces of software, drawn in HTML. Their colours are their own, so
- * they look the same on the dark blue and on white.
+ * The illustration of a website on the dark blue, drawn in HTML. Its colours are its own, so it looks the same there
+ * and on white.
  */
 @layer components {
     .mock {
@@ -1323,8 +1160,6 @@
         --mock-soft: #545c82;
         --mock-line: #e5e8f5;
         --mock-side: #f5f7fd;
-        --mock-current: #e6eaff;
-        --mock-current-text: #2336c0;
 
         background: var(--mock-bg);
         color: var(--mock-text);
@@ -1348,58 +1183,6 @@
         color: var(--mock-soft);
     }
 
-    .mock-card {
-        background: var(--mock-bg);
-        box-shadow: 0 1px 2px rgb(14 19 51 / 0.14);
-    }
-
-    .mock-current {
-        background: var(--mock-current);
-        color: var(--mock-current-text);
-    }
-
-    .chip {
-        display: inline-block;
-        padding: 0.125rem 0.5rem;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 700;
-        white-space: nowrap;
-        background: #eceef6;
-        color: #3d4466;
-
-        &[data-state='done'] {
-            background: #dcf3e7;
-            color: #0c5c37;
-        }
-
-        &[data-state='active'] {
-            background: #e3e8ff;
-            color: #2336c0;
-        }
-
-        &[data-state='open'] {
-            background: #ffefc2;
-            color: #6b4600;
-        }
-    }
-
-    .tick {
-        display: grid;
-        place-items: center;
-        width: 1rem;
-        height: 1rem;
-        flex-shrink: 0;
-        border: 1.5px solid var(--mock-line);
-        border-radius: 0.3rem;
-
-        &[data-done='true'] {
-            border-color: #12804c;
-            background: #12804c;
-            color: #fff;
-        }
-    }
-
     @media (prefers-color-scheme: dark) {
         .mock {
             --mock-bg: #171d45;
@@ -1407,28 +1190,6 @@
             --mock-soft: #aeb5da;
             --mock-line: #2c356a;
             --mock-side: #121737;
-            --mock-current: #2a3580;
-            --mock-current-text: #fff;
-        }
-
-        .chip {
-            background: #2a3050;
-            color: #d5d9ef;
-
-            &[data-state='done'] {
-                background: #133d2c;
-                color: #8fe3bb;
-            }
-
-            &[data-state='active'] {
-                background: #28347c;
-                color: #dbe0ff;
-            }
-
-            &[data-state='open'] {
-                background: #493a10;
-                color: #ffd97a;
-            }
         }
     }
 }
