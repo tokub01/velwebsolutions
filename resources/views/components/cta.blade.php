@@ -1,9 +1,9 @@
 {{--
     Closing call to action of a page, leading to the contact form.
 
-    Usage: <x-cta heading="Sprechen wir über Ihr Vorhaben">Optional text</x-cta>
+    Usage: <x-cta heading="Sprechen wir über Ihre Website">Optional text</x-cta>
 --}}
-@props(['heading' => 'Erzählen Sie mir, wo es hakt', 'button' => 'Erstgespräch anfragen'])
+@props(['heading' => 'Was soll Ihre Website leisten?', 'button' => 'Erstgespräch anfragen'])
 
 <section class="bg-accent text-white" data-cta-cover>
     <div class="wrap section grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">

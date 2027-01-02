@@ -24,14 +24,32 @@ it('adds value added tax to a net amount', function () {
     expect(Pricing::gross(125))->toBe(151.25);
 });
 
-it('names the largest package that fits into a contingent and the hours on top', function (int $hours, string $name, int $extra) {
-    expect(Pricing::fit($hours))->toMatchArray(['name' => $name, 'extra' => $extra]);
+it('splits a price into 30, 40 and 30 percent', function (int $price, array $amounts) {
+    $parts = Pricing::instalments($price);
+
+    expect(array_column($parts, 'percent'))->toBe([30, 40, 30])
+        ->and(array_column($parts, 'amount'))->toEqual($amounts);
 })->with([
-    'exactly the smallest' => [40, 'Landing Page', 0],
-    'between two packages' => [75, 'Landing Page', 35],
-    'exactly the middle one' => [80, 'Business-Website', 0],
-    'beyond the largest' => [200, 'Shop, Portal oder Webanwendung', 80],
-    'below the smallest' => [10, 'Landing Page', 0],
+    'Onepager' => [1500, [450, 600, 450]],
+    'Firmenwebsite' => [3000, [900, 1200, 900]],
+    'Firmenwebsite Plus' => [5000, [1500, 2000, 1500]],
+]);
+
+it('lets the instalments add up to the price even when a share has fractions of a cent', function () {
+    $parts = Pricing::instalments(100.01);
+
+    expect(round(array_sum(array_column($parts, 'amount')), 2))->toBe(100.01);
+});
+
+it('names the smallest package with room for the pages', function (int $pages, ?string $name) {
+    expect(Pricing::packageFor($pages)['name'] ?? null)->toBe($name);
+})->with([
+    'a single page' => [1, 'Onepager'],
+    'two pages' => [2, 'Firmenwebsite'],
+    'as many as the middle one holds' => [5, 'Firmenwebsite'],
+    'one more' => [6, 'Firmenwebsite Plus'],
+    'as many as the largest holds' => [10, 'Firmenwebsite Plus'],
+    'beyond all packages' => [11, null],
 ]);
 
 it('prices a package as its hours times the hourly rate', function () {
@@ -40,22 +58,11 @@ it('prices a package as its hours times the hourly rate', function () {
     }
 });
 
-// The label names the span in weeks or months; the time scale next to it has to draw the same span.
+// The label names the span in weeks; the time scale next to it has to draw the same span.
 it('draws each duration as its label names it', function () {
     foreach (config('company.packages') as $package) {
-        [$from, $to] = $package['weeks'];
-
-        if (preg_match('/(\d+)–(\d+) Wochen/u', $package['duration'], $weeks)) {
-            expect([$from, $to])->toBe([(int) $weeks[1], (int) $weeks[2]]);
-
-            continue;
-        }
-
-        expect(preg_match('/(\d+) Monat/u', $package['duration'], $months))->toBe(1);
-        $named = (int) round($months[1] * 52 / 12);
-
-        expect($from)->toBeLessThanOrEqual($named)->toBeGreaterThanOrEqual($named - 1)
-            ->and($to)->toBeGreaterThanOrEqual($named);
+        expect(preg_match('/(\d+)–(\d+) Wochen/u', $package['duration'], $weeks))->toBe(1)
+            ->and($package['weeks'])->toBe([(int) $weeks[1], (int) $weeks[2]]);
     }
 });
 
@@ -67,30 +74,29 @@ it('never promises a package faster than the monthly project hours allow', funct
     }
 });
 
-it('explains on the prices page what net means for one hour', function () {
+it('explains on the prices page what net means for a package', function () {
     $this->get('/preise')
-        ->assertSee("125\u{00A0}€ netto", false)
-        ->assertSee("23,75\u{00A0}€", false)
-        ->assertSee("148,75\u{00A0}€", false)
+        ->assertSee("3.000\u{00A0}€ netto", false)
+        ->assertSee("570\u{00A0}€", false)
+        ->assertSee("3.570\u{00A0}€", false)
         ->assertSee('vorsteuerabzugsberechtigt')
         ->assertSee('Kleinunternehmer');
 });
 
-// The calculator is drawn on the server for 80 hours, so it says something without JavaScript too.
-it('shows a complete example calculation without JavaScript', function (string $uri) {
+// The package finder is drawn on the server for five pages, so it says something without JavaScript too.
+it('shows a complete example in the package finder without JavaScript', function (string $uri) {
     $this->get($uri)
-        ->assertSee('<span x-text="hours">80</span> Stunden × 125', false)
-        ->assertSee("10.000\u{00A0}€", false)
-        ->assertSee("1.900\u{00A0}€", false)
-        ->assertSee("11.900\u{00A0}€", false)
-        ->assertSee('href="/kontakt?stunden=80"', false)
+        ->assertSee('<span class="font-bold text-ink" x-text="fit?.name">Firmenwebsite</span>', false)
+        ->assertSee("570\u{00A0}€", false)
+        ->assertSee("3.570\u{00A0}€", false)
+        ->assertSee('href="/kontakt?paket=firmenwebsite"', false)
         ->assertSee('.needs-js { display: none', false);
-})->with(['/', '/preise']);
+})->with(['/', '/preise', '/ratgeber/was-kostet-eine-website']);
 
 it('answers the question what net means in the FAQ and on the home page', function () {
     $netto = Faqs::all()['netto'];
 
-    expect($netto['answer'])->toContain("148,75\u{00A0}€")->toContain('Vorsteuer');
+    expect($netto['answer'])->toContain("3.570\u{00A0}€")->toContain('Vorsteuer');
 
     $this->get('/faq')->assertSee($netto['question'], false);
     $this->get('/')->assertSee($netto['question'], false);
@@ -101,12 +107,3 @@ it('gives every FAQ entry a known category', function () {
         expect(array_keys(Faqs::categories()))->toContain($entry['category']);
     }
 });
-
-it('says how many months a contingent takes at least', function (int $hours, int $months) {
-    expect(Pricing::fit($hours)['months'])->toBe($months);
-})->with([
-    'a little more than the smallest package' => [45, 2],
-    'the middle package' => [80, 3],
-    'the largest package' => [120, 4],
-    'the end of the tape' => [200, 7],
-]);

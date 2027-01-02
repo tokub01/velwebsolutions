@@ -26,16 +26,16 @@
 @endphp
 
 <x-layouts.guest
-    title="Fragen zu Website- und Softwarekosten | VelWebSolutions"
-    description="Was kostet eine Website oder Software, wie lange dauert ein Projekt, wem gehört der Code? Antworten zu Preisen, Ablauf, Technik und Support."
+    title="Fragen zu Website-Kosten und Ablauf | VelWebSolutions"
+    description="Was kostet eine Website, wie wird bezahlt, wie lange dauert es und wem gehört der Code? Antworten zu Paketen, Ablauf, Technik und Pflege."
 >
     @push('head')
         <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @endpush
 
     <div x-data="faq(@js($filterEntries))">
-        <x-page-intro crumb="FAQ" heading="Häufige Fragen zu Website und Software">
-            <p class="lead">Antworten zu Website- und Softwarekosten, Ablauf, Technik und Support.</p>
+        <x-page-intro crumb="FAQ" heading="Häufige Fragen zu Ihrer Website">
+            <p class="lead">Antworten zu Paketen, Zahlung, Ablauf, Technik und Pflege.</p>
         </x-page-intro>
 
         <section class="wrap section grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">

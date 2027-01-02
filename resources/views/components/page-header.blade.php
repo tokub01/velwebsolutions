@@ -1,24 +1,18 @@
 {{--
-    Site header: the navigation in one row on large screens, with a panel of all solutions behind "Leistungen", and on
-    small screens a bottom sheet. Both are built on the Popover API, which closes by itself on Escape or a tap outside.
+    Site header: the navigation in one row on large screens, and on small screens a bottom sheet built on the Popover
+    API, which closes by itself on Escape or a tap outside.
 --}}
 @props(['enquiry' => '/kontakt', 'bar' => false])
 
 @php
-    use App\ServicePages;
-
     $links = [
+        'website-erstellen-lassen' => 'Websites',
         'preise' => 'Preise',
-        'ratgeber' => 'Ratgeber',
+        'website-pflege' => 'Pflege',
+        'ratgeber/was-kostet-eine-website' => 'Ratgeber',
         'ueber-mich' => 'Über mich',
         'faq' => 'FAQ',
     ];
-
-    $solutions = [
-        ...array_column(ServicePages::all(), 'label', 'path'),
-        '/webdesign-krefeld' => 'Webdesign Krefeld',
-    ];
-    $inSolutions = request()->is('leistungen', ...array_map(fn (string $path) => ltrim($path, '/'), array_keys($solutions)));
 @endphp
 
 <header class="on-night site-header">
@@ -28,12 +22,9 @@
             <span class="text-lg font-extrabold tracking-tight sm:text-xl">VelWebSolutions</span>
         </a>
 
-        <nav class="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
-            <button type="button" popovertarget="solutions-menu" class="nav-link solutions-toggle" @if ($inSolutions) data-current @endif>
-                Leistungen <x-icon name="chevron-down" class="size-4" />
-            </button>
+        <nav class="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Hauptnavigation">
             @foreach ($links as $path => $label)
-                <a href="/{{ $path }}" @if (request()->is($path, $path.'/*')) aria-current="page" @endif class="nav-link">{{ $label }}</a>
+                <a href="/{{ $path }}" @if (request()->is($path)) aria-current="page" @endif class="nav-link whitespace-nowrap">{{ $label }}</a>
             @endforeach
         </nav>
 
@@ -43,7 +34,7 @@
             <a href="{{ $enquiry }}" @class(['btn btn-light btn-sm', 'max-md:hidden' => $bar, 'max-[22.49rem]:hidden' => ! $bar])>
                 <x-icon name="send" class="size-4 min-[23.5rem]:hidden" />
                 <span class="sr-only min-[23.5rem]:not-sr-only sm:hidden">Anfragen</span>
-                <span class="hidden sm:inline">Erstgespräch anfragen</span>
+                <span class="hidden whitespace-nowrap sm:inline">Erstgespräch anfragen</span>
             </a>
 
             <button type="button" popovertarget="mobile-menu" class="icon-btn lg:hidden" aria-label="Menü öffnen">
@@ -52,8 +43,6 @@
         </div>
     </div>
 </header>
-
-<x-solutions-menu />
 
 <div id="mobile-menu" popover class="mobile-menu lg:hidden">
     {{-- Catches taps beside the sheet; keyboard and screen readers use Escape or the close button. --}}
@@ -67,16 +56,8 @@
             </button>
         </div>
 
-        <ul class="mt-2 grid grid-cols-2 gap-2">
-            @foreach ($solutions as $path => $label)
-                <li @class(['col-span-2' => $loop->last && $loop->count % 2 === 1])>
-                    <a href="{{ $path }}" @if (request()->is(ltrim($path, '/'))) aria-current="page" @endif class="menu-tile">{{ $label }}</a>
-                </li>
-            @endforeach
-        </ul>
-
         <ul class="mt-2">
-            @foreach (['leistungen' => 'Alle Leistungen', ...$links, 'kontakt' => 'Kontakt'] as $path => $label)
+            @foreach ([...$links, 'kontakt' => 'Kontakt'] as $path => $label)
                 <li>
                     <a href="/{{ $path }}" @if (request()->is($path)) aria-current="page" @endif class="menu-link">
                         {{ $label }}

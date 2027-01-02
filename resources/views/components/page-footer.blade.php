@@ -2,34 +2,31 @@
     $company = config('company');
 
     $columns = [
-        'Lösungen' => [
-            ...array_column(\App\ServicePages::all(), 'label', 'path'),
+        'Angebot' => [
+            '/website-erstellen-lassen' => 'Website erstellen lassen',
+            '/preise' => 'Pakete und Preise',
+            '/website-pflege' => 'Website-Pflege',
             '/webdesign-krefeld' => 'Webdesign Krefeld',
         ],
-        'Ratgeber' => [
+        'Gut zu wissen' => [
             '/ratgeber/was-kostet-eine-website' => 'Was kostet eine Website?',
-            '/ratgeber/individualsoftware-oder-standardsoftware' => 'Individual- oder Standardsoftware?',
-        ],
-        'Seiten' => [
-            '/leistungen' => 'Leistungen',
-            '/preise' => 'Preise und Ablauf',
-            '/ueber-mich' => 'Über mich',
             '/faq' => 'Häufige Fragen',
+            '/ueber-mich' => 'Über mich',
             '/kontakt' => 'Kontakt',
         ],
     ];
 @endphp
 
 <footer class="on-night mt-auto border-t border-line pb-[env(safe-area-inset-bottom)]" data-cta-cover>
-    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:py-20">
+    <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:py-20">
         <div class="sm:col-span-2 lg:col-span-1">
             <p class="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
                 <x-logo class="size-8 text-tape" />
                 {{ $company['name'] }}
             </p>
             <p class="mt-5 max-w-sm text-soft">
-                Websites, Portale und Webanwendungen für {{ $company['audience'] }}, dazu ERP, CRM und Apps.
-                Web und Server ausschließlich mit Laravel.
+                Websites zum Festpreis für {{ $company['audience'] }}, dazu die Pflege nach dem Launch.
+                Mit Laravel statt WordPress.
                 <span class="font-bold text-ink">100&nbsp;% remote</span> aus {{ $company['town'] }}, für ganz Deutschland.
             </p>
             <a href="mailto:{{ $company['email'] }}" class="mt-4 inline-flex min-h-11 items-center font-bold break-all underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-tape">{{ $company['email'] }}</a>
@@ -59,7 +56,7 @@
     <div class="border-t border-line">
         <div class="wrap flex flex-col gap-1 py-5 text-sm text-soft md:flex-row md:items-center md:justify-between">
             <p>© {{ date('Y') }} {{ $company['legal_name'] }}</p>
-            <p>Angebot nur für Unternehmen (§&nbsp;14&nbsp;BGB). Preise netto zzgl. {{ $company['vat_percent'] }}&nbsp;% Umsatzsteuer.</p>
+            <p>Angebot nur für Unternehmen (§&nbsp;14&nbsp;BGB). Preise netto zzgl. {{ $company['vat_percent'] }}&nbsp;% Umsatzsteuer. Pakete bezahlen Sie {{ $company['payment_short'] }}.</p>
             <ul class="flex gap-6">
                 <li><a href="/impressum" class="inline-flex min-h-11 items-center hover:text-ink">Impressum</a></li>
                 <li><a href="/datenschutz" class="inline-flex min-h-11 items-center hover:text-ink">Datenschutz</a></li>
